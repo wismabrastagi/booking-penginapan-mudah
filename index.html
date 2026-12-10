@@ -699,8 +699,8 @@
         <p style="margin: 0; font-size: 13px; color: var(--muted);">Silakan baca rincian fasilitas, lihat foto kondisi kamar, dan setujui syarat ketentuan sebelum melanjutkan ke form pemesanan.</p>
         <ul class="facility-list" id="daftar-fasilitas"></ul>
 
-        <!-- Galeri 4 Foto Contoh Kamar -->
-        <div class="gallery-section" id="galeri-foto-kamar">
+        <!-- Galeri Foto Contoh Kamar (Khusus Kamar 206) -->
+        <div class="gallery-section hidden" id="galeri-foto-kamar">
           <div class="gallery-title">Foto Kondisi Kamar (Klik foto untuk memperbesar)</div>
           <div class="room-photo-grid" id="grid-foto-kamar"></div>
         </div>
@@ -904,11 +904,11 @@
     // WAJIB DIISI: Tempelkan URL Web App (/exec) dari Google Apps Script Anda di sini
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyGGeTWgMETqwkegVFKt7nXK9IRwCm8vSZe9-hVzShrK0VIQRHC3nwbnw03041lxSK2/exec";
 
-    const FOTO_KAMAR_DEFAULT = [
-      { file: "all207.jpeg", label: "Tampilan Keseluruhan Kamar" },
-      { file: "bed207.jpeg", label: "Area Tempat Tidur" },
-      { file: "table207.jpeg", label: "Area Meja / Fasilitas" },
-      { file: "toilet207.jpeg", label: "Toilet Dalam Kamar" }
+    const FOTO_KAMAR_206 = [
+      { file: "all206.jpeg", label: "Tampilan Keseluruhan Kamar" },
+      { file: "bed206.jpeg", label: "Area Tempat Tidur" },
+      { file: "table206.jpeg", label: "Area Meja / Fasilitas" },
+      { file: "toilet206.jpeg", label: "Toilet Dalam Kamar" }
     ];
 
     const DETAIL_PEMBAYARAN = {
@@ -1017,6 +1017,7 @@
     const boxFasilitasEl = document.getElementById("box-fasilitas");
     const fasilitasJudulKamarEl = document.getElementById("fasilitas-judul-kamar");
     const daftarFasilitasEl = document.getElementById("daftar-fasilitas");
+    const galeriFotoKamarEl = document.getElementById("galeri-foto-kamar");
     const gridFotoKamarEl = document.getElementById("grid-foto-kamar");
     const photoModalEl = document.getElementById("photo-modal");
     const photoModalImgEl = document.getElementById("photo-modal-img");
@@ -1035,9 +1036,25 @@
     const buktiInputEl = document.getElementById("bukti-transfer");
     const syncStatusEl = document.getElementById("sync-status");
 
+    function getRoomPhotos(room) {
+      const no = String(room.nomor_kamar || "").trim();
+      if (no === "206") {
+        return FOTO_KAMAR_206;
+      }
+      return [];
+    }
+
     function renderRoomPhotos(room) {
+      const photos = getRoomPhotos(room);
       gridFotoKamarEl.innerHTML = "";
-      FOTO_KAMAR_DEFAULT.forEach((item) => {
+
+      if (!photos.length) {
+        galeriFotoKamarEl.classList.add("hidden");
+        return;
+      }
+
+      galeriFotoKamarEl.classList.remove("hidden");
+      photos.forEach((item) => {
         const card = document.createElement("div");
         card.className = "room-photo-card";
         card.title = `Klik untuk memperbesar ${item.label}`;
