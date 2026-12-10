@@ -10,16 +10,21 @@
     :root {
       --hijau: #16a34a;
       --hijau-tua: #14532d;
+      --hijau-emerald: #15803d;
       --hijau-bg: #dcfce7;
-      --kuning: #eab308;
+      --hijau-tint: #f0fdf4;
+      --kuning: #ca8a04;
       --kuning-bg: #fef9c3;
+      --kuning-tint: #fefce8;
       --merah: #dc2626;
       --merah-bg: #fee2e2;
+      --merah-tint: #fef2f2;
       --biru: #2563eb;
-      --bg: #f8fafc;
+      --bg: #eef2f6;
       --kartu: #ffffff;
       --teks: #0f172a;
       --muted: #64748b;
+      --garis: #e2e8f0;
     }
 
     * { box-sizing: border-box; }
@@ -27,22 +32,22 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #f8fafc 0%, #e9eef5 100%);
       color: var(--teks);
       padding: 20px;
     }
 
-    .container { max-width: 1040px; margin: 0 auto; }
+    .container { max-width: 1080px; margin: 0 auto; }
 
     /* Header & Identitas Wisma */
     .hero-header {
-      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-      border: 1px solid #bbf7d0;
-      border-left: 6px solid var(--hijau-tua);
-      border-radius: 16px;
-      padding: 22px 24px;
+      background: #ffffff;
+      border: 1px solid var(--garis);
+      border-top: 5px solid var(--hijau-emerald);
+      border-radius: 20px;
+      padding: 24px;
       margin-bottom: 20px;
-      box-shadow: 0 8px 24px rgba(20, 83, 45, 0.06);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
     .hero-brand-row { display: flex; align-items: center; gap: 16px; }
     .hero-logo { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; }
@@ -55,10 +60,11 @@
     }
     .hero-contact { margin-top: 6px; font-size: 13px; color: #334155; line-height: 1.5; }
     .hero-subtitle {
-      margin: 12px 0 10px;
-      font-size: 13.5px;
+      margin: 14px 0 10px;
+      font-size: 13px;
       font-weight: 800;
-      color: var(--hijau-tua);
+      color: var(--hijau-emerald);
+      letter-spacing: 0.2px;
     }
     .color-guide {
       list-style: none;
@@ -71,138 +77,190 @@
     }
     .color-guide li { display: flex; align-items: center; gap: 8px; }
     .dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       display: inline-block;
       margin-right: 6px;
       flex-shrink: 0;
     }
 
-    /* Bento Grid: Mengapa Harus Nginap di Wisma Brastagi Flamboyan */
+    /* Bento Grid sesuai Referensi */
     .why-bento-wrap {
-      margin-top: 18px;
-      padding-top: 18px;
-      border-top: 1px dashed #86efac;
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid #e2e8f0;
+      background: linear-gradient(180deg, #ffffff 0%, #f4fbf6 55%, #eaf6ee 100%);
+      border-radius: 18px;
+      padding-left: 18px;
+      padding-right: 18px;
+      padding-bottom: 18px;
+      border: 1px solid #dcebe2;
     }
-    .why-bento-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
+    .why-bento-hero {
+      text-align: center;
+      margin-bottom: 18px;
     }
     .why-bento-title {
-      font-size: 14px;
+      font-size: 22px;
       font-weight: 900;
-      color: var(--hijau-tua);
-      letter-spacing: 0.3px;
+      color: #0f172a;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin: 0;
     }
-    .why-bento-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .why-bento-sub {
+      font-size: 13.5px;
+      color: #334155;
+      font-weight: 600;
+      margin-top: 6px;
+    }
     .why-location-pill {
       display: inline-flex;
       align-items: center;
-      background: #dcfce7;
+      background: #ffffff;
       color: #14532d;
       border: 1px solid #86efac;
       font-size: 11px;
       font-weight: 800;
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
+      margin-top: 10px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 2px 6px rgba(20, 83, 45, 0.06);
     }
+
     .bento-top-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 14px;
+      margin-bottom: 14px;
     }
     .bento-bottom-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 12px;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 14px;
       align-items: stretch;
     }
-    .bento-right-stack { display: grid; gap: 12px; }
-    .bento-mini-pair {
+    .bento-right-stack {
+      display: grid;
+      gap: 14px;
+    }
+    .bento-photo-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
+    .bento-feature-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
     .bento-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 15px;
+      border-radius: 16px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
     .bento-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.07);
-      border-color: #86efac;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
     }
-    .bento-card.featured-green {
-      background: linear-gradient(160deg, #f0fdf4 0%, #dcfce7 100%);
-      border-color: #86efac;
-    }
-    .bento-card.dark-culinary {
-      background: linear-gradient(135deg, #14532d 0%, #166534 100%);
-      border-color: #14532d;
+    .bento-card.hero-24h {
+      background: linear-gradient(145deg, #16a34a 0%, #14532d 100%);
+      border-color: #15803d;
       color: #ffffff;
     }
-    .bento-card.dark-culinary .bento-desc { color: #dcfce7; }
-    .bento-card-head {
+    .bento-card.hero-24h .bento-desc {
+      color: #dcfce7;
+    }
+    .bento-card.hero-24h .bento-badge {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+    }
+    .bento-icon-24h {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
       display: flex;
       align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .bento-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #15803d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .bento-card-head {
+      display: flex;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
-    .bento-icon { font-size: 20px; line-height: 1; }
     .bento-badge {
       font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 3px 9px;
+      letter-spacing: 0.5px;
+      padding: 4px 9px;
       border-radius: 999px;
       background: #f1f5f9;
-      color: #334155;
+      color: #475569;
       border: 1px solid #e2e8f0;
-    }
-    .bento-card.featured-green .bento-badge {
-      background: #ffffff;
-      color: #14532d;
-      border-color: #86efac;
+      white-space: nowrap;
     }
     .bento-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      line-height: 1.35;
-      margin-bottom: 4px;
-    }
-    .bento-desc { font-size: 11.5px; color: #475569; line-height: 1.45; }
-    .bento-area-card {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 15px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 14px;
-      align-items: center;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-    }
-    .bento-area-title {
       font-size: 13.5px;
       font-weight: 900;
-      color: var(--hijau-tua);
-      line-height: 1.35;
+      line-height: 1.3;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+    .bento-desc {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    .bento-area-card {
+      background: #ffffff;
+      border: 1.5px solid #86efac;
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 14px;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .bento-area-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.3;
       margin-bottom: 6px;
+      text-transform: uppercase;
     }
     .bento-area-photo-wrap {
       position: relative;
@@ -210,7 +268,8 @@
       overflow: hidden;
       border: 1px solid #cbd5e1;
       background: #f1f5f9;
-      height: 170px;
+      height: 100%;
+      min-height: 210px;
       cursor: pointer;
     }
     .bento-area-photo-wrap img {
@@ -224,6 +283,7 @@
     .bento-photo-error {
       width: 100%;
       height: 100%;
+      min-height: 140px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -235,11 +295,64 @@
       background: #fef2f2;
     }
 
+    .bento-banner-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 116px;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      cursor: pointer;
+    }
+    .bento-banner-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.34;
+      z-index: 0;
+    }
+    .bento-banner-card.kuliner::before {
+      background-image: url("view1.jpeg");
+    }
+    .bento-banner-card.parkir::before {
+      background-image: url("depanwisma.jpeg");
+    }
+    .bento-banner-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.25));
+      z-index: 1;
+    }
+    .bento-banner-content {
+      position: relative;
+      z-index: 2;
+    }
+    .bento-banner-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+    .bento-banner-sub {
+      font-size: 11px;
+      color: #e2e8f0;
+      line-height: 1.35;
+    }
+
     /* Sekilas View Daerah Penginapan */
     .view-showcase-box {
       margin-top: 18px;
       padding-top: 18px;
-      border-top: 1px dashed #86efac;
+      border-top: 1px dashed #bbf7d0;
     }
     .view-showcase-top {
       display: flex;
@@ -262,16 +375,16 @@
       cursor: pointer;
     }
     .view-ctrl-btn.active {
-      background: var(--hijau-tua);
+      background: var(--hijau-emerald);
       color: #ffffff;
-      border-color: var(--hijau-tua);
+      border-color: var(--hijau-emerald);
     }
     .screensaver-stage {
       position: relative;
       width: 100%;
       height: 440px;
       min-height: 320px;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid #cbd5e1;
       background: #0f172a;
@@ -335,18 +448,18 @@
       cursor: pointer;
     }
     .screensaver-dot.active {
-      background: var(--hijau);
+      background: var(--hijau-emerald);
       color: #ffffff;
-      border-color: var(--hijau);
+      border-color: var(--hijau-emerald);
     }
 
     /* Kartu Utama & Filter */
     .card {
       background: var(--kartu);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--garis);
       margin-bottom: 20px;
     }
     .lookup-bar {
@@ -357,14 +470,14 @@
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       padding: 14px;
-      border-radius: 12px;
+      border-radius: 14px;
       margin-bottom: 16px;
     }
     .date-bar {
-      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 55%);
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 65%);
       border: 1px solid #86efac;
       padding: 16px;
-      border-radius: 12px;
+      border-radius: 14px;
       margin-bottom: 16px;
     }
     .date-bar-title { font-size: 13px; font-weight: 800; color: var(--hijau-tua); margin-bottom: 10px; }
@@ -387,112 +500,211 @@
     select, input[type="text"], input[type="tel"], input[type="date"], input[type="file"] {
       padding: 9px 12px;
       border: 1px solid #cbd5e1;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 13.5px;
       background: #ffffff;
       color: var(--teks);
       width: 100%;
     }
     .filters select { width: auto; min-width: 185px; }
-    .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; font-weight: 600; margin-bottom: 10px; }
-    .sync-note { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; }
+    .sync-note { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
 
-    /* Grid & Kartu 22 Kamar (Modern Rounded Tile) */
+    /* Grid & Kartu Kamar sesuai Referensi */
     .room-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
-      gap: 13px;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 16px;
       margin-top: 12px;
     }
     .room-tile {
-      border-radius: 14px;
-      padding: 13px;
-      border: 1.5px solid transparent;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 164px;
+      min-height: 174px;
       user-select: none;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .room-tile.state-green {
-      background: linear-gradient(165deg, #f0fdf4 0%, var(--hijau-bg) 100%);
-      border-color: #22c55e;
-      color: #14532d;
-      cursor: pointer;
+    .room-tile::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      z-index: 2;
     }
-    .room-tile.state-green:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 18px rgba(22, 163, 74, 0.2);
-    }
-    .room-tile.state-yellow {
-      background: linear-gradient(165deg, #fefce8 0%, var(--kuning-bg) 100%);
-      border-color: #eab308;
-      color: #713f12;
-      cursor: not-allowed;
-    }
-    .room-tile.state-red {
-      background: linear-gradient(165deg, #fef2f2 0%, var(--merah-bg) 100%);
-      border-color: #ef4444;
-      color: #7f1d1d;
-      cursor: not-allowed;
-    }
-    .room-tile.selected {
-      outline: 3px solid var(--biru);
-      outline-offset: 2px;
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
-    }
-    .room-card-top {
+    .room-tile-header {
+      padding: 11px 13px 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 6px;
     }
-    .room-number-pill { font-size: 19px; font-weight: 900; line-height: 1.1; }
-    .room-status-badge {
+    .room-tile-body {
+      padding: 10px 13px 13px 16px;
+      background: #ffffff;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Warna Hijau (FOR SALE) */
+    .room-tile.state-green {
+      border-color: #bbf7d0;
+      cursor: pointer;
+    }
+    .room-tile.state-green::before {
+      background: #16a34a;
+    }
+    .room-tile.state-green .room-tile-header {
+      background: #dcfce7;
+    }
+    .room-tile.state-green .room-number-pill {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .room-tile.state-green .room-status-label {
+      color: #15803d;
+    }
+    .room-tile.state-green:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.16);
+    }
+
+    /* Warna Kuning (CHECK IN / TERBOOKING) */
+    .room-tile.state-yellow {
+      border-color: #fde68a;
+      cursor: not-allowed;
+    }
+    .room-tile.state-yellow::before {
+      background: #eab308;
+    }
+    .room-tile.state-yellow .room-tile-header {
+      background: #fef9c3;
+    }
+    .room-tile.state-yellow .room-number-pill {
+      background: #ca8a04;
+      color: #ffffff;
+    }
+    .room-tile.state-yellow .room-status-label {
+      color: #a16207;
+    }
+
+    /* Warna Merah (CHECK OUT / NOT READY) */
+    .room-tile.state-red {
+      border-color: #fecaca;
+      cursor: not-allowed;
+    }
+    .room-tile.state-red::before {
+      background: #ef4444;
+    }
+    .room-tile.state-red .room-tile-header {
+      background: #fee2e2;
+    }
+    .room-tile.state-red .room-number-pill {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .room-tile.state-red .room-status-label {
+      color: #b91c1c;
+    }
+
+    .room-tile.selected {
+      outline: 3px solid var(--biru);
+      outline-offset: 2px;
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.22);
+    }
+
+    .room-number-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      line-height: 1.2;
+      letter-spacing: 0.3px;
+    }
+    .room-status-label {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
       text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
     .smoke-badge {
       display: inline-block;
       font-size: 9.5px;
       font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 7px;
+      letter-spacing: 0.3px;
     }
-    .smoke-badge.smoking { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
-    .smoke-badge.non-smoking { background: #e0f2fe; color: #075985; border: 1px solid #38bdf8; }
+    .smoke-badge.smoking {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    .smoke-badge.non-smoking {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
     .booked-date-tag {
       display: inline-block;
       font-size: 10px;
       font-weight: 800;
-      background: rgba(255, 255, 255, 0.88);
+      background: #fefce8;
+      color: #854d0e;
+      border: 1px solid #fde047;
       padding: 2px 7px;
       border-radius: 6px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
-    .room-name-line { font-size: 11px; font-weight: 800; opacity: 0.92; line-height: 1.25; }
-    .room-price-line { font-size: 13.5px; font-weight: 900; margin-top: 6px; }
-    .room-price-line span { font-size: 10.5px; font-weight: 600; opacity: 0.85; }
-    .room-substatus-line { font-size: 10px; font-weight: 700; opacity: 0.8; margin-top: 2px; }
+    .room-name-line {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #334155;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+    .room-price-line {
+      font-size: 14px;
+      font-weight: 900;
+      color: #0f172a;
+      margin-top: 6px;
+    }
+    .room-price-line span {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .room-substatus-line {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #64748b;
+      margin-top: 3px;
+    }
 
     /* Fasilitas, Galeri & Syarat Ketentuan */
     .facility-box {
-      margin-top: 18px;
+      margin-top: 20px;
       border: 1px solid #86efac;
       background: #f0fdf4;
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 20px;
     }
     .facility-list {
       margin: 12px 0 0;
@@ -588,7 +800,7 @@
     .review-card, .payment-section-box {
       margin-top: 16px;
       border: 1px solid #cbd5e1;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 18px;
       background: #ffffff;
     }
@@ -667,7 +879,7 @@
     }
     .btn:disabled { background: #94a3b8; cursor: not-allowed; }
     .btn-secondary { background: #475569; }
-    .btn-success { background: var(--hijau); }
+    .btn-success { background: var(--hijau-emerald); }
     .btn-download {
       background: var(--biru);
       color: #fff;
@@ -872,14 +1084,15 @@
     .text-right { text-align: right !important; }
     .no-print { margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .bento-top-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .bento-bottom-grid { grid-template-columns: 1fr; }
       .screensaver-stage { height: 380px; }
     }
     @media (max-width: 600px) {
       .hero-brand-row, .invoice-kop { flex-direction: column; text-align: center; }
-      .bento-top-grid, .bento-mini-pair, .bento-area-card { grid-template-columns: 1fr; }
+      .bento-top-grid, .bento-photo-row, .bento-feature-row, .bento-area-card { grid-template-columns: 1fr; }
+      .why-bento-title { font-size: 18px; }
       .screensaver-stage { height: 300px; }
       .sign-grid, .flow-steps-bar { grid-template-columns: 1fr; }
     }
@@ -921,56 +1134,56 @@
         <li style="color: #b91c1c;"><i class="dot" style="background: var(--merah);"></i>WARNA MERAH BERARTI KAMAR SEDANG TIDAK TERSEDIA</li>
       </ul>
 
-      <!-- Bento Grid -->
+      <!-- Bento Grid sesuai Referensi -->
       <div class="why-bento-wrap">
-        <div class="why-bento-header">
-          <div class="why-bento-title">MENGAPA HARUS NGINAP DI WISMA BRASTAGI FLAMBOYAN?</div>
+        <div class="why-bento-hero">
+          <h2 class="why-bento-title">MENGAPA HARUS NGINAP DI WISMA BRASTAGI FLAMBOYAN?</h2>
           <div class="why-bento-sub">Penginapan Nyaman, Strategis &amp; Terintegrasi di Pusat Keramaian</div>
           <span class="why-location-pill">WISMA BRASTAGI FLAMBOYAN &bull; TAPUNG, KAMPAR, RIAU</span>
         </div>
 
         <div class="bento-top-grid">
-          <div class="bento-card featured-green">
+          <div class="bento-card hero-24h">
             <div class="bento-card-head">
-              <span class="bento-icon">&#128337;</span>
+              <div class="bento-icon-24h">24h</div>
               <span class="bento-badge">24 Hours</span>
             </div>
             <div>
               <div class="bento-title">CHECK IN 24 JAM</div>
-              <div class="bento-desc">Layanan resepsionis &amp; proses check-in siap melayani kapan saja.</div>
+              <div class="bento-desc">Layanan Resepsionis &amp; Check-In Siap Siaga 24 Jam Nonstop</div>
             </div>
           </div>
 
           <div class="bento-card">
             <div class="bento-card-head">
-              <span class="bento-icon">&#128241;</span>
+              <div class="bento-icon-box">&#128241;</div>
               <span class="bento-badge">Integrated</span>
             </div>
             <div>
-              <div class="bento-title">ONLINE BOOKING &amp; PEMESANAN DI TEMPAT</div>
-              <div class="bento-desc">Bisa pesan lewat website maupun langsung datang ke lokasi.</div>
+              <div class="bento-title">ONLINE BOOKING &amp; DI TEMPAT</div>
+              <div class="bento-desc">Kemudahan Pesan via Online atau Langsung di Meja Resepsionis</div>
             </div>
           </div>
 
           <div class="bento-card">
             <div class="bento-card-head">
-              <span class="bento-icon">&#128196;</span>
+              <div class="bento-icon-box">&#128196;</div>
               <span class="bento-badge">Official</span>
             </div>
             <div>
-              <div class="bento-title">TERDAFTAR DALAM PERIZINAN PENGINAPAN</div>
-              <div class="bento-desc">Penginapan resmi yang sudah terdaftar dalam perizinan penginapan.</div>
+              <div class="bento-title">TERDAFTAR PERIZINAN RESMI</div>
+              <div class="bento-desc">Penginapan Berizin Resmi, Aman, Nyaman, dan Terpercaya</div>
             </div>
           </div>
 
           <div class="bento-card">
             <div class="bento-card-head">
-              <span class="bento-icon">&#128205;</span>
+              <div class="bento-icon-box">&#128205;</div>
               <span class="bento-badge">Strategis</span>
             </div>
             <div>
-              <div class="bento-title">PUSAT DAERAH &amp; PUSAT KERAMAIAN</div>
-              <div class="bento-desc">Berada di kawasan aktif dan mudah dijangkau dari jalan lintas.</div>
+              <div class="bento-title">PUSAT DAERAH &amp; KERAMAIAN</div>
+              <div class="bento-desc">Lokasi Strategis di Pusat Aktivitas Lintas Petapahan - Flamboyan</div>
             </div>
           </div>
         </div>
@@ -978,12 +1191,9 @@
         <div class="bento-bottom-grid">
           <div class="bento-area-card">
             <div>
-              <div class="bento-card-head" style="margin-bottom: 4px;">
-                <span class="bento-icon">&#127978;</span>
-                <span class="bento-badge" style="background: #dcfce7; color: #14532d; border-color: #86efac;">1 Area Terpadu</span>
-              </div>
-              <div class="bento-area-title">1 AREA BERSAMA SWALAYAN BRASTAGI (LT. 1) &amp; CAFE CORNER (LT. 3)</div>
-              <div class="bento-desc">Belanja kebutuhan harian di Swalayan Brastagi Lantai 1 dan bersantai di Cafe Corner Lantai 3 dalam satu area.</div>
+              <div class="bento-icon-box" style="margin-bottom: 10px;">&#127978;</div>
+              <div class="bento-area-title">1 AREA: SWALAYAN BRASTAGI (LT. 1) &amp; CAFE CORNER (LT. 3)</div>
+              <div class="bento-desc">Belanja Kebutuhan di Lantai 1 &amp; Bersantai Kuliner di Lantai 3</div>
             </div>
             <div class="bento-area-photo-wrap" id="brastagi-bento-photo" title="Klik untuk memperbesar gambar Brastagi Swalayan">
               <img id="brastagi-bento-img" src="brastagi.png" alt="Swalayan Brastagi dan Area Wisma" />
@@ -991,50 +1201,45 @@
           </div>
 
           <div class="bento-right-stack">
-            <div class="bento-card dark-culinary">
-              <div class="bento-card-head" style="margin-bottom: 6px;">
-                <span class="bento-icon">&#127836;</span>
-                <span class="bento-badge" style="background: rgba(255,255,255,0.14); color: #fde047; border-color: rgba(253,224,71,0.35);">Malam Hari</span>
+            <div class="bento-photo-row">
+              <div class="bento-banner-card kuliner" id="bento-kuliner-card" title="Klik untuk melihat view sekitar">
+                <div class="bento-banner-content">
+                  <div class="bento-banner-title">MUDAH CARI KULINER MALAM</div>
+                  <div class="bento-banner-sub">Beragam Pilihan Makanan &amp; Minuman di Sekitar Lokasi Saat Malam Hari</div>
+                </div>
               </div>
-              <div>
-                <div class="bento-title">MUDAH MENCARI MAKANAN &amp; MINUMAN KETIKA MALAM</div>
-                <div class="bento-desc">Pilihan kuliner dan minuman mudah ditemukan saat malam hari.</div>
+
+              <div class="bento-banner-card parkir" id="bento-parkir-card" title="Klik untuk melihat area depan wisma">
+                <div class="bento-banner-content">
+                  <div class="bento-banner-title">PARKIR KENDARAAN LUAS</div>
+                  <div class="bento-banner-sub">Area Parkir Sangat Lapang untuk Mobil, Motor, dan Bus Rombongan</div>
+                </div>
               </div>
             </div>
 
-            <div class="bento-mini-pair">
-              <div class="bento-card">
-                <div class="bento-card-head" style="margin-bottom: 6px;">
-                  <span class="bento-icon">&#127359;</span>
-                  <span class="bento-badge">Luas</span>
-                </div>
-                <div>
-                  <div class="bento-title">PARKIR KENDARAAN LUAS</div>
-                  <div class="bento-desc">Area parkir lega untuk kendaraan tamu.</div>
-                </div>
-              </div>
-
-              <div class="bento-card">
-                <div class="bento-card-head" style="margin-bottom: 6px;">
-                  <span class="bento-icon">&#128737;</span>
+            <div class="bento-feature-row">
+              <div class="bento-card" style="padding: 13px;">
+                <div class="bento-card-head" style="margin-bottom: 8px;">
+                  <div class="bento-icon-box" style="width: 36px; height: 36px; font-size: 17px;">&#128737;</div>
                   <span class="bento-badge">Secure</span>
                 </div>
                 <div>
-                  <div class="bento-title">JAGA MALAM KENDARAAN</div>
-                  <div class="bento-desc">Tersedia penjagaan malam untuk kendaraan.</div>
+                  <div class="bento-title" style="font-size: 12px;">JAGA MALAM KENDARAAN</div>
+                  <div class="bento-desc" style="font-size: 11px;">Keamanan Terpantau &amp; Penjaga Malam Siaga untuk Kendaraan Anda</div>
+                </div>
+              </div>
+
+              <div class="bento-card" style="padding: 13px;">
+                <div class="bento-card-head" style="margin-bottom: 8px;">
+                  <div class="bento-icon-box" style="width: 36px; height: 36px; font-size: 17px;">&#9889;</div>
+                </div>
+                <div>
+                  <div class="bento-title" style="font-size: 12px;">MESIN GENSET BESAR</div>
+                  <div class="bento-desc" style="font-size: 11px;">Pasokan Listrik Cadangan Genset Kapasitas Besar Saat Lampu Padam</div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-
-        <div class="bento-card" style="margin-top: 12px; flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px;">
-          <span class="bento-icon">&#9889;</span>
-          <div style="flex: 1;">
-            <div class="bento-title" style="margin-bottom: 2px;">MESIN GENSET BESAR UNTUK KEADAAN MATI LAMPU</div>
-            <div class="bento-desc">Cadangan listrik genset berkapasitas besar agar kenyamanan menginap tetap terjaga saat pemadaman listrik.</div>
-          </div>
-          <span class="bento-badge">Backup Listrik</span>
         </div>
       </div>
 
@@ -1587,7 +1792,7 @@
     const syncStatusEl = document.getElementById("sync-status");
     const btnDownloadInvoiceEl = document.getElementById("btn-download-invoice");
 
-    /* Foto brastagi.png pada Bento Grid */
+    /* Foto brastagi.png & banner Bento Grid */
     const brastagiBentoPhotoEl = document.getElementById("brastagi-bento-photo");
     const brastagiBentoImgEl = document.getElementById("brastagi-bento-img");
     let isBrastagiBentoBroken = false;
@@ -1603,6 +1808,14 @@
 
     brastagiBentoPhotoEl.addEventListener("click", () => {
       bukaModalFoto("Swalayan Brastagi & Area Wisma", "brastagi.png", isBrastagiBentoBroken);
+    });
+
+    document.getElementById("bento-kuliner-card").addEventListener("click", () => {
+      bukaModalFoto("Kuliner Malam & Area Sekitar", "view1.jpeg", false);
+    });
+
+    document.getElementById("bento-parkir-card").addEventListener("click", () => {
+      bukaModalFoto("Area Parkir & Depan Wisma", "depanwisma.jpeg", false);
     });
 
     /* Screensaver View Daerah */
@@ -1907,7 +2120,7 @@
         const isMenunggu = normalizeStatusText(bentrokTanggal.status_pesanan).includes("MENUNGGU");
         return {
           color: "yellow",
-          label: isMenunggu ? "MENUNGGU BAYAR" : "TERBOOKING",
+          label: isMenunggu ? "MENUNGGU BAYAR" : "CHECK IN",
           bookedRange: `${bentrokTanggal.tgl_checkin} s/d ${bentrokTanggal.tgl_checkout}`,
           clickable: false
         };
@@ -2026,15 +2239,21 @@
         tile.className = `room-tile state-${state.color}${isCurrentSelected ? " selected" : ""}`;
         tile.setAttribute("aria-disabled", String(!canSelect));
         tile.innerHTML = `
-          <div class="room-card-top">
+          <div class="room-tile-header">
             <span class="room-number-pill">${room.nomor_kamar}</span>
-            <span class="room-status-badge"><i class="dot" style="background: currentColor; margin-right: 0; width: 7px; height: 7px;"></i>${state.label}</span>
+            <span class="room-status-label">&bull; ${state.label}</span>
           </div>
-          <div><span class="smoke-badge ${smokeClass}">${smokeType}</span></div>
-          ${state.bookedRange ? `<span class="booked-date-tag">Booked: ${state.bookedRange}</span>` : ""}
-          <div class="room-name-line">${room.nama_kamar} (${room.kode_kamar})</div>
-          <div class="room-price-line">${formatRp(room.harga)} <span>/ malam</span></div>
-          <div class="room-substatus-line">Room: ${room.room_status}</div>
+          <div class="room-tile-body">
+            <div>
+              <span class="smoke-badge ${smokeClass}">${smokeType}</span>
+              ${state.bookedRange ? `<div><span class="booked-date-tag">${state.bookedRange}</span></div>` : ""}
+              <div class="room-name-line">${room.nama_kamar} (${room.kode_kamar})</div>
+            </div>
+            <div>
+              <div class="room-price-line">${formatRp(room.harga)} <span>/ malam</span></div>
+              <div class="room-substatus-line">Room: ${room.room_status}</div>
+            </div>
+          </div>
         `;
 
         if (canSelect) {
