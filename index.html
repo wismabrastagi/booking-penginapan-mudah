@@ -23,7 +23,7 @@
     body { margin: 0; background: var(--bg); color: var(--teks); padding: 20px; }
     .container { max-width: 1040px; margin: 0 auto; }
 
-    /* Header Utama dengan Logo, Alamat, No Telp, Keunggulan & View Screensaver */
+    /* Header Utama dengan Logo, Alamat, No Telp, Keunggulan Bento & View Screensaver */
     .hero-header {
       background: var(--card); border-radius: 14px; padding: 22px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); margin-bottom: 20px;
@@ -44,31 +44,195 @@
     .color-guide { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
     .color-guide li { display: flex; align-items: center; gap: 8px; }
 
-    .why-box {
-      margin-top: 16px;
-      padding: 15px 16px;
-      background: #f0fdf4;
+    /* Bento Grid: Mengapa Harus Nginap di Wisma Brastagi Flamboyan */
+    .why-bento-wrap {
+      margin-top: 18px;
+      padding: 18px;
+      background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
       border: 1px solid #bbf7d0;
-      border-left: 5px solid var(--hijau);
-      border-radius: 12px;
+      border-radius: 14px;
     }
-    .why-title {
-      margin: 0 0 10px;
-      font-size: 14px;
+    .why-bento-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .why-bento-title {
+      margin: 0;
+      font-size: 17px;
       font-weight: 900;
       color: var(--hijau-tua);
       letter-spacing: 0.2px;
     }
-    .why-list {
-      margin: 0;
-      padding-left: 18px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 6px 16px;
+    .why-bento-sub {
+      margin: 4px 0 8px;
       font-size: 12.5px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .why-location-pill {
+      display: inline-block;
+      font-size: 10.5px;
       font-weight: 800;
-      color: #1e293b;
-      line-height: 1.45;
+      color: var(--hijau-tua);
+      background: #ffffff;
+      border: 1px solid #86efac;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+    .bento-top-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .bento-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 12px;
+    }
+    .bento-right-stack {
+      display: grid;
+      grid-template-rows: auto auto;
+      gap: 12px;
+    }
+    .bento-mini-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .bento-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .bento-card.featured-green {
+      background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+      border-color: #14532d;
+      color: #ffffff;
+    }
+    .bento-card.featured-green .bento-desc {
+      color: #dcfce7;
+    }
+    .bento-card.dark-culinary {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-color: #0f172a;
+      color: #ffffff;
+      padding: 12px 14px;
+    }
+    .bento-card.dark-culinary .bento-desc {
+      color: #cbd5e1;
+    }
+    .bento-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .bento-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #dcfce7;
+      color: var(--hijau-tua);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .featured-green .bento-icon {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    .dark-culinary .bento-icon {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fde047;
+    }
+    .bento-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .featured-green .bento-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .bento-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .bento-desc {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      line-height: 1.42;
+    }
+    .bento-area-card {
+      background: #ffffff;
+      border: 2px solid var(--hijau);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 14px;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);
+    }
+    .bento-area-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--hijau-tua);
+      line-height: 1.3;
+      margin: 6px 0 6px;
+    }
+    .bento-area-photo-wrap {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      height: 168px;
+      position: relative;
+      cursor: pointer;
+    }
+    .bento-area-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .bento-area-photo-wrap:hover img {
+      transform: scale(1.03);
+    }
+    .bento-photo-error {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #b91c1c;
+      background: #fef2f2;
+      text-align: center;
     }
 
     /* Sekilas View Daerah Penginapan - Screensaver + Klik Satu Per Satu */
@@ -740,8 +904,14 @@
       justify-content: center;
     }
 
+    @media (max-width: 900px) {
+      .bento-top-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bento-bottom-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 600px) {
       .hero-brand-row, .invoice-kop { flex-direction: column; text-align: center; }
+      .bento-top-grid, .bento-mini-pair, .bento-area-card { grid-template-columns: 1fr; }
       .screensaver-stage { height: 220px; }
       .sign-grid { grid-template-columns: 1fr; }
     }
@@ -805,20 +975,121 @@
         <li style="color: #b91c1c;"><i class="dot" style="background: var(--merah);"></i>WARNA MERAH BERARTI KAMAR SEDANG TIDAK TERSEDIA</li>
       </ul>
 
-      <!-- Mengapa Harus Nginap di Wisma Brastagi Flamboyan -->
-      <div class="why-box">
-        <div class="why-title">MENGAPA HARUS NGINAP DI WISMA BRASTAGI FLAMBOYAN ?</div>
-        <ul class="why-list">
-          <li>CHECK IN 24 JAM</li>
-          <li>BISA ONLINE BOOKING DAN PEMESANAN KAMAR DI TEMPAT</li>
-          <li>PENGINAPAN YANG SUDAH TERDAFTAR DALAM PERIZINAN PENGINAPAN</li>
-          <li>BERADA DI PUSAT DAERAH DAN PUSAT KERAMAIAN</li>
-          <li>DALAM 1 AREA BERSAMA SWALAYAN BRASTAGI (LT.1) DAN CAFE CORNER (LT.3)</li>
-          <li>MUDAH DALAM MENCARI MAKANAN DAN MINUMAN KETIKA MALAM</li>
-          <li>PARKIR KENDARAAN YANG LUAS</li>
-          <li>TERSEDIA JAGA MALAM UNTUK KENDARAAN</li>
-          <li>MESIN GENSET BESAR UNTUK KEADAAN MATI LAMPU</li>
-        </ul>
+      <!-- Bento Grid: Mengapa Harus Nginap di Wisma Brastagi Flamboyan -->
+      <div class="why-bento-wrap">
+        <div class="why-bento-header">
+          <div class="why-bento-title">MENGAPA HARUS NGINAP DI WISMA BRASTAGI FLAMBOYAN?</div>
+          <div class="why-bento-sub">Penginapan Nyaman, Strategis &amp; Terintegrasi di Pusat Keramaian</div>
+          <span class="why-location-pill">WISMA BRASTAGI FLAMBOYAN &bull; TAPUNG, KAMPAR, RIAU</span>
+        </div>
+
+        <div class="bento-top-grid">
+          <div class="bento-card featured-green">
+            <div class="bento-card-head">
+              <span class="bento-icon">&#128337;</span>
+              <span class="bento-badge">24 Hours</span>
+            </div>
+            <div>
+              <div class="bento-title">CHECK IN 24 JAM</div>
+              <div class="bento-desc">Layanan resepsionis &amp; proses check-in siap melayani kapan saja.</div>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-card-head">
+              <span class="bento-icon">&#128241;</span>
+              <span class="bento-badge">Integrated</span>
+            </div>
+            <div>
+              <div class="bento-title">ONLINE BOOKING &amp; PEMESANAN DI TEMPAT</div>
+              <div class="bento-desc">Bisa pesan lewat website maupun langsung datang ke lokasi.</div>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-card-head">
+              <span class="bento-icon">&#128196;</span>
+              <span class="bento-badge">Official</span>
+            </div>
+            <div>
+              <div class="bento-title">TERDAFTAR DALAM PERIZINAN PENGINAPAN</div>
+              <div class="bento-desc">Penginapan resmi yang sudah terdaftar dalam perizinan penginapan.</div>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-card-head">
+              <span class="bento-icon">&#128205;</span>
+              <span class="bento-badge">Strategis</span>
+            </div>
+            <div>
+              <div class="bento-title">PUSAT DAERAH &amp; PUSAT KERAMAIAN</div>
+              <div class="bento-desc">Berada di kawasan aktif dan mudah dijangkau dari jalan lintas.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-bottom-grid">
+          <div class="bento-area-card">
+            <div>
+              <div class="bento-card-head" style="margin-bottom: 4px;">
+                <span class="bento-icon">&#127978;</span>
+                <span class="bento-badge" style="background: #dcfce7; color: #14532d; border-color: #86efac;">1 Area Terpadu</span>
+              </div>
+              <div class="bento-area-title">1 AREA BERSAMA SWALAYAN BRASTAGI (LT. 1) &amp; CAFE CORNER (LT. 3)</div>
+              <div class="bento-desc">Belanja kebutuhan harian di Swalayan Brastagi Lantai 1 dan bersantai di Cafe Corner Lantai 3 dalam satu area.</div>
+            </div>
+            <div class="bento-area-photo-wrap" id="brastagi-bento-photo" title="Klik untuk memperbesar gambar Brastagi Swalayan">
+              <img id="brastagi-bento-img" src="brastagi.png" alt="Swalayan Brastagi dan Area Wisma" />
+            </div>
+          </div>
+
+          <div class="bento-right-stack">
+            <div class="bento-card dark-culinary">
+              <div class="bento-card-head" style="margin-bottom: 6px;">
+                <span class="bento-icon">&#127836;</span>
+                <span class="bento-badge" style="background: rgba(255,255,255,0.14); color: #fde047; border-color: rgba(253,224,71,0.35);">Malam Hari</span>
+              </div>
+              <div>
+                <div class="bento-title">MUDAH MENCARI MAKANAN &amp; MINUMAN KETIKA MALAM</div>
+                <div class="bento-desc">Pilihan kuliner dan minuman mudah ditemukan saat malam hari.</div>
+              </div>
+            </div>
+
+            <div class="bento-mini-pair">
+              <div class="bento-card">
+                <div class="bento-card-head" style="margin-bottom: 6px;">
+                  <span class="bento-icon">&#127359;</span>
+                  <span class="bento-badge">Luas</span>
+                </div>
+                <div>
+                  <div class="bento-title">PARKIR KENDARAAN LUAS</div>
+                  <div class="bento-desc">Area parkir lega untuk kendaraan tamu.</div>
+                </div>
+              </div>
+
+              <div class="bento-card">
+                <div class="bento-card-head" style="margin-bottom: 6px;">
+                  <span class="bento-icon">&#128737;</span>
+                  <span class="bento-badge">Secure</span>
+                </div>
+                <div>
+                  <div class="bento-title">JAGA MALAM KENDARAAN</div>
+                  <div class="bento-desc">Tersedia penjagaan malam untuk kendaraan.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card" style="margin-top: 12px; flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px;">
+          <span class="bento-icon">&#9889;</span>
+          <div style="flex: 1;">
+            <div class="bento-title" style="margin-bottom: 2px;">MESIN GENSET BESAR UNTUK KEADAAN MATI LAMPU</div>
+            <div class="bento-desc">Cadangan listrik genset berkapasitas besar agar kenyamanan menginap tetap terjaga saat pemadaman listrik.</div>
+          </div>
+          <span class="bento-badge">Backup Listrik</span>
+        </div>
       </div>
 
       <!-- Sekilas View Daerah Penginapan (Screensaver 1 per 1 + Klik Lihat Satu Per Satu) -->
@@ -837,7 +1108,7 @@
           <div class="screensaver-caption-bar">
             <div>
               <div class="screensaver-caption-title" id="screensaver-title">Teras Swalayan</div>
-              <div class="screensaver-caption-sub" id="screensaver-counter">Foto 1 dari 7 • Mode screensaver berjalan otomatis (arah kursor ke foto untuk menjeda)</div>
+              <div class="screensaver-caption-sub" id="screensaver-counter">Foto 1 dari 8 &bull; Mode screensaver berjalan otomatis (arah kursor ke foto untuk menjeda)</div>
             </div>
             <span class="screensaver-badge-zoom">Klik Perbesar</span>
           </div>
@@ -1141,7 +1412,8 @@
       { file: "view1.jpeg", label: "View 1" },
       { file: "view2.jpeg", label: "View 2" },
       { file: "lorong.jpeg", label: "Lorong" },
-      { file: "swalayan.jpeg", label: "Swalayan" }
+      { file: "swalayan.jpeg", label: "Swalayan" },
+      { file: "brastagi.png", label: "Swalayan Brastagi & Area" }
     ];
 
     const FOTO_KAMAR_206 = [
@@ -1278,6 +1550,24 @@
     const buktiInputEl = document.getElementById("bukti-transfer");
     const syncStatusEl = document.getElementById("sync-status");
 
+    /* Foto brastagi.png pada Bento Grid */
+    const brastagiBentoPhotoEl = document.getElementById("brastagi-bento-photo");
+    const brastagiBentoImgEl = document.getElementById("brastagi-bento-img");
+    let isBrastagiBentoBroken = false;
+
+    brastagiBentoImgEl.addEventListener("error", () => {
+      isBrastagiBentoBroken = true;
+      brastagiBentoImgEl.remove();
+      const ph = document.createElement("div");
+      ph.className = "bento-photo-error";
+      ph.textContent = "Gagal memuat brastagi.png";
+      brastagiBentoPhotoEl.appendChild(ph);
+    });
+
+    brastagiBentoPhotoEl.addEventListener("click", () => {
+      bukaModalFoto("Swalayan Brastagi & Area Wisma", "brastagi.png", isBrastagiBentoBroken);
+    });
+
     /* Logika Screensaver + Klik Satu Per Satu untuk View Daerah */
     const screensaverStageEl = document.getElementById("screensaver-stage");
     const screensaverImgEl = document.getElementById("screensaver-img");
@@ -1362,7 +1652,7 @@
       if (existingPh) existingPh.remove();
       const ph = document.createElement("div");
       ph.className = "screensaver-placeholder";
-      ph.textContent = `Gagal memuat ${item.file} (${item.label}) — pastikan file JPEG berada di folder yang sama dengan index.html`;
+      ph.textContent = `Gagal memuat ${item.file} (${item.label}) — pastikan file berada di folder yang sama dengan index.html`;
       screensaverStageEl.insertBefore(ph, screensaverStageEl.firstChild);
     });
 
