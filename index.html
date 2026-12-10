@@ -23,7 +23,7 @@
     body { margin: 0; background: var(--bg); color: var(--teks); padding: 20px; }
     .container { max-width: 1040px; margin: 0 auto; }
 
-    /* Header Utama dengan Logo, Alamat & No Telp */
+    /* Header Utama dengan Logo, Alamat, No Telp, Keunggulan & View Screensaver */
     .hero-header {
       background: var(--card); border-radius: 14px; padding: 22px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); margin-bottom: 20px;
@@ -43,6 +43,182 @@
     .hero-subtitle { margin: 0 0 12px; font-size: 13.5px; font-weight: 600; color: var(--muted); line-height: 1.5; }
     .color-guide { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
     .color-guide li { display: flex; align-items: center; gap: 8px; }
+
+    .why-box {
+      margin-top: 16px;
+      padding: 15px 16px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid var(--hijau);
+      border-radius: 12px;
+    }
+    .why-title {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--hijau-tua);
+      letter-spacing: 0.2px;
+    }
+    .why-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 6px 16px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1e293b;
+      line-height: 1.45;
+    }
+
+    /* Sekilas View Daerah Penginapan - Screensaver + Klik Satu Per Satu */
+    .view-showcase-box {
+      margin-top: 16px;
+      padding: 15px 16px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+    }
+    .view-showcase-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .view-showcase-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--hijau-tua);
+    }
+    .view-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .view-ctrl-btn {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .view-ctrl-btn:hover {
+      background: #e2e8f0;
+    }
+    .view-ctrl-btn.active {
+      background: var(--hijau);
+      color: #ffffff;
+      border-color: var(--hijau);
+    }
+
+    .screensaver-stage {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+    }
+    .screensaver-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 1;
+      transition: opacity 0.45s ease, transform 0.6s ease;
+    }
+    .screensaver-stage img.fading {
+      opacity: 0.25;
+    }
+    .screensaver-stage:hover img {
+      transform: scale(1.015);
+    }
+    .screensaver-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: #fecaca;
+      background: #1e293b;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .screensaver-caption-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 16px;
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.88));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .screensaver-caption-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .screensaver-caption-sub {
+      font-size: 11.5px;
+      color: #e2e8f0;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .screensaver-badge-zoom {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .screensaver-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .screensaver-dot {
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .screensaver-dot:hover {
+      background: #e2e8f0;
+    }
+    .screensaver-dot.active {
+      background: var(--hijau-tua);
+      color: #ffffff;
+      border-color: var(--hijau-tua);
+    }
 
     .card {
       background: var(--card); border-radius: 14px; padding: 20px;
@@ -231,7 +407,7 @@
     .photo-modal {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.82);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -242,7 +418,7 @@
     .photo-modal-box {
       background: #ffffff;
       border-radius: 12px;
-      max-width: 780px;
+      max-width: 820px;
       width: 100%;
       overflow: hidden;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
@@ -277,7 +453,7 @@
     }
     .photo-modal-body img {
       max-width: 100%;
-      max-height: 70vh;
+      max-height: 72vh;
       object-fit: contain;
       border-radius: 6px;
     }
@@ -566,6 +742,7 @@
 
     @media (max-width: 600px) {
       .hero-brand-row, .invoice-kop { flex-direction: column; text-align: center; }
+      .screensaver-stage { height: 220px; }
       .sign-grid { grid-template-columns: 1fr; }
     }
 
@@ -627,6 +804,47 @@
         <li style="color: #a16207;"><i class="dot" style="background: var(--kuning);"></i>WARNA KUNING BERARTI KAMAR SEDANG DALAM PESANAN / TERBOOKING PADA TANGGAL TERPILIH</li>
         <li style="color: #b91c1c;"><i class="dot" style="background: var(--merah);"></i>WARNA MERAH BERARTI KAMAR SEDANG TIDAK TERSEDIA</li>
       </ul>
+
+      <!-- Mengapa Harus Nginap di Wisma Brastagi Flamboyan -->
+      <div class="why-box">
+        <div class="why-title">MENGAPA HARUS NGINAP DI WISMA BRASTAGI FLAMBOYAN ?</div>
+        <ul class="why-list">
+          <li>CHECK IN 24 JAM</li>
+          <li>BISA ONLINE BOOKING DAN PEMESANAN KAMAR DI TEMPAT</li>
+          <li>PENGINAPAN YANG SUDAH TERDAFTAR DALAM PERIZINAN PENGINAPAN</li>
+          <li>BERADA DI PUSAT DAERAH DAN PUSAT KERAMAIAN</li>
+          <li>DALAM 1 AREA BERSAMA SWALAYAN BRASTAGI (LT.1) DAN CAFE CORNER (LT.3)</li>
+          <li>MUDAH DALAM MENCARI MAKANAN DAN MINUMAN KETIKA MALAM</li>
+          <li>PARKIR KENDARAAN YANG LUAS</li>
+          <li>TERSEDIA JAGA MALAM UNTUK KENDARAAN</li>
+          <li>MESIN GENSET BESAR UNTUK KEADAAN MATI LAMPU</li>
+        </ul>
+      </div>
+
+      <!-- Sekilas View Daerah Penginapan (Screensaver 1 per 1 + Klik Lihat Satu Per Satu) -->
+      <div class="view-showcase-box" id="view-showcase-box">
+        <div class="view-showcase-top">
+          <div class="view-showcase-title">SEKILAS VIEW DAERAH PENGINAPAN &amp; BRASTAGI SWALAYAN</div>
+          <div class="view-controls">
+            <button type="button" class="view-ctrl-btn" id="btn-prev-view">&laquo; Prev</button>
+            <button type="button" class="view-ctrl-btn active" id="btn-toggle-screensaver">Auto: ON</button>
+            <button type="button" class="view-ctrl-btn" id="btn-next-view">Next &raquo;</button>
+          </div>
+        </div>
+
+        <div class="screensaver-stage" id="screensaver-stage" title="Klik untuk memperbesar foto ini">
+          <img id="screensaver-img" src="terasswalayan.jpeg" alt="Teras Swalayan" />
+          <div class="screensaver-caption-bar">
+            <div>
+              <div class="screensaver-caption-title" id="screensaver-title">Teras Swalayan</div>
+              <div class="screensaver-caption-sub" id="screensaver-counter">Foto 1 dari 7 • Mode screensaver berjalan otomatis (arah kursor ke foto untuk menjeda)</div>
+            </div>
+            <span class="screensaver-badge-zoom">Klik Perbesar</span>
+          </div>
+        </div>
+
+        <div class="screensaver-dots" id="screensaver-dots"></div>
+      </div>
     </div>
 
     <div class="card" id="step-booking">
@@ -637,13 +855,13 @@
           <input type="text" id="input-cari-kode" placeholder="Masukkan kode pesanan (contoh: PSN-123456)" />
         </div>
         <div>
-          <button type="button" class="btn btn-secondary" id="btn-cari-invoice">Buka & Print Invoice</button>
+          <button type="button" class="btn btn-secondary" id="btn-cari-invoice">Buka &amp; Print Invoice</button>
         </div>
       </div>
 
       <!-- Pemilih Tanggal Check-In, Durasi Malam & Check-Out -->
       <div class="date-bar">
-        <div class="date-bar-title">Pilih Tanggal & Durasi Menginap (Bisa 1 malam, 2 malam, atau lebih)</div>
+        <div class="date-bar-title">Pilih Tanggal &amp; Durasi Menginap (Bisa 1 malam, 2 malam, atau lebih)</div>
         <div class="date-grid">
           <div>
             <label for="tgl-checkin">Tanggal Check-In</label>
@@ -750,10 +968,10 @@
 
       <!-- Langkah 2 setelah klik tombol Lanjutkan ke Form Pemesanan -->
       <form id="form-bayar" class="hidden" style="margin-top: 24px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
-        <h2>Ringkasan Pesanan & Pembayaran</h2>
+        <h2>Ringkasan Pesanan &amp; Pembayaran</h2>
 
         <div class="checkout-note">
-          Info Check-In & Check-Out: Waktu Check-In jam <strong>12.00 WIB</strong> dan waktu Check-Out maksimal <strong>12.00 WIB</strong> pada tanggal Check-Out (status kamar otomatis kembali tersedia pukul 12.00 WIB).
+          Info Check-In &amp; Check-Out: Waktu Check-In jam <strong>12.00 WIB</strong> dan waktu Check-Out maksimal <strong>12.00 WIB</strong> pada tanggal Check-Out (status kamar otomatis kembali tersedia pukul 12.00 WIB).
         </div>
 
         <div class="summary-line"><span>Room Dipilih:</span><strong id="sum-kamar">-</strong></div>
@@ -796,7 +1014,7 @@
         </div>
 
         <div style="margin-top: 18px;">
-          <button type="submit" class="btn" id="btn-submit">Submit Pesanan & Terbitkan Invoice</button>
+          <button type="submit" class="btn" id="btn-submit">Submit Pesanan &amp; Terbitkan Invoice</button>
         </div>
       </form>
     </div>
@@ -833,7 +1051,7 @@
         </div>
 
         <div class="invoice-guest-card">
-          <div class="invoice-guest-title">Data Tamu & Pembayaran</div>
+          <div class="invoice-guest-title">Data Tamu &amp; Pembayaran</div>
           <div class="summary-line"><span>Nama Tamu (Sesuai KTP):</span><strong id="out-nama"></strong></div>
           <div class="summary-line"><span>Nomor KTP:</span><strong id="out-ktp"></strong></div>
           <div class="summary-line"><span>Nomor HP:</span><strong id="out-hp"></strong></div>
@@ -903,11 +1121,11 @@
   <div class="photo-modal hidden" id="photo-modal" role="dialog" aria-modal="true">
     <div class="photo-modal-box">
       <div class="photo-modal-header">
-        <span id="photo-modal-title">Foto Kamar</span>
+        <span id="photo-modal-title">Foto</span>
         <button type="button" class="photo-modal-close" id="btn-close-modal">Tutup</button>
       </div>
       <div class="photo-modal-body">
-        <img id="photo-modal-img" src="" alt="Preview Foto Kamar" />
+        <img id="photo-modal-img" src="" alt="Preview Foto" />
       </div>
     </div>
   </div>
@@ -915,6 +1133,16 @@
   <script>
     // WAJIB DIISI: Tempelkan URL Web App (/exec) dari Google Apps Script Anda di sini
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyGGeTWgMETqwkegVFKt7nXK9IRwCm8vSZe9-hVzShrK0VIQRHC3nwbnw03041lxSK2/exec";
+
+    const VIEW_DAERAH_PHOTOS = [
+      { file: "terasswalayan.jpeg", label: "Teras Swalayan" },
+      { file: "depanwisma.jpeg", label: "Depan Wisma" },
+      { file: "resepsionis.jpeg", label: "Resepsionis" },
+      { file: "view1.jpeg", label: "View 1" },
+      { file: "view2.jpeg", label: "View 2" },
+      { file: "lorong.jpeg", label: "Lorong" },
+      { file: "swalayan.jpeg", label: "Swalayan" }
+    ];
 
     const FOTO_KAMAR_206 = [
       { file: "all206.jpeg", label: "Tampilan Keseluruhan Kamar" },
@@ -1050,6 +1278,146 @@
     const buktiInputEl = document.getElementById("bukti-transfer");
     const syncStatusEl = document.getElementById("sync-status");
 
+    /* Logika Screensaver + Klik Satu Per Satu untuk View Daerah */
+    const screensaverStageEl = document.getElementById("screensaver-stage");
+    const screensaverImgEl = document.getElementById("screensaver-img");
+    const screensaverTitleEl = document.getElementById("screensaver-title");
+    const screensaverCounterEl = document.getElementById("screensaver-counter");
+    const screensaverDotsEl = document.getElementById("screensaver-dots");
+    const btnPrevViewEl = document.getElementById("btn-prev-view");
+    const btnNextViewEl = document.getElementById("btn-next-view");
+    const btnToggleScreensaverEl = document.getElementById("btn-toggle-screensaver");
+
+    let activeViewIndex = 0;
+    let isScreensaverAuto = true;
+    let isHoveredView = false;
+    let screensaverTimer = null;
+    let viewBrokenSet = new Set();
+
+    function bukaModalFoto(title, file, isBroken) {
+      if (isBroken) return;
+      photoModalTitleEl.textContent = title;
+      photoModalImgEl.src = file;
+      photoModalImgEl.alt = title;
+      photoModalEl.classList.remove("hidden");
+    }
+
+    function renderScreensaverDots() {
+      screensaverDotsEl.innerHTML = "";
+      VIEW_DAERAH_PHOTOS.forEach((item, idx) => {
+        const dotBtn = document.createElement("button");
+        dotBtn.type = "button";
+        dotBtn.className = `screensaver-dot${idx === activeViewIndex ? " active" : ""}`;
+        dotBtn.textContent = `${idx + 1}. ${item.label}`;
+        dotBtn.addEventListener("click", () => {
+          setActiveView(idx, false);
+        });
+        screensaverDotsEl.appendChild(dotBtn);
+      });
+    }
+
+    function updateScreensaverCaption() {
+      const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
+      screensaverTitleEl.textContent = item.label;
+      let modeText = "Mode manual (klik tab/tombol untuk memilih)";
+      if (isScreensaverAuto && isHoveredView) {
+        modeText = "Screensaver dijeda (kursor di atas foto)";
+      } else if (isScreensaverAuto) {
+        modeText = "Mode screensaver berjalan otomatis 1 per 1";
+      }
+      screensaverCounterEl.textContent = `Foto ${activeViewIndex + 1} dari ${VIEW_DAERAH_PHOTOS.length} • ${modeText}`;
+    }
+
+    function setActiveView(index, smoothFade = true) {
+      const total = VIEW_DAERAH_PHOTOS.length;
+      activeViewIndex = ((index % total) + total) % total;
+      const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
+
+      const existingPh = screensaverStageEl.querySelector(".screensaver-placeholder");
+      if (existingPh) existingPh.remove();
+
+      const applyImage = () => {
+        screensaverImgEl.style.display = "block";
+        screensaverImgEl.src = item.file;
+        screensaverImgEl.alt = item.label;
+        screensaverImgEl.classList.remove("fading");
+      };
+
+      if (smoothFade) {
+        screensaverImgEl.classList.add("fading");
+        setTimeout(applyImage, 160);
+      } else {
+        applyImage();
+      }
+
+      updateScreensaverCaption();
+      renderScreensaverDots();
+    }
+
+    screensaverImgEl.addEventListener("error", () => {
+      const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
+      viewBrokenSet.add(item.file);
+      screensaverImgEl.style.display = "none";
+      const existingPh = screensaverStageEl.querySelector(".screensaver-placeholder");
+      if (existingPh) existingPh.remove();
+      const ph = document.createElement("div");
+      ph.className = "screensaver-placeholder";
+      ph.textContent = `Gagal memuat ${item.file} (${item.label}) — pastikan file JPEG berada di folder yang sama dengan index.html`;
+      screensaverStageEl.insertBefore(ph, screensaverStageEl.firstChild);
+    });
+
+    screensaverImgEl.addEventListener("load", () => {
+      const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
+      viewBrokenSet.delete(item.file);
+    });
+
+    function startScreensaverLoop() {
+      stopScreensaverLoop();
+      screensaverTimer = setInterval(() => {
+        if (isScreensaverAuto && !isHoveredView && photoModalEl.classList.contains("hidden")) {
+          setActiveView(activeViewIndex + 1, true);
+        }
+      }, 3200);
+    }
+
+    function stopScreensaverLoop() {
+      if (screensaverTimer) {
+        clearInterval(screensaverTimer);
+        screensaverTimer = null;
+      }
+    }
+
+    btnPrevViewEl.addEventListener("click", () => {
+      setActiveView(activeViewIndex - 1, true);
+    });
+
+    btnNextViewEl.addEventListener("click", () => {
+      setActiveView(activeViewIndex + 1, true);
+    });
+
+    btnToggleScreensaverEl.addEventListener("click", () => {
+      isScreensaverAuto = !isScreensaverAuto;
+      btnToggleScreensaverEl.textContent = isScreensaverAuto ? "Auto: ON" : "Auto: OFF";
+      btnToggleScreensaverEl.classList.toggle("active", isScreensaverAuto);
+      updateScreensaverCaption();
+    });
+
+    screensaverStageEl.addEventListener("mouseenter", () => {
+      isHoveredView = true;
+      updateScreensaverCaption();
+    });
+
+    screensaverStageEl.addEventListener("mouseleave", () => {
+      isHoveredView = false;
+      updateScreensaverCaption();
+    });
+
+    screensaverStageEl.addEventListener("click", () => {
+      const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
+      const broken = viewBrokenSet.has(item.file);
+      bukaModalFoto(`Sekilas View - ${item.label}`, item.file, broken);
+    });
+
     function getRoomPhotos(room) {
       const no = String(room.nomor_kamar || "").trim();
       if (no === "206") {
@@ -1092,11 +1460,7 @@
         caption.textContent = item.label;
 
         card.addEventListener("click", () => {
-          if (isBroken) return;
-          photoModalTitleEl.textContent = `Kamar ${room.nomor_kamar} - ${item.label}`;
-          photoModalImgEl.src = item.file;
-          photoModalImgEl.alt = `${item.label} - Kamar ${room.nomor_kamar}`;
-          photoModalEl.classList.remove("hidden");
+          bukaModalFoto(`Kamar ${room.nomor_kamar} - ${item.label}`, item.file, isBroken);
         });
 
         card.appendChild(img);
@@ -1681,6 +2045,8 @@
     filterHargaEl.addEventListener("change", renderRooms);
     filterSmokingEl.addEventListener("change", renderRooms);
 
+    setActiveView(0, false);
+    startScreensaverLoop();
     setDefaultDates();
     renderRooms();
     loadFromSheet();
