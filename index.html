@@ -205,6 +205,18 @@
       object-fit: cover;
       display: block;
     }
+    .room-photo-placeholder {
+      height: 135px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #b91c1c;
+      background: #fef2f2;
+      text-align: center;
+    }
     .room-photo-caption {
       padding: 7px 10px;
       font-size: 11.5px;
@@ -1062,8 +1074,15 @@
         const img = document.createElement("img");
         img.src = item.file;
         img.alt = `${item.label} - Kamar ${room.nomor_kamar}`;
+
+        let isBroken = false;
         img.onerror = function () {
-          card.style.display = "none";
+          isBroken = true;
+          img.remove();
+          const ph = document.createElement("div");
+          ph.className = "room-photo-placeholder";
+          ph.textContent = `Gagal memuat ${item.file}`;
+          card.prepend(ph);
         };
 
         const caption = document.createElement("div");
@@ -1071,6 +1090,7 @@
         caption.textContent = item.label;
 
         card.addEventListener("click", () => {
+          if (isBroken) return;
           photoModalTitleEl.textContent = `Kamar ${room.nomor_kamar} - ${item.label}`;
           photoModalImgEl.src = item.file;
           photoModalImgEl.alt = `${item.label} - Kamar ${room.nomor_kamar}`;
