@@ -1075,7 +1075,7 @@
 
       <div class="legend">
         <span><i class="dot" style="background: var(--hijau);"></i>Hijau: FOR SALE / Kosong di tanggal terpilih</span>
-        <span><i class="dot" style="background: var(--kuning);"></i>Kuning: CHECK IN / Terbooking di tanggal terpilih</span>
+        <span><i class="dot" style="background: var(--kuning);"></i>Kuning: TERBOOKING / CHECK IN di tanggal terpilih</span>
         <span><i class="dot" style="background: var(--merah);"></i>Merah: CHECK OUT / NOT READY</span>
       </div>
       <div class="sync-note" id="sync-status">Mode lokal (isi APPS_SCRIPT_URL untuk mengambil status real-time dari Google Sheet).</div>
@@ -1956,6 +1956,8 @@
       const now = Date.now();
       return activeBookings.find((b) => {
         if (String(b.nomor_kamar) !== String(nomorKamar)) return false;
+        const st = normalizeStatusText(b.status_pesanan || b.status_booking);
+        if (st === "CANCELLED" || st === "BATAL") return false;
         if (b.batas_bayar_ms && Number(b.batas_bayar_ms) > 0 && now > Number(b.batas_bayar_ms)) {
           return false;
         }
@@ -2023,10 +2025,17 @@
       const bentrokTanggal = cariBookingBentrok(room.nomor_kamar, ci, co);
       if (bentrokTanggal) {
         const stNorm = normalizeStatusText(bentrokTanggal.status_pesanan || bentrokTanggal.status_booking);
-        const isMenunggu = stNorm.includes("WAITING FOR PAYMENT") || stNorm.includes("MENUNGGU") || stNorm.includes("PENDING");
+        let badgeLabel = "BOOKED";
+        if (stNorm.includes("WAITING FOR PAYMENT") || stNorm.includes("MENUNGGU")) {
+          badgeLabel = "WAITING FOR PAYMENT";
+        } else if (stNorm.includes("CHECK IN")) {
+          badgeLabel = "CHECK IN";
+        } else if (stNorm.includes("WAITING FOR CONFIRMATION")) {
+          badgeLabel = "WAITING FOR CONFIRMATION";
+        }
         return {
           color: "yellow",
-          label: isMenunggu ? "WAITING FOR PAYMENT" : "CHECK IN",
+          label: badgeLabel,
           bookedRange: `${bentrokTanggal.tgl_checkin} s/d ${bentrokTanggal.tgl_checkout}`,
           clickable: false
         };
@@ -2165,7 +2174,7 @@
         if (canSelect) {
           tile.addEventListener("click", () => {
             if (pendingBookingRecord && String(room.nomor_kamar) !== String(pendingBookingRecord.nomor_kamar)) {
-              alert("Anda sedang memiliki pesanan yang menunggu pembayaran. Selesaikan pembayaran atau tunggu batas waktu berakhir.");
+              alert("Anda sedang memiliki pesanan yang berstatus WAITING FOR PAYMENT. Selesaikan pembayaran atau tunggu batas waktu berakhir.");
               return;
             }
             document.querySelectorAll(".room-tile").forEach((el) => el.classList.remove("selected"));
@@ -2624,11 +2633,15 @@
         inv.no_hp_tamu || inv.nomor_hp || (isOrangLain ? "" : inv.no_hp_pemesan) || "-"
       ).trim();
 
+      const statusInv = String(
+        inv.status_pesanan || inv.status_booking || "WAITING FOR CONFIRMATION"
+      ).trim() || "WAITING FOR CONFIRMATION";
+
       document.getElementById("step-booking").classList.add("hidden");
       document.getElementById("step-receipt").classList.remove("hidden");
       document.getElementById("out-kode").textContent = inv.kode_pesanan;
       document.getElementById("inv-tanggal-cetak").textContent = inv.waktu_pesan || new Date().toLocaleString("id-ID");
-      document.getElementById("inv-status-pesanan").textContent = inv.status_pesanan || inv.status_booking || "WAITING FOR CONFIRMATION";
+      document.getElementById("inv-status-pesanan").textContent = statusInv;
       document.getElementById("out-nama").textContent = namaTamu || "-";
       document.getElementById("inv-ttd-tamu").textContent = `( ${namaTamu || "Nama Tamu"} )`;
       document.getElementById("out-ktp").textContent = ktpTamu || "-";
@@ -2765,7 +2778,7 @@
         if (json.status === "ok" && json.invoice) {
           tampilkanInvoice(json.invoice);
         } else {
-          alert(json.message || "Kode pesanan tidak ditemukan atau sudah dibatalkan.");
+          alert(json.message || "Kode pesanan tidak ditemukan atau berstatus CANCELLED.");
         }
       } catch (err) {
         alert("Gagal mengambil data invoice dari Google Sheet.");
