@@ -2583,27 +2583,33 @@
     }
 
     /* Perubahan Metode Pembayaran */
-    metodeEl.addEventListener("change", async () => {
-      const metode = metodeEl.value;
-      const isTransfer30Menit = ["DANA", "GOPAY", "BSI"].includes(metode);
+    if (metodeEl) {
+      metodeEl.addEventListener("change", async () => {
+        const metode = metodeEl.value;
+        const isTransfer30Menit = ["DANA", "GOPAY", "BSI"].includes(metode);
 
-      boxBuktiEl.classList.toggle("hidden", !isTransfer30Menit);
-      buktiInputEl.required = isTransfer30Menit;
+        if (boxBuktiEl) boxBuktiEl.classList.toggle("hidden", !isTransfer30Menit);
+        if (buktiInputEl) buktiInputEl.required = isTransfer30Menit;
 
-      if (isTransfer30Menit) {
-        infoRekeningEl.innerHTML =
-          `Transfer ke tujuan berikut dalam waktu <strong>30 menit</strong>:<br>${DETAIL_PEMBAYARAN[metode]}<br>` +
-          `<span style="color: var(--muted);">DANA: 085299996123 a.n. Rizky tokanto | GOPAY: 085299996123 a.n. Silvia Anggraini | BSI: 7309550441 a.n. CALVIN FERNANDO</span>`;
-        await catatPesananMenungguPembayaran(metode);
-      } else {
-        infoRekeningEl.innerHTML = "";
-        buktiInputEl.value = "";
-        if (!pendingBookingRecord) {
-          hentikanTimerPembayaran();
-          countdownBannerEl.classList.add("hidden");
+        if (isTransfer30Menit) {
+          if (infoRekeningEl) {
+            infoRekeningEl.innerHTML =
+              `Transfer ke tujuan berikut dalam waktu <strong>30 menit</strong>:<br>${DETAIL_PEMBAYARAN[metode] || ""}<br>` +
+              `<span style="color: var(--muted);">DANA: 085299996123 a.n. Rizky tokanto | GOPAY: 085299996123 a.n. Silvia Anggraini | BSI: 7309550441 a.n. CALVIN FERNANDO</span>`;
+          }
+          if (typeof catatPesananMenungguPembayaran === "function") {
+            await catatPesananMenungguPembayaran(metode);
+          }
+        } else {
+          if (infoRekeningEl) infoRekeningEl.innerHTML = "";
+          if (buktiInputEl) buktiInputEl.value = "";
+          if (!pendingBookingRecord) {
+            if (typeof hentikanTimerPembayaran === "function") hentikanTimerPembayaran();
+            if (countdownBannerEl) countdownBannerEl.classList.add("hidden");
+          }
         }
-      }
-    });
+      });
+    }
 
     function toBase64(file) {
       return new Promise((resolve, reject) => {
@@ -2615,50 +2621,55 @@
     }
 
     /* Submit Pembayaran Akhir -> Terbitkan Invoice */
-    formBayarEl.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!draftPesanan) return;
+    if (formBayarEl) {
+      formBayarEl.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!draftPesanan) return;
 
-      const metode = metodeEl.value;
-      const isTransfer30Menit = ["DANA", "GOPAY", "BSI"].includes(metode);
+        const metode = metodeEl ? metodeEl.value : "";
+        const isTransfer30Menit = ["DANA", "GOPAY", "BSI"].includes(metode);
 
-      if (isTransfer30Menit && (isPaymentExpired || (paymentDeadlineMs > 0 && Date.now() > paymentDeadlineMs))) {
-        alert("Maaf, batas waktu pembayaran 30 menit telah habis. Pesanan otomatis berstatus BATAL.");
-        return;
-      }
+        const file = (buktiInputEl && buktiInputEl.files) ? buktiInputEl.files[0] : null;
+        if (isTransfer30Menit && !file) {
+          alert("Lampiran bukti transfer wajib diunggah untuk pembayaran DANA, GOPAY, atau BSI.");
+          return;
+        }
 
-      const file = buktiInputEl.files[0];
-      if (isTransfer30Menit && !file) {
-        alert("Lampiran bukti transfer wajib diunggah untuk pembayaran DANA, GOPAY, atau BSI.");
-        return;
-      }
+        if (btnSubmitEl) {
+          btnSubmitEl.disabled = true;
+          btnSubmitEl.textContent = "Memproses Pembayaran...";
+        }
 
-      btnSubmitEl.disabled = true;
-      btnSubmitEl.textContent = "Memproses Pembayaran...";
+        const buktiBase64 = file ? await toBase64(file) : "";
+        const namaBukti = file ? file.name : "Cash di tempat (tanpa lampiran)";
 
-      const buktiBase64 = file ? await toBase64(file) : "";
-      const namaBukti = file ? file.name : "Cash di tempat (tanpa lampiran)";
-
-      const payload = {
-        action: isTransfer30Menit ? "KONFIRMASI_PEMBAYARAN" : "BOOKING_BARU",
-        kode_booking: draftPesanan.kode_pesanan,
-        kode_pesanan: draftPesanan.kode_pesanan,
-        tgl_checkin: draftPesanan.tgl_checkin,
-        tgl_checkout: draftPesanan.tgl_checkout,
-        malam: draftPesanan.malam,
-        kode_kamar: draftPesanan.kode_kamar,
-        nama_kamar: draftPesanan.nama_kamar,
-        nomor_kamar: draftPesanan.nomor_kamar,
-        tipe_rokok: draftPesanan.tipe_rokok,
-        nama_ktp: draftPesanan.nama_ktp,
-        nomor_ktp: draftPesanan.nomor_ktp,
-        nomor_hp: draftPesanan.nomor_hp,
-        metode_pembayaran: metode,
-        total_bayar: draftPesanan.total_bayar,
-        nama_file_bukti: file ? file.name : "",
-        bukti_base64: buktiBase64
-      };
-
+        const payload = {
+          action: isTransfer30Menit ? "KONFIRMASI_PEMBAYARAN" : "BOOKING_BARU",
+          kode_booking: draftPesanan.kode_pesanan,
+          kode_pesanan: draftPesanan.kode_pesanan,
+          tipe_pemesanan: draftPesanan.tipe_pemesanan || "DIRI SENDIRI",
+          nama_pemesan: draftPesanan.nama_pemesan || draftPesanan.nama_ktp || "",
+          no_ktp_pemesan: draftPesanan.no_ktp_pemesan || draftPesanan.nomor_ktp || "",
+          no_hp_pemesan: draftPesanan.no_hp_pemesan || draftPesanan.nomor_hp || "",
+          nama_tamu: draftPesanan.nama_tamu || draftPesanan.nama_ktp || "",
+          no_ktp_tamu: draftPesanan.no_ktp_tamu || draftPesanan.nomor_ktp || "",
+          no_hp_tamu: draftPesanan.no_hp_tamu || draftPesanan.nomor_hp || "",
+          tgl_checkin: draftPesanan.tgl_checkin,
+          tgl_checkout: draftPesanan.tgl_checkout,
+          malam: draftPesanan.malam,
+          kode_kamar: draftPesanan.kode_kamar,
+          nama_kamar: draftPesanan.nama_kamar,
+          nomor_kamar: draftPesanan.nomor_kamar,
+          tipe_rokok: draftPesanan.tipe_rokok,
+          nama_ktp: draftPesanan.nama_tamu || draftPesanan.nama_ktp,
+          nomor_ktp: draftPesanan.no_ktp_tamu || draftPesanan.nomor_ktp,
+          nomor_hp: draftPesanan.no_hp_tamu || draftPesanan.nomor_hp,
+          metode_pembayaran: metode,
+          total_bayar: draftPesanan.total_bayar,
+          nama_file_bukti: namaBukti,
+          bukti_base64: buktiBase64
+        };
+        
       try {
         if (APPS_SCRIPT_URL) {
           await fetch(APPS_SCRIPT_URL, {
