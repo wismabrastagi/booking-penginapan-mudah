@@ -271,8 +271,8 @@
       opacity: 0.34;
       z-index: 0;
     }
-    .bento-banner-card.kuliner::before { background-image: ("view1.jpeg"); }
-    .bento-banner-card.parkir::before { background-image: ("depanwisma.jpeg"); }
+    .bento-banner-card.kuliner::before { background-image: url("view1.jpeg"); }
+    .bento-banner-card.parkir::before { background-image: url("depanwisma.jpeg"); }
     .bento-banner-card::after {
       content: "";
       position: absolute;
@@ -1078,7 +1078,7 @@
         <span><i class="dot" style="background: var(--kuning);"></i>Kuning: CHECK IN / Terbooking di tanggal terpilih</span>
         <span><i class="dot" style="background: var(--merah);"></i>Merah: CHECK OUT / NOT READY</span>
       </div>
-      <div class="sync-note" id="sync-status">Mode lokal (isi APPS_SCRIPT_ untuk mengambil status real-time dari Google Sheet).</div>
+      <div class="sync-note" id="sync-status">Mode lokal (isi APPS_SCRIPT_URL untuk mengambil status real-time dari Google Sheet).</div>
 
       <div class="room-grid" id="room-grid"></div>
 
@@ -1280,7 +1280,7 @@
           <div style="flex: 1; min-width: 220px;">
             <div style="font-size: 13.5px; font-weight: 900;" id="countdown-title">BATAS WAKTU PEMBAYARAN: 30 MENIT</div>
             <div style="font-size: 12px; font-weight: 600; margin-top: 3px;" id="countdown-desc">
-              Pesanan telah dikunci sementara di sistem. Segera transfer dan unggah bukti pembayaran sebelum waktu habis, atau pesanan otomatis berubah menjadi <strong>BATAL</strong>.
+              Kode Pesanan tercatat dengan status <strong>WAITING FOR PAYMENT</strong>. Segera transfer dan unggah bukti pembayaran sebelum waktu habis, atau status otomatis berubah menjadi <strong>CANCELLED</strong>.
             </div>
           </div>
           <div class="countdown-timer-pill" id="countdown-clock">30:00</div>
@@ -1322,7 +1322,7 @@
         <div class="invoice-top-meta">
           <div>
             <div><strong>Kode Pesanan:</strong> <span class="invoice-kode-badge" id="out-kode">PSN-000000</span></div>
-            <div style="margin-top: 6px;"><strong>Status Pesanan:</strong> <span id="inv-status-pesanan">BOOKED</span></div>
+            <div style="margin-top: 6px;"><strong>Status Pesanan:</strong> <span id="inv-status-pesanan">WAITING FOR CONFIRMATION</span></div>
           </div>
           <div class="text-right">
             <div><strong>Tanggal Terbit:</strong> <span id="inv-tanggal-cetak">-</span></div>
@@ -2022,11 +2022,11 @@
 
       const bentrokTanggal = cariBookingBentrok(room.nomor_kamar, ci, co);
       if (bentrokTanggal) {
-        const isMenunggu = normalizeStatusText(bentrokTanggal.status_pesanan || bentrokTanggal.status_booking).includes("MENUNGGU")
-          || normalizeStatusText(bentrokTanggal.status_booking).includes("PENDING");
+        const stNorm = normalizeStatusText(bentrokTanggal.status_pesanan || bentrokTanggal.status_booking);
+        const isMenunggu = stNorm.includes("WAITING FOR PAYMENT") || stNorm.includes("MENUNGGU") || stNorm.includes("PENDING");
         return {
           color: "yellow",
-          label: isMenunggu ? "MENUNGGU BAYAR" : "CHECK IN",
+          label: isMenunggu ? "WAITING FOR PAYMENT" : "CHECK IN",
           bookedRange: `${bentrokTanggal.tgl_checkin} s/d ${bentrokTanggal.tgl_checkout}`,
           clickable: false
         };
@@ -2335,7 +2335,7 @@
     /* Kembali dari Pembayaran ke Review */
     document.getElementById("btn-kembali-review").addEventListener("click", () => {
       if (pendingBookingRecord) {
-        alert("Pesanan sudah tercatat dalam masa tunggu pembayaran 30 menit. Silakan lanjutkan unggah bukti transfer.");
+        alert("Pesanan sudah tercatat dengan status WAITING FOR PAYMENT. Silakan lanjutkan unggah bukti transfer.");
         return;
       }
       setFlowStage(2);
@@ -2362,7 +2362,7 @@
           })
         });
       } catch (err) {
-        console.error("Gagal mengirim status BATAL ke Sheet:", err);
+        console.error("Gagal mengirim status CANCELLED ke Sheet:", err);
       }
     }
 
@@ -2373,8 +2373,8 @@
       countdownBannerEl.classList.remove("hidden", "expired");
       countdownTitleEl.textContent = "BATAS WAKTU PEMBAYARAN: 30 MENIT";
       countdownDescEl.innerHTML =
-        `Kode Pesanan <strong>${draftPesanan.kode_pesanan}</strong> telah dikunci sementara di Google Sheet (status: <strong>MENUNGGU PEMBAYARAN</strong>). ` +
-        `Segera transfer dan unggah bukti pembayaran sebelum waktu habis, atau status otomatis berubah menjadi <strong>BATAL</strong>.`;
+        `Kode Pesanan <strong>${draftPesanan.kode_pesanan}</strong> tercatat di Google Sheet dengan status <strong>WAITING FOR PAYMENT</strong>. ` +
+        `Segera transfer dan unggah bukti pembayaran sebelum waktu habis, atau status otomatis berubah menjadi <strong>CANCELLED</strong>.`;
 
       const updateClock = async () => {
         const sisaMs = paymentDeadlineMs - Date.now();
@@ -2383,10 +2383,10 @@
           isPaymentExpired = true;
           countdownClockEl.textContent = "00:00";
           countdownBannerEl.classList.add("expired");
-          countdownTitleEl.textContent = "WAKTU PEMBAYARAN HABIS — PESANAN OTOMATIS BATAL";
+          countdownTitleEl.textContent = "WAKTU PEMBAYARAN HABIS — PESANAN OTOMATIS CANCELLED";
           countdownDescEl.innerHTML =
             `Batas waktu 30 menit untuk kode pesanan <strong>${draftPesanan.kode_pesanan}</strong> telah berakhir. ` +
-            `Status pesanan di Google Sheet diubah menjadi <strong>BATAL</strong> dan kamar dibuka kembali untuk tamu lain.`;
+            `Status pesanan di Google Sheet diubah menjadi <strong>CANCELLED</strong> dan kamar dibuka kembali untuk tamu lain.`;
           btnSubmitEl.disabled = true;
           buktiInputEl.disabled = true;
           metodeEl.disabled = true;
@@ -2418,7 +2418,7 @@
       pendingBookingRecord = {
         ...draftPesanan,
         metode_pembayaran: metode,
-        status_pesanan: "MENUNGGU PEMBAYARAN",
+        status_pesanan: "WAITING FOR PAYMENT",
         batas_bayar_ms: finalDeadline
       };
 
@@ -2428,7 +2428,7 @@
         nomor_kamar: draftPesanan.nomor_kamar,
         tgl_checkin: draftPesanan.tgl_checkin,
         tgl_checkout: draftPesanan.tgl_checkout,
-        status_pesanan: "MENUNGGU PEMBAYARAN",
+        status_pesanan: "WAITING FOR PAYMENT",
         batas_bayar_ms: finalDeadline
       });
 
@@ -2465,7 +2465,7 @@
             })
           });
         } catch (err) {
-          console.error("Gagal mencatat hold pembayaran ke Sheet:", err);
+          console.error("Gagal mencatat WAITING FOR PAYMENT ke Sheet:", err);
         }
       }
 
@@ -2510,7 +2510,7 @@
       });
     }
 
-    /* Submit Pembayaran Akhir -> Terbitkan Invoice */
+    /* Submit Pembayaran Akhir -> Terbitkan Invoice (Status: WAITING FOR CONFIRMATION) */
     if (formBayarEl) {
       formBayarEl.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -2597,7 +2597,7 @@
             tarif_per_malam: draftPesanan.tarif_per_malam,
             total_bayar: draftPesanan.total_bayar,
             link_bukti: namaBukti,
-            status_pesanan: "BOOKED (RESERVASI)"
+            status_pesanan: "WAITING FOR CONFIRMATION"
           });
         } catch (err) {
           alert("Gagal mengirim konfirmasi pembayaran. Coba lagi.");
@@ -2628,7 +2628,7 @@
       document.getElementById("step-receipt").classList.remove("hidden");
       document.getElementById("out-kode").textContent = inv.kode_pesanan;
       document.getElementById("inv-tanggal-cetak").textContent = inv.waktu_pesan || new Date().toLocaleString("id-ID");
-      document.getElementById("inv-status-pesanan").textContent = inv.status_pesanan || inv.status_booking || "BOOKED";
+      document.getElementById("inv-status-pesanan").textContent = inv.status_pesanan || inv.status_booking || "WAITING FOR CONFIRMATION";
       document.getElementById("out-nama").textContent = namaTamu || "-";
       document.getElementById("inv-ttd-tamu").textContent = `( ${namaTamu || "Nama Tamu"} )`;
       document.getElementById("out-ktp").textContent = ktpTamu || "-";
