@@ -1084,6 +1084,64 @@
     .text-right { text-align: right !important; }
     .no-print { margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
+    /* Pilihan Diri Sendiri vs Orang Lain */
+    .booking-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .booking-mode-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .booking-mode-btn.active {
+      background: #f0fdf4;
+      border-color: var(--hijau-emerald);
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.15);
+    }
+    .booking-mode-title { display: block; font-size: 13.5px; font-weight: 800; color: var(--teks); }
+    .booking-mode-btn.active .booking-mode-title { color: var(--hijau-tua); }
+    .booking-mode-sub { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .subform-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .subform-panel-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--hijau-tua);
+      margin-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .info-orang-lain-note {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    
     @media (max-width: 960px) {
       .bento-top-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .bento-bottom-grid { grid-template-columns: 1fr; }
@@ -1095,6 +1153,7 @@
       .why-bento-title { font-size: 18px; }
       .screensaver-stage { height: 300px; }
       .sign-grid, .flow-steps-bar { grid-template-columns: 1fr; }
+      .booking-mode-grid, .form-row-2
     }
     @media print {
       body { background: #ffffff !important; padding: 0 !important; }
@@ -1396,23 +1455,57 @@
       </div>
 
       <!-- TAHAP 1: Form Pengisian Data Tamu -->
-      <form id="form-data-tamu" class="hidden" style="margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 18px;">
-        <h2 style="margin: 0 0 6px;">Tahap 1: Pengisian Data Tamu</h2>
-        <p style="margin: 0 0 14px; font-size: 13px; color: var(--muted);">Lengkapi identitas tamu terlebih dahulu sebelum meninjau ulang pesanan kamar.</p>
+      <h2 style="margin: 0 0 6px;">Tahap 1: Pengisian Data Pemesanan</h2>
+        <p style="margin: 0 0 14px; font-size: 13px; color: var(--muted);">Pilih apakah kamar ini dipesan untuk Anda menginap sendiri atau untuk orang lain.</p>
 
-        <div>
-          <label for="nama-ktp">Nama Sesuai KTP</label>
-          <input type="text" id="nama-ktp" required placeholder="Nama lengkap sesuai KTP" />
+        <div class="booking-mode-grid" role="group" aria-label="Jenis Pemesanan">
+          <button type="button" class="booking-mode-btn active" id="btn-mode-diri" data-mode="DIRI SENDIRI">
+            <span class="booking-mode-title">Pesan untuk Diri Sendiri</span>
+            <span class="booking-mode-sub">Data pemesan sekaligus sebagai tamu yang akan check-in.</span>
+          </button>
+          <button type="button" class="booking-mode-btn" id="btn-mode-orang-lain" data-mode="ORANG LAIN">
+            <span class="booking-mode-title">Pesan untuk Orang Lain</span>
+            <span class="booking-mode-sub">Isi data pemesan dan data tamu yang akan check-in secara terpisah.</span>
+          </button>
         </div>
 
-        <div style="margin-top: 12px;">
-          <label for="no-ktp">Nomor KTP</label>
-          <input type="text" id="no-ktp" required pattern="[0-9]{16}" maxlength="16" placeholder="16 digit nomor KTP" />
+        <div class="subform-panel">
+          <div class="subform-panel-title" id="label-panel-pemesan">Data Pemesan (Sekaligus Tamu Check-In)</div>
+          <div>
+            <label for="nama-pemesan">Nama Pemesan (Sesuai KTP)</label>
+            <input type="text" id="nama-pemesan" required placeholder="Nama lengkap pemesan sesuai KTP" />
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label for="no-ktp-pemesan">Nomor KTP Pemesan</label>
+              <input type="text" id="no-ktp-pemesan" required pattern="[0-9]{16}" maxlength="16" placeholder="16 digit nomor KTP pemesan" />
+            </div>
+            <div>
+              <label for="no-hp-pemesan">Nomor HP Pemesan</label>
+              <input type="tel" id="no-hp-pemesan" required pattern="[0-9+\-\s]{9,16}" placeholder="Contoh: 081234567890" />
+            </div>
+          </div>
         </div>
 
-        <div style="margin-top: 12px;">
-          <label for="no-hp">Nomor HP Pelanggan</label>
-          <input type="tel" id="no-hp" required pattern="[0-9+\-\s]{9,16}" placeholder="Contoh: 081234567890" />
+        <div class="subform-panel hidden" id="panel-tamu-orang-lain">
+          <div class="subform-panel-title">Data Tamu yang Akan Menginap / Check-In</div>
+          <div class="info-orang-lain-note">
+            Sesuai ketentuan wisma, jika KTP pemesan berbeda dengan tamu yang check-in, resepsionis dapat melakukan konfirmasi kepada pemesan terkait informasi tamu yang menginap.
+          </div>
+          <div>
+            <label for="nama-tamu">Nama Tamu Menginap (Sesuai KTP / Identitas)</label>
+            <input type="text" id="nama-tamu" placeholder="Nama lengkap tamu yang akan check-in" />
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label for="no-ktp-tamu">Nomor KTP Tamu (Opsional)</label>
+              <input type="text" id="no-ktp-tamu" pattern="[0-9]{16}" maxlength="16" placeholder="16 digit NIK tamu (jika ada)" />
+            </div>
+            <div>
+              <label for="no-hp-tamu">Nomor HP Tamu</label>
+              <input type="tel" id="no-hp-tamu" pattern="[0-9+\-\s]{9,16}" placeholder="Nomor HP tamu yang menginap" />
+            </div>
+          </div>
         </div>
 
         <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
@@ -1420,7 +1513,7 @@
         </div>
       </form>
 
-      <!-- TAHAP 2: Review Pesanan Kamar -->
+    <!-- TAHAP 2: Review Pesanan Kamar -->
       <div id="box-review-pesanan" class="review-card hidden">
         <div class="review-header">
           <h2>Tahap 2: Review Pesanan Kamar</h2>
@@ -1433,10 +1526,15 @@
 
         <div class="review-grid">
           <div class="review-section">
-            <div class="review-section-title">Data Tamu Pemesan</div>
-            <div class="summary-line"><span>Nama Sesuai KTP:</span><strong id="rev-nama">-</strong></div>
-            <div class="summary-line"><span>Nomor KTP:</span><strong id="rev-ktp">-</strong></div>
-            <div class="summary-line"><span>Nomor HP:</span><strong id="rev-hp">-</strong></div>
+            <div class="review-section-title">Data Pemesan &amp; Tamu Menginap</div>
+            <div class="summary-line"><span>Jenis Pemesanan:</span><strong id="rev-jenis">-</strong></div>
+            <div class="summary-line"><span>Nama Pemesan:</span><strong id="rev-nama-pemesan">-</strong></div>
+            <div class="summary-line"><span>No. KTP Pemesan:</span><strong id="rev-ktp-pemesan">-</strong></div>
+            <div class="summary-line"><span>No. HP Pemesan:</span><strong id="rev-hp-pemesan">-</strong></div>
+            <hr style="border: none; border-top: 1px dashed #cbd5e1; margin: 8px 0;" />
+            <div class="summary-line"><span>Nama Tamu Check-In:</span><strong id="rev-nama-tamu">-</strong></div>
+            <div class="summary-line"><span>No. KTP Tamu:</span><strong id="rev-ktp-tamu">-</strong></div>
+            <div class="summary-line"><span>No. HP Tamu:</span><strong id="rev-hp-tamu">-</strong></div>
           </div>
 
           <div class="review-section">
@@ -1453,7 +1551,7 @@
         </div>
 
         <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-secondary" id="btn-edit-data">&laquo; Ubah Data Tamu</button>
+          <button type="button" class="btn btn-secondary" id="btn-edit-data">&laquo; Ubah Data</button>
           <button type="button" class="btn btn-success" id="btn-lanjut-pembayaran">Konfirmasi &amp; Lanjut ke Menu Pembayaran &raquo;</button>
         </div>
       </div>
@@ -1537,9 +1635,11 @@
 
         <div class="invoice-guest-card">
           <div class="invoice-guest-title">Data Tamu &amp; Pembayaran</div>
-          <div class="summary-line"><span>Nama Tamu (Sesuai KTP):</span><strong id="out-nama"></strong></div>
-          <div class="summary-line"><span>Nomor KTP:</span><strong id="out-ktp"></strong></div>
-          <div class="summary-line"><span>Nomor HP:</span><strong id="out-hp"></strong></div>
+          <div class="summary-line"><span>Jenis Pemesanan:</span><strong id="out-jenis">-</strong></div>
+          <div class="summary-line"><span>Nama Pemesan:</span><strong id="out-nama-pemesan">-</strong></div>
+          <div class="summary-line"><span>No. KTP / HP Pemesan:</span><strong id="out-kontak-pemesan">-</strong></div>
+          <div class="summary-line"><span>Nama Tamu Menginap:</span><strong id="out-nama-tamu">-</strong></div>
+          <div class="summary-line"><span>No. KTP / HP Tamu:</span><strong id="out-kontak-tamu">-</strong></div>
           <div class="summary-line"><span>Metode Pembayaran:</span><strong id="out-metode"></strong></div>
           <div class="summary-line"><span>Bukti Transfer:</span><strong id="out-bukti"></strong></div>
         </div>
@@ -1742,6 +1842,43 @@
     let roomsData = DAFTAR_22_ROOM.map((r) => ({ ...r }));
     let activeBookings = [];
     let selectedRoom = null;
+    let tipePemesananAktif = "DIRI SENDIRI";
+
+    const btnModeDiriEl = document.getElementById("btn-mode-diri");
+    const btnModeOrangLainEl = document.getElementById("btn-mode-orang-lain");
+    const labelPanelPemesanEl = document.getElementById("label-panel-pemesan");
+    const panelTamuOrangLainEl = document.getElementById("panel-tamu-orang-lain");
+    const namaPemesanInput = document.getElementById("nama-pemesan");
+    const noKtpPemesanInput = document.getElementById("no-ktp-pemesan");
+    const noHpPemesanInput = document.getElementById("no-hp-pemesan");
+    const namaTamuInput = document.getElementById("nama-tamu");
+    const noKtpTamuInput = document.getElementById("no-ktp-tamu");
+    const noHpTamuInput = document.getElementById("no-hp-tamu");
+
+    function setTipePemesanan(mode) {
+      tipePemesananAktif = mode === "ORANG LAIN" ? "ORANG LAIN" : "DIRI SENDIRI";
+      const isOrangLain = tipePemesananAktif === "ORANG LAIN";
+
+      btnModeDiriEl.classList.toggle("active", !isOrangLain);
+      btnModeOrangLainEl.classList.toggle("active", isOrangLain);
+
+      labelPanelPemesanEl.textContent = isOrangLain
+        ? "Data Pemesan (Yang Melakukan Booking & Pembayaran)"
+        : "Data Pemesan (Sekaligus Tamu Check-In)";
+
+      panelTamuOrangLainEl.classList.toggle("hidden", !isOrangLain);
+      namaTamuInput.required = isOrangLain;
+      noHpTamuInput.required = isOrangLain;
+
+      if (!isOrangLain) {
+        namaTamuInput.value = "";
+        noKtpTamuInput.value = "";
+        noHpTamuInput.value = "";
+      }
+    }
+
+    btnModeDiriEl.addEventListener("click", () => setTipePemesanan("DIRI SENDIRI"));
+    btnModeOrangLainEl.addEventListener("click", () => setTipePemesanan("ORANG LAIN"));
 
     // State pesanan saat ini (Data -> Review -> Pembayaran 30 Menit)
     let draftPesanan = null;
@@ -2324,9 +2461,13 @@
         return;
       }
 
-      const namaKtp = document.getElementById("nama-ktp").value.trim();
-      const nomorKtp = document.getElementById("no-ktp").value.trim();
-      const nomorHp = document.getElementById("no-hp").value.trim();
+      const namaPemesan = namaPemesanInput.value.trim();
+      const noKtpPemesan = noKtpPemesanInput.value.trim();
+      const noHpPemesan = noHpPemesanInput.value.trim();
+      const isOrangLain = tipePemesananAktif === "ORANG LAIN";
+      const namaTamu = isOrangLain ? namaTamuInput.value.trim() : namaPemesan;
+      const noKtpTamu = isOrangLain ? (noKtpTamuInput.value.trim() || "-") : noKtpPemesan;
+      const noHpTamu = isOrangLain ? noHpTamuInput.value.trim() : noHpPemesan;
       const smokeType = getSmokingType(selectedRoom);
       const total = nights * selectedRoom.harga;
 
