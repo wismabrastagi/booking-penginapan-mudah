@@ -271,8 +271,8 @@
       opacity: 0.34;
       z-index: 0;
     }
-    .bento-banner-card.kuliner::before { background-image: url("view1.jpeg"); }
-    .bento-banner-card.parkir::before { background-image: url("depanwisma.jpeg"); }
+    .bento-banner-card.kuliner::before { background-image: ("view1.jpeg"); }
+    .bento-banner-card.parkir::before { background-image: ("depanwisma.jpeg"); }
     .bento-banner-card::after {
       content: "";
       position: absolute;
@@ -1078,7 +1078,7 @@
         <span><i class="dot" style="background: var(--kuning);"></i>Kuning: CHECK IN / Terbooking di tanggal terpilih</span>
         <span><i class="dot" style="background: var(--merah);"></i>Merah: CHECK OUT / NOT READY</span>
       </div>
-      <div class="sync-note" id="sync-status">Mode lokal (isi APPS_SCRIPT_URL untuk mengambil status real-time dari Google Sheet).</div>
+      <div class="sync-note" id="sync-status">Mode lokal (isi APPS_SCRIPT_ untuk mengambil status real-time dari Google Sheet).</div>
 
       <div class="room-grid" id="room-grid"></div>
 
