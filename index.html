@@ -25,7 +25,7 @@
       --garis: #e2e8f0;
     }
 
-* { box-sizing: border-box; }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -83,11 +83,10 @@
       flex-shrink: 0;
     }
 
-    /* Bento Grid sesuai Referensi */
+    /* Bento Grid */
     .why-bento-wrap {
       margin-top: 22px;
       padding-top: 22px;
-      border-top: 1px solid #e2e8f0;
       background: linear-gradient(180deg, #ffffff 0%, #f4fbf6 55%, #eaf6ee 100%);
       border-radius: 18px;
       padding-left: 18px;
@@ -95,10 +94,7 @@
       padding-bottom: 18px;
       border: 1px solid #dcebe2;
     }
-    .why-bento-hero {
-      text-align: center;
-      margin-bottom: 18px;
-    }
+    .why-bento-hero { text-align: center; margin-bottom: 18px; }
     .why-bento-title {
       font-size: 22px;
       font-weight: 900;
@@ -107,12 +103,7 @@
       text-transform: uppercase;
       margin: 0;
     }
-    .why-bento-sub {
-      font-size: 13.5px;
-      color: #334155;
-      font-weight: 600;
-      margin-top: 6px;
-    }
+    .why-bento-sub { font-size: 13.5px; color: #334155; font-weight: 600; margin-top: 6px; }
     .why-location-pill {
       display: inline-flex;
       align-items: center;
@@ -140,20 +131,9 @@
       gap: 14px;
       align-items: stretch;
     }
-    .bento-right-stack {
-      display: grid;
-      gap: 14px;
-    }
-    .bento-photo-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .bento-feature-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
+    .bento-right-stack { display: grid; gap: 14px; }
+    .bento-photo-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .bento-feature-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 
     .bento-card {
       background: #ffffff;
@@ -166,23 +146,14 @@
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .bento-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
-    }
+    .bento-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08); }
     .bento-card.hero-24h {
       background: linear-gradient(145deg, #16a34a 0%, #14532d 100%);
       border-color: #15803d;
       color: #ffffff;
     }
-    .bento-card.hero-24h .bento-desc {
-      color: #dcfce7;
-    }
-    .bento-card.hero-24h .bento-badge {
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      border: none;
-    }
+    .bento-card.hero-24h .bento-desc { color: #dcfce7; }
+    .bento-card.hero-24h .bento-badge { background: rgba(255, 255, 255, 0.18); color: #ffffff; border: none; }
     .bento-icon-24h {
       width: 48px;
       height: 48px;
@@ -228,18 +199,8 @@
       border: 1px solid #e2e8f0;
       white-space: nowrap;
     }
-    .bento-title {
-      font-size: 13.5px;
-      font-weight: 900;
-      line-height: 1.3;
-      margin-bottom: 5px;
-      text-transform: uppercase;
-    }
-    .bento-desc {
-      font-size: 12px;
-      color: #475569;
-      line-height: 1.45;
-    }
+    .bento-title { font-size: 13.5px; font-weight: 900; line-height: 1.3; margin-bottom: 5px; text-transform: uppercase; }
+    .bento-desc { font-size: 12px; color: #475569; line-height: 1.45; }
 
     .bento-area-card {
       background: #ffffff;
@@ -270,13 +231,7 @@
       min-height: 210px;
       cursor: pointer;
     }
-    .bento-area-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
-    }
+    .bento-area-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
     .bento-area-photo-wrap:hover img { transform: scale(1.04); }
     .bento-photo-error {
       width: 100%;
@@ -316,12 +271,8 @@
       opacity: 0.34;
       z-index: 0;
     }
-    .bento-banner-card.kuliner::before {
-      background-image: url("view1.jpeg");
-    }
-    .bento-banner-card.parkir::before {
-      background-image: url("depanwisma.jpeg");
-    }
+    .bento-banner-card.kuliner::before { background-image: url("view1.jpeg"); }
+    .bento-banner-card.parkir::before { background-image: url("depanwisma.jpeg"); }
     .bento-banner-card::after {
       content: "";
       position: absolute;
@@ -329,22 +280,9 @@
       background: linear-gradient(to top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.25));
       z-index: 1;
     }
-    .bento-banner-content {
-      position: relative;
-      z-index: 2;
-    }
-    .bento-banner-title {
-      font-size: 12.5px;
-      font-weight: 900;
-      text-transform: uppercase;
-      line-height: 1.25;
-      margin-bottom: 3px;
-    }
-    .bento-banner-sub {
-      font-size: 11px;
-      color: #e2e8f0;
-      line-height: 1.35;
-    }
+    .bento-banner-content { position: relative; z-index: 2; }
+    .bento-banner-title { font-size: 12.5px; font-weight: 900; text-transform: uppercase; line-height: 1.25; margin-bottom: 3px; }
+    .bento-banner-sub { font-size: 11px; color: #e2e8f0; line-height: 1.35; }
 
     /* Mode Pemesanan (Self vs. Other) */
     .booking-mode-grid {
@@ -377,10 +315,7 @@
       padding: 14px;
       margin-bottom: 14px;
     }
-    .party-box.guest-box {
-      border-color: #93c5fd;
-      background: #f0f9ff;
-    }
+    .party-box.guest-box { border-color: #93c5fd; background: #f0f9ff; }
     .party-title {
       font-size: 13px;
       font-weight: 700;
@@ -389,25 +324,17 @@
       color: #1e3a8a;
       margin-bottom: 10px;
     }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 .full { grid-column: 1 / -1; }
+    .field-hint { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
 
     @media (max-width: 720px) {
-      .booking-mode-grid { grid-template-columns: 1fr; }
+      .booking-mode-grid, .grid-2 { grid-template-columns: 1fr; }
     }
-    
+
     /* Sekilas View Daerah Penginapan */
-    .view-showcase-box {
-      margin-top: 18px;
-      padding-top: 18px;
-      border-top: 1px dashed #bbf7d0;
-    }
-    .view-showcase-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .view-showcase-box { margin-top: 18px; padding-top: 18px; border-top: 1px dashed #bbf7d0; }
+    .view-showcase-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
     .view-showcase-title { font-size: 13px; font-weight: 800; color: var(--hijau-tua); }
     .view-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .view-ctrl-btn {
@@ -420,11 +347,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .view-ctrl-btn.active {
-      background: var(--hijau-emerald);
-      color: #ffffff;
-      border-color: var(--hijau-emerald);
-    }
+    .view-ctrl-btn.active { background: var(--hijau-emerald); color: #ffffff; border-color: var(--hijau-emerald); }
     .screensaver-stage {
       position: relative;
       width: 100%;
@@ -436,13 +359,7 @@
       background: #0f172a;
       cursor: pointer;
     }
-    .screensaver-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: opacity 0.4s ease, transform 0.6s ease;
-    }
+    .screensaver-stage img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.4s ease, transform 0.6s ease; }
     .screensaver-stage img.fading { opacity: 0.15; transform: scale(1.02); }
     .screensaver-caption-bar {
       position: absolute;
@@ -493,11 +410,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .screensaver-dot.active {
-      background: var(--hijau-emerald);
-      color: #ffffff;
-      border-color: var(--hijau-emerald);
-    }
+    .screensaver-dot.active { background: var(--hijau-emerald); color: #ffffff; border-color: var(--hijau-emerald); }
 
     /* Kartu Utama & Filter */
     .card {
@@ -527,20 +440,8 @@
       margin-bottom: 16px;
     }
     .date-bar-title { font-size: 13px; font-weight: 800; color: var(--hijau-tua); margin-bottom: 10px; }
-    .date-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 14px;
-    }
+    .date-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+    .top-bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end; margin-bottom: 14px; }
     .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
     label { font-size: 12.5px; font-weight: 700; display: block; margin-bottom: 5px; color: #1e293b; }
     select, input[type="text"], input[type="tel"], input[type="date"], input[type="file"] {
@@ -556,13 +457,8 @@
     .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; }
     .sync-note { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
 
-    /* Grid & Kartu Kamar sesuai Referensi */
-    .room-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 16px;
-      margin-top: 12px;
-    }
+    /* Grid & Kartu Kamar */
+    .room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 16px; margin-top: 12px; }
     .room-tile {
       position: relative;
       background: #ffffff;
@@ -577,97 +473,30 @@
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .room-tile::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 5px;
-      z-index: 2;
-    }
-    .room-tile-header {
-      padding: 11px 13px 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .room-tile-body {
-      padding: 10px 13px 13px 16px;
-      background: #ffffff;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+    .room-tile::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; z-index: 2; }
+    .room-tile-header { padding: 11px 13px 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .room-tile-body { padding: 10px 13px 13px 16px; background: #ffffff; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
 
-    /* Warna Hijau (FOR SALE) */
-    .room-tile.state-green {
-      border-color: #bbf7d0;
-      cursor: pointer;
-    }
-    .room-tile.state-green::before {
-      background: #16a34a;
-    }
-    .room-tile.state-green .room-tile-header {
-      background: #dcfce7;
-    }
-    .room-tile.state-green .room-number-pill {
-      background: #16a34a;
-      color: #ffffff;
-    }
-    .room-tile.state-green .room-status-label {
-      color: #15803d;
-    }
-    .room-tile.state-green:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.16);
-    }
+    .room-tile.state-green { border-color: #bbf7d0; cursor: pointer; }
+    .room-tile.state-green::before { background: #16a34a; }
+    .room-tile.state-green .room-tile-header { background: #dcfce7; }
+    .room-tile.state-green .room-number-pill { background: #16a34a; color: #ffffff; }
+    .room-tile.state-green .room-status-label { color: #15803d; }
+    .room-tile.state-green:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(22, 163, 74, 0.16); }
 
-    /* Warna Kuning (CHECK IN / TERBOOKING) */
-    .room-tile.state-yellow {
-      border-color: #fde68a;
-      cursor: not-allowed;
-    }
-    .room-tile.state-yellow::before {
-      background: #eab308;
-    }
-    .room-tile.state-yellow .room-tile-header {
-      background: #fef9c3;
-    }
-    .room-tile.state-yellow .room-number-pill {
-      background: #ca8a04;
-      color: #ffffff;
-    }
-    .room-tile.state-yellow .room-status-label {
-      color: #a16207;
-    }
+    .room-tile.state-yellow { border-color: #fde68a; cursor: not-allowed; }
+    .room-tile.state-yellow::before { background: #eab308; }
+    .room-tile.state-yellow .room-tile-header { background: #fef9c3; }
+    .room-tile.state-yellow .room-number-pill { background: #ca8a04; color: #ffffff; }
+    .room-tile.state-yellow .room-status-label { color: #a16207; }
 
-    /* Warna Merah (CHECK OUT / NOT READY) */
-    .room-tile.state-red {
-      border-color: #fecaca;
-      cursor: not-allowed;
-    }
-    .room-tile.state-red::before {
-      background: #ef4444;
-    }
-    .room-tile.state-red .room-tile-header {
-      background: #fee2e2;
-    }
-    .room-tile.state-red .room-number-pill {
-      background: #dc2626;
-      color: #ffffff;
-    }
-    .room-tile.state-red .room-status-label {
-      color: #b91c1c;
-    }
+    .room-tile.state-red { border-color: #fecaca; cursor: not-allowed; }
+    .room-tile.state-red::before { background: #ef4444; }
+    .room-tile.state-red .room-tile-header { background: #fee2e2; }
+    .room-tile.state-red .room-number-pill { background: #dc2626; color: #ffffff; }
+    .room-tile.state-red .room-status-label { color: #b91c1c; }
 
-    .room-tile.selected {
-      outline: 3px solid var(--biru);
-      outline-offset: 2px;
-      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.22);
-    }
+    .room-tile.selected { outline: 3px solid var(--biru); outline-offset: 2px; box-shadow: 0 12px 26px rgba(37, 99, 235, 0.22); }
 
     .room-number-pill {
       display: inline-flex;
@@ -680,78 +509,18 @@
       line-height: 1.2;
       letter-spacing: 0.3px;
     }
-    .room-status-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-    .smoke-badge {
-      display: inline-block;
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 7px;
-      letter-spacing: 0.3px;
-    }
-    .smoke-badge.smoking {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
-    }
-    .smoke-badge.non-smoking {
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #bae6fd;
-    }
-    .booked-date-tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      background: #fefce8;
-      color: #854d0e;
-      border: 1px solid #fde047;
-      padding: 2px 7px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
-    .room-name-line {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #334155;
-      line-height: 1.3;
-      text-transform: uppercase;
-    }
-    .room-price-line {
-      font-size: 14px;
-      font-weight: 900;
-      color: #0f172a;
-      margin-top: 6px;
-    }
-    .room-price-line span {
-      font-size: 11px;
-      font-weight: 600;
-      color: #64748b;
-    }
-    .room-substatus-line {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: #64748b;
-      margin-top: 3px;
-    }
+    .room-status-label { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; }
+    .smoke-badge { display: inline-block; font-size: 9.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin-bottom: 7px; letter-spacing: 0.3px; }
+    .smoke-badge.smoking { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .smoke-badge.non-smoking { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .booked-date-tag { display: inline-block; font-size: 10px; font-weight: 800; background: #fefce8; color: #854d0e; border: 1px solid #fde047; padding: 2px 7px; border-radius: 6px; margin-bottom: 6px; }
+    .room-name-line { font-size: 11.5px; font-weight: 800; color: #334155; line-height: 1.3; text-transform: uppercase; }
+    .room-price-line { font-size: 14px; font-weight: 900; color: #0f172a; margin-top: 6px; }
+    .room-price-line span { font-size: 11px; font-weight: 600; color: #64748b; }
+    .room-substatus-line { font-size: 10.5px; font-weight: 600; color: #64748b; margin-top: 3px; }
 
     /* Fasilitas, Galeri & Syarat Ketentuan */
-    .facility-box {
-      margin-top: 20px;
-      border: 1px solid #86efac;
-      background: #f0fdf4;
-      border-radius: 16px;
-      padding: 20px;
-    }
+    .facility-box { margin-top: 20px; border: 1px solid #86efac; background: #f0fdf4; border-radius: 16px; padding: 20px; }
     .facility-list {
       margin: 12px 0 0;
       padding-left: 20px;
@@ -765,13 +534,7 @@
     .gallery-section { margin-top: 14px; padding-top: 14px; border-top: 1px dashed #86efac; }
     .gallery-title { font-size: 13px; font-weight: 800; color: var(--hijau-tua); margin-bottom: 10px; }
     .room-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-    .room-photo-card {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-    }
+    .room-photo-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; cursor: pointer; }
     .room-photo-card img { width: 100%; height: 110px; object-fit: cover; display: block; }
     .room-photo-caption { padding: 6px 8px; font-size: 11px; font-weight: 700; text-align: center; }
     .room-photo-placeholder {
@@ -787,13 +550,7 @@
       font-size: 10.5px;
       font-weight: 700;
     }
-    .terms-box {
-      margin-top: 14px;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 14px;
-    }
+    .terms-box { margin-top: 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; }
     .terms-title { font-size: 13px; font-weight: 800; color: var(--hijau-tua); margin-bottom: 8px; }
     .terms-list { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.55; color: #1e293b; display: grid; gap: 5px; }
     .terms-agreement-box {
@@ -807,30 +564,12 @@
       color: #713f12;
       line-height: 1.5;
     }
-    .terms-checkbox-row {
-      margin-top: 10px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      cursor: pointer;
-    }
-    .terms-checkbox-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--hijau);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
+    .terms-checkbox-row { margin-top: 10px; display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+    .terms-checkbox-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--hijau); cursor: pointer; flex-shrink: 0; }
     .terms-checkbox-label { font-size: 12.5px; font-weight: 700; line-height: 1.45; }
 
     /* Indikator Tahap & Menu Review / Pembayaran / Timer 30 Menit */
-    .flow-steps-bar {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 18px;
-    }
+    .flow-steps-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
     .flow-step-pill {
       border: 1px solid #cbd5e1;
       background: #f8fafc;
@@ -843,6 +582,16 @@
     }
     .flow-step-pill.active { background: var(--hijau-bg); border-color: var(--hijau); color: var(--hijau-tua); }
     .flow-step-pill.done { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+
+    #form-data-tamu {
+      margin-top: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 18px;
+      background: #ffffff;
+    }
+    #form-data-tamu h3 { margin: 0 0 12px; font-size: 17px; }
+
     .review-card, .payment-section-box {
       margin-top: 16px;
       border: 1px solid #cbd5e1;
@@ -861,26 +610,9 @@
       margin-bottom: 14px;
     }
     .review-header h2 { margin: 0; font-size: 18px; }
-    .review-badge {
-      background: #eff6ff;
-      color: #1e40af;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-    .review-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .review-section {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
+    .review-badge { background: #eff6ff; color: #1e40af; font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+    .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .review-section { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; }
     .review-section-title {
       font-size: 12px;
       font-weight: 800;
@@ -948,32 +680,9 @@
       cursor: pointer;
     }
     .hidden { display: none !important; }
-    .proof-box {
-      border: 2px dashed #94a3b8;
-      padding: 14px;
-      border-radius: 10px;
-      background: #f8fafc;
-      margin-top: 12px;
-    }
-    .rek-info {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    .checkout-note {
-      background: #fefce8;
-      border: 1px solid #fde047;
-      color: #854d0e;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
+    .proof-box { border: 2px dashed #94a3b8; padding: 14px; border-radius: 10px; background: #f8fafc; margin-top: 12px; }
+    .rek-info { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; line-height: 1.5; }
+    .checkout-note { background: #fefce8; border: 1px solid #fde047; color: #854d0e; border-radius: 10px; padding: 10px 12px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
     .summary-line { display: flex; justify-content: space-between; margin: 6px 0; font-size: 13px; gap: 12px; }
 
     /* Modal Foto */
@@ -987,13 +696,7 @@
       padding: 16px;
       z-index: 9999;
     }
-    .photo-modal-box {
-      background: #ffffff;
-      border-radius: 14px;
-      max-width: 720px;
-      width: 100%;
-      overflow: hidden;
-    }
+    .photo-modal-box { background: #ffffff; border-radius: 14px; max-width: 720px; width: 100%; overflow: hidden; }
     .photo-modal-header {
       display: flex;
       align-items: center;
@@ -1013,13 +716,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .photo-modal-body {
-      padding: 14px;
-      background: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .photo-modal-body { padding: 14px; background: #0f172a; display: flex; align-items: center; justify-content: center; }
     .photo-modal-body img { max-width: 100%; max-height: 75vh; object-fit: contain; border-radius: 8px; }
 
     /* Invoice */
@@ -1066,13 +763,7 @@
       padding: 4px 10px;
       border-radius: 8px;
     }
-    .invoice-guest-card {
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      background: #ffffff;
-    }
+    .invoice-guest-card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; background: #ffffff; }
     .invoice-guest-title {
       font-size: 12px;
       font-weight: 800;
@@ -1180,7 +871,7 @@
         <li style="color: #b91c1c;"><i class="dot" style="background: var(--merah);"></i>WARNA MERAH BERARTI KAMAR SEDANG TIDAK TERSEDIA</li>
       </ul>
 
-      <!-- Bento Grid sesuai Referensi -->
+      <!-- Bento Grid -->
       <div class="why-bento-wrap">
         <div class="why-bento-hero">
           <h2 class="why-bento-title">MENGAPA HARUS NGINAP DI WISMA BRASTAGI FLAMBOYAN?</h2>
@@ -1466,8 +1157,18 @@
               <input type="text" id="nama-pemesan" required placeholder="Nama lengkap pemesan sesuai KTP" />
             </div>
             <div>
-              <label for="no-ktp-pemesan">Nomor KTP Pemesan</label>
-              <input type="text" id="no-ktp-pemesan" required placeholder="16 digit nomor KTP pemesan" />
+              <label for="no-ktp-pemesan">Nomor KTP Pemesan (16 Digit)</label>
+              <input
+                type="text"
+                id="no-ktp-pemesan"
+                inputmode="numeric"
+                maxlength="16"
+                minlength="16"
+                pattern="[0-9]{16}"
+                required
+                placeholder="Wajib 16 digit angka KTP pemesan"
+              />
+              <div class="field-hint" id="hint-ktp-pemesan">0 / 16 digit</div>
             </div>
             <div>
               <label for="no-hp-pemesan">Nomor HP Pemesan</label>
@@ -1485,8 +1186,16 @@
               <input type="text" id="nama-tamu" placeholder="Nama lengkap tamu yang akan check-in" />
             </div>
             <div>
-              <label for="no-ktp-tamu">Nomor KTP Tamu (Opsional saat booking, wajib saat check-in)</label>
-              <input type="text" id="no-ktp-tamu" placeholder="16 digit nomor KTP tamu" />
+              <label for="no-ktp-tamu">Nomor KTP Tamu (Maksimal 16 Digit)</label>
+              <input
+                type="text"
+                id="no-ktp-tamu"
+                inputmode="numeric"
+                maxlength="16"
+                pattern="[0-9]{16}"
+                placeholder="16 digit angka KTP tamu (opsional saat booking)"
+              />
+              <div class="field-hint" id="hint-ktp-tamu">0 / 16 digit (opsional saat booking)</div>
             </div>
             <div>
               <label for="no-hp-tamu">Nomor HP Tamu</label>
@@ -1494,6 +1203,11 @@
             </div>
           </div>
         </div>
+
+        <div style="margin-top: 16px;">
+          <button type="submit" class="btn" id="btn-lanjut-review">Lanjutkan ke Review Pesanan &raquo;</button>
+        </div>
+      </form>
 
       <!-- TAHAP 2: Review Pesanan Kamar -->
       <div id="box-review-pesanan" class="review-card hidden">
@@ -1508,10 +1222,16 @@
 
         <div class="review-grid">
           <div class="review-section">
-            <div class="review-section-title">Data Tamu Pemesan</div>
-            <div class="summary-line"><span>Nama Sesuai KTP:</span><strong id="rev-nama">-</strong></div>
-            <div class="summary-line"><span>Nomor KTP:</span><strong id="rev-ktp">-</strong></div>
-            <div class="summary-line"><span>Nomor HP:</span><strong id="rev-hp">-</strong></div>
+            <div class="review-section-title">Data Pemesan &amp; Tamu</div>
+            <div class="summary-line"><span>Jenis Pemesanan:</span><strong id="rev-jenis">-</strong></div>
+            <div class="summary-line"><span>Nama Pemesan:</span><strong id="rev-nama-pemesan">-</strong></div>
+            <div class="summary-line"><span>No. KTP Pemesan:</span><strong id="rev-ktp-pemesan">-</strong></div>
+            <div class="summary-line"><span>No. HP Pemesan:</span><strong id="rev-hp-pemesan">-</strong></div>
+            <div class="summary-line" style="border-top: 1px dashed #cbd5e1; padding-top: 6px; margin-top: 6px;">
+              <span>Nama Tamu Check-In:</span><strong id="rev-nama">-</strong>
+            </div>
+            <div class="summary-line"><span>No. KTP Tamu:</span><strong id="rev-ktp">-</strong></div>
+            <div class="summary-line"><span>No. HP Tamu:</span><strong id="rev-hp">-</strong></div>
           </div>
 
           <div class="review-section">
@@ -1541,7 +1261,7 @@
         </div>
 
         <div class="summary-line"><span>Kode Pesanan:</span><strong id="pay-kode-pesanan">-</strong></div>
-        <div class="summary-line"><span>Pemesan:</span><strong id="pay-nama-pemesan">-</strong></div>
+        <div class="summary-line"><span>Pemesan &amp; Tamu:</span><strong id="pay-nama-pemesan">-</strong></div>
         <div class="summary-line"><span>Kamar &amp; Jadwal:</span><strong id="pay-kamar-jadwal">-</strong></div>
 
         <div style="margin-top: 14px;">
@@ -1645,7 +1365,7 @@
         </table>
 
         <div class="invoice-time-box">
-          Keterangan Waktu: Waktu Check-In jam 13.00 WIB dan waktu Check-Out maksimal 12.00 WIB. Harap tunjukkan invoice / kode pesanan ini kepada resepsionis saat check-in.
+          Keterangan Waktu: Waktu Check-In jam 12.00 WIB dan waktu Check-Out maksimal 12.00 WIB. Harap tunjukkan invoice / kode pesanan ini kepada resepsionis saat check-in.
         </div>
 
         <div class="sign-grid">
@@ -1827,6 +1547,7 @@
     let roomsData = DAFTAR_22_ROOM.map((r) => ({ ...r }));
     let activeBookings = [];
     let selectedRoom = null;
+    let tipePemesananAktif = "DIRI SENDIRI";
 
     // State pesanan saat ini (Data -> Review -> Pembayaran 30 Menit)
     let draftPesanan = null;
@@ -1859,6 +1580,20 @@
     const boxReviewPesananEl = document.getElementById("box-review-pesanan");
     const formBayarEl = document.getElementById("form-bayar");
 
+    const btnModeDiriEl = document.getElementById("btn-mode-diri");
+    const btnModeOrangLainEl = document.getElementById("btn-mode-orang-lain");
+    const panelTamuOrangLainEl = document.getElementById("panel-tamu-orang-lain");
+    const labelPanelPemesanEl = document.getElementById("label-panel-pemesan");
+
+    const namaPemesanInput = document.getElementById("nama-pemesan");
+    const noKtpPemesanInput = document.getElementById("no-ktp-pemesan");
+    const noHpPemesanInput = document.getElementById("no-hp-pemesan");
+    const namaTamuInput = document.getElementById("nama-tamu");
+    const noKtpTamuInput = document.getElementById("no-ktp-tamu");
+    const noHpTamuInput = document.getElementById("no-hp-tamu");
+    const hintKtpPemesanEl = document.getElementById("hint-ktp-pemesan");
+    const hintKtpTamuEl = document.getElementById("hint-ktp-tamu");
+
     const tglCheckinEl = document.getElementById("tgl-checkin");
     const durasiMalamEl = document.getElementById("durasi-malam");
     const tglCheckoutEl = document.getElementById("tgl-checkout");
@@ -1877,31 +1612,78 @@
     const syncStatusEl = document.getElementById("sync-status");
     const btnDownloadInvoiceEl = document.getElementById("btn-download-invoice");
 
+    /* Validasi & pembatasan 16 digit KTP */
+    function bindKtp16Limit(inputEl, hintEl, isOptional) {
+      if (!inputEl) return;
+      const updateHint = () => {
+        const digits = String(inputEl.value || "").replace(/[^0-9]/g, "").slice(0, 16);
+        if (inputEl.value !== digits) inputEl.value = digits;
+        if (hintEl) {
+          const suffix = isOptional ? " (opsional saat booking, maks. 16 digit)" : " (wajib 16 digit)";
+          hintEl.textContent = `${digits.length} / 16 digit${suffix}`;
+          hintEl.style.color = digits.length === 16 ? "var(--hijau-emerald)" : "var(--muted)";
+        }
+      };
+      inputEl.addEventListener("input", updateHint);
+      updateHint();
+    }
+    bindKtp16Limit(noKtpPemesanInput, hintKtpPemesanEl, false);
+    bindKtp16Limit(noKtpTamuInput, hintKtpTamuEl, true);
+
+    /* Mode Pemesanan (Diri Sendiri vs Orang Lain) */
+    function setTipePemesanan(mode) {
+      tipePemesananAktif = mode === "ORANG LAIN" ? "ORANG LAIN" : "DIRI SENDIRI";
+      const isOrangLain = tipePemesananAktif === "ORANG LAIN";
+      if (btnModeDiriEl) btnModeDiriEl.classList.toggle("active", !isOrangLain);
+      if (btnModeOrangLainEl) btnModeOrangLainEl.classList.toggle("active", isOrangLain);
+      if (panelTamuOrangLainEl) panelTamuOrangLainEl.classList.toggle("hidden", !isOrangLain);
+      if (labelPanelPemesanEl) {
+        labelPanelPemesanEl.textContent = isOrangLain
+          ? "Data Pemesan (Pihak yang Memesan / Membayar)"
+          : "Data Pemesan (Sekaligus Tamu Check-In)";
+      }
+      if (namaTamuInput) namaTamuInput.required = isOrangLain;
+      if (noHpTamuInput) noHpTamuInput.required = isOrangLain;
+    }
+
+    if (btnModeDiriEl) btnModeDiriEl.addEventListener("click", () => setTipePemesanan("DIRI SENDIRI"));
+    if (btnModeOrangLainEl) btnModeOrangLainEl.addEventListener("click", () => setTipePemesanan("ORANG LAIN"));
+
     /* Foto brastagi.png & banner Bento Grid */
     const brastagiBentoPhotoEl = document.getElementById("brastagi-bento-photo");
     const brastagiBentoImgEl = document.getElementById("brastagi-bento-img");
     let isBrastagiBentoBroken = false;
 
-    brastagiBentoImgEl.addEventListener("error", () => {
-      isBrastagiBentoBroken = true;
-      brastagiBentoImgEl.remove();
-      const ph = document.createElement("div");
-      ph.className = "bento-photo-error";
-      ph.textContent = "Gagal memuat brastagi.png";
-      brastagiBentoPhotoEl.appendChild(ph);
-    });
+    if (brastagiBentoImgEl) {
+      brastagiBentoImgEl.addEventListener("error", () => {
+        isBrastagiBentoBroken = true;
+        brastagiBentoImgEl.remove();
+        const ph = document.createElement("div");
+        ph.className = "bento-photo-error";
+        ph.textContent = "Gagal memuat brastagi.png";
+        if (brastagiBentoPhotoEl) brastagiBentoPhotoEl.appendChild(ph);
+      });
+    }
 
-    brastagiBentoPhotoEl.addEventListener("click", () => {
-      bukaModalFoto("Swalayan Brastagi & Area Wisma", "brastagi.png", isBrastagiBentoBroken);
-    });
+    if (brastagiBentoPhotoEl) {
+      brastagiBentoPhotoEl.addEventListener("click", () => {
+        bukaModalFoto("Swalayan Brastagi & Area Wisma", "brastagi.png", isBrastagiBentoBroken);
+      });
+    }
 
-    document.getElementById("bento-kuliner-card").addEventListener("click", () => {
-      bukaModalFoto("Kuliner Malam & Area Sekitar", "view1.jpeg", false);
-    });
+    const bentoKulinerEl = document.getElementById("bento-kuliner-card");
+    if (bentoKulinerEl) {
+      bentoKulinerEl.addEventListener("click", () => {
+        bukaModalFoto("Kuliner Malam & Area Sekitar", "view1.jpeg", false);
+      });
+    }
 
-    document.getElementById("bento-parkir-card").addEventListener("click", () => {
-      bukaModalFoto("Area Parkir & Depan Wisma", "depanwisma.jpeg", false);
-    });
+    const bentoParkirEl = document.getElementById("bento-parkir-card");
+    if (bentoParkirEl) {
+      bentoParkirEl.addEventListener("click", () => {
+        bukaModalFoto("Area Parkir & Depan Wisma", "depanwisma.jpeg", false);
+      });
+    }
 
     /* Screensaver View Daerah */
     const screensaverStageEl = document.getElementById("screensaver-stage");
@@ -1920,7 +1702,7 @@
     let viewBrokenSet = new Set();
 
     function bukaModalFoto(title, file, isBroken) {
-      if (isBroken) return;
+      if (isBroken || !photoModalEl) return;
       photoModalTitleEl.textContent = title;
       photoModalImgEl.src = file;
       photoModalImgEl.alt = title;
@@ -1928,6 +1710,7 @@
     }
 
     function renderScreensaverDots() {
+      if (!screensaverDotsEl) return;
       screensaverDotsEl.innerHTML = "";
       VIEW_DAERAH_PHOTOS.forEach((item, idx) => {
         const dotBtn = document.createElement("button");
@@ -1940,6 +1723,7 @@
     }
 
     function updateScreensaverCaption() {
+      if (!screensaverTitleEl || !screensaverCounterEl) return;
       const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
       screensaverTitleEl.textContent = item.label;
       let modeText = "Mode manual (klik tab/tombol untuk memilih)";
@@ -1956,6 +1740,7 @@
       activeViewIndex = ((index % total) + total) % total;
       const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
 
+      if (!screensaverStageEl || !screensaverImgEl) return;
       const existingPh = screensaverStageEl.querySelector(".screensaver-placeholder");
       if (existingPh) existingPh.remove();
 
@@ -1977,46 +1762,52 @@
       renderScreensaverDots();
     }
 
-    screensaverImgEl.addEventListener("error", () => {
-      const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
-      viewBrokenSet.add(item.file);
-      screensaverImgEl.style.display = "none";
-      const existingPh = screensaverStageEl.querySelector(".screensaver-placeholder");
-      if (existingPh) existingPh.remove();
-      const ph = document.createElement("div");
-      ph.className = "screensaver-placeholder";
-      ph.textContent = `Gagal memuat ${item.file} (${item.label}) — pastikan file berada di folder yang sama dengan index.html`;
-      screensaverStageEl.insertBefore(ph, screensaverStageEl.firstChild);
-    });
+    if (screensaverImgEl) {
+      screensaverImgEl.addEventListener("error", () => {
+        const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
+        viewBrokenSet.add(item.file);
+        screensaverImgEl.style.display = "none";
+        const existingPh = screensaverStageEl.querySelector(".screensaver-placeholder");
+        if (existingPh) existingPh.remove();
+        const ph = document.createElement("div");
+        ph.className = "screensaver-placeholder";
+        ph.textContent = `Gagal memuat ${item.file} (${item.label}) — pastikan file berada di folder yang sama dengan index.html`;
+        screensaverStageEl.insertBefore(ph, screensaverStageEl.firstChild);
+      });
 
-    screensaverImgEl.addEventListener("load", () => {
-      const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
-      viewBrokenSet.delete(item.file);
-    });
+      screensaverImgEl.addEventListener("load", () => {
+        const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
+        viewBrokenSet.delete(item.file);
+      });
+    }
 
     function startScreensaverLoop() {
       if (screensaverTimer) clearInterval(screensaverTimer);
       screensaverTimer = setInterval(() => {
-        if (isScreensaverAuto && !isHoveredView && photoModalEl.classList.contains("hidden")) {
+        if (isScreensaverAuto && !isHoveredView && photoModalEl && photoModalEl.classList.contains("hidden")) {
           setActiveView(activeViewIndex + 1, true);
         }
       }, 3200);
     }
 
-    btnPrevViewEl.addEventListener("click", () => setActiveView(activeViewIndex - 1, true));
-    btnNextViewEl.addEventListener("click", () => setActiveView(activeViewIndex + 1, true));
-    btnToggleScreensaverEl.addEventListener("click", () => {
-      isScreensaverAuto = !isScreensaverAuto;
-      btnToggleScreensaverEl.textContent = isScreensaverAuto ? "Auto: ON" : "Auto: OFF";
-      btnToggleScreensaverEl.classList.toggle("active", isScreensaverAuto);
-      updateScreensaverCaption();
-    });
-    screensaverStageEl.addEventListener("mouseenter", () => { isHoveredView = true; updateScreensaverCaption(); });
-    screensaverStageEl.addEventListener("mouseleave", () => { isHoveredView = false; updateScreensaverCaption(); });
-    screensaverStageEl.addEventListener("click", () => {
-      const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
-      bukaModalFoto(`Sekilas View - ${item.label}`, item.file, viewBrokenSet.has(item.file));
-    });
+    if (btnPrevViewEl) btnPrevViewEl.addEventListener("click", () => setActiveView(activeViewIndex - 1, true));
+    if (btnNextViewEl) btnNextViewEl.addEventListener("click", () => setActiveView(activeViewIndex + 1, true));
+    if (btnToggleScreensaverEl) {
+      btnToggleScreensaverEl.addEventListener("click", () => {
+        isScreensaverAuto = !isScreensaverAuto;
+        btnToggleScreensaverEl.textContent = isScreensaverAuto ? "Auto: ON" : "Auto: OFF";
+        btnToggleScreensaverEl.classList.toggle("active", isScreensaverAuto);
+        updateScreensaverCaption();
+      });
+    }
+    if (screensaverStageEl) {
+      screensaverStageEl.addEventListener("mouseenter", () => { isHoveredView = true; updateScreensaverCaption(); });
+      screensaverStageEl.addEventListener("mouseleave", () => { isHoveredView = false; updateScreensaverCaption(); });
+      screensaverStageEl.addEventListener("click", () => {
+        const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
+        bukaModalFoto(`Sekilas View - ${item.label}`, item.file, viewBrokenSet.has(item.file));
+      });
+    }
 
     function getRoomPhotos(room) {
       return String(room.nomor_kamar || "").trim() === "206" ? FOTO_KAMAR_206 : [];
@@ -2057,115 +1848,76 @@
     }
 
     function tutupModalFoto() {
+      if (!photoModalEl) return;
       photoModalEl.classList.add("hidden");
       photoModalImgEl.src = "";
     }
-    btnCloseModalEl.addEventListener("click", tutupModalFoto);
-    photoModalEl.addEventListener("click", (e) => { if (e.target === photoModalEl) tutupModalFoto(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !photoModalEl.classList.contains("hidden")) tutupModalFoto(); });
+    if (btnCloseModalEl) btnCloseModalEl.addEventListener("click", tutupModalFoto);
+    if (photoModalEl) photoModalEl.addEventListener("click", (e) => { if (e.target === photoModalEl) tutupModalFoto(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && photoModalEl && !photoModalEl.classList.contains("hidden")) tutupModalFoto(); });
 
+    /* Kontrol Tahap: 0 = Tersembunyi, 1 = Isi Data, 2 = Review, 3 = Pembayaran */
     function setFlowStage(stage) {
       const setStageVisibility = (el, visible) => {
         if (!el) return;
         el.classList.toggle("hidden", !visible);
         el.style.display = visible ? "" : "none";
       };
+
+      if (stage === 0) {
+        setStageVisibility(flowStepsBarEl, false);
+        setStageVisibility(formDataTamuEl, false);
+        setStageVisibility(boxReviewPesananEl, false);
+        setStageVisibility(formBayarEl, false);
+        return;
       }
-    
-      if (flowStepsBarEl) flowStepsBarEl.classList.remove("hidden");
+
+      setStageVisibility(flowStepsBarEl, true);
       if (pillStep1El) pillStep1El.className = "flow-step-pill" + (stage === 1 ? " active" : stage > 1 ? " done" : "");
       if (pillStep2El) pillStep2El.className = "flow-step-pill" + (stage === 2 ? " active" : stage > 2 ? " done" : "");
       if (pillStep3El) pillStep3El.className = "flow-step-pill" + (stage === 3 ? " active" : "");
 
-      if (formDataTamuEl) formDataTamuEl.classList.toggle("hidden", stage !== 1);
-      if (boxReviewPesananEl) boxReviewPesananEl.classList.toggle("hidden", stage !== 2);
-      if (formBayarEl) formBayarEl.classList.toggle("hidden", stage !== 3);
-    }
-
-    let tipePemesananAktif = "DIRI SENDIRI";
-
-    const btnModeDiriEl = document.getElementById("btn-mode-diri");
-    const btnModeOrangLainEl = document.getElementById("btn-mode-orang-lain");
-    const panelTamuOrangLainEl = document.getElementById("panel-tamu-orang-lain");
-    const labelPanelPemesanEl = document.getElementById("label-panel-pemesan");
-
-    const namaPemesanInput = document.getElementById("nama-pemesan");
-    const noKtpPemesanInput = document.getElementById("no-ktp-pemesan");
-    const noHpPemesanInput = document.getElementById("no-hp-pemesan");
-    const namaTamuInput = document.getElementById("nama-tamu");
-    const noKtpTamuInput = document.getElementById("no-ktp-tamu");
-    const noHpTamuInput = document.getElementById("no-hp-tamu");
-
-    function setTipePemesanan(mode) {
-      tipePemesananAktif = mode === "ORANG LAIN" ? "ORANG LAIN" : "DIRI SENDIRI";
-      const isOrangLain = tipePemesananAktif === "ORANG LAIN";
-
-      if (btnModeDiriEl) btnModeDiriEl.classList.toggle("active", !isOrangLain);
-      if (btnModeOrangLainEl) btnModeOrangLainEl.classList.toggle("active", isOrangLain);
-      if (panelTamuOrangLainEl) panelTamuOrangLainEl.classList.toggle("hidden", !isOrangLain);
-      if (labelPanelPemesanEl) {
-        labelPanelPemesanEl.textContent = isOrangLain
-          ? "Data Pemesan (Pihak yang Memesan / Membayar)"
-          : "Data Pemesan (Sekaligus Tamu Check-In)";
-      }
-
-      if (namaTamuInput) namaTamuInput.required = isOrangLain;
-      if (noHpTamuInput) noHpTamuInput.required = isOrangLain;
-    }
-
-    if (btnModeDiriEl) {
-      btnModeDiriEl.addEventListener("click", () => setTipePemesanan("DIRI SENDIRI"));
-    }
-    if (btnModeOrangLainEl) {
-      btnModeOrangLainEl.addEventListener("click", () => setTipePemesanan("ORANG LAIN"));
-    }
-
-    if (btnLanjutFormEl) {
-      btnLanjutFormEl.addEventListener("click", () => {
-        if (!selectedRoom) {
-          alert("Silakan pilih kamar yang tersedia (warna hijau) terlebih dahulu.");
-          return;
-        }
-        if (!setujuKetentuanEl.checked) {
-          alert("Silakan centang persetujuan Syarat & Ketentuan terlebih dahulu.");
-          return;
-        }
-        setFlowStage(1);
-        if (formDataTamuEl) formDataTamuEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-    }
-
-    if (btnLanjutFormEl) {
-      btnLanjutFormEl.addEventListener("click", () => {
-        if (!selectedRoom) {
-          alert("Silakan pilih kamar yang tersedia (warna hijau) terlebih dahulu.");
-          return;
-        }
-        if (!setujuKetentuanEl.checked) {
-          alert("Silakan centang persetujuan Syarat & Ketentuan terlebih dahulu.");
-          return;
-        }
-        setFlowStage(1);
-        if (formDataTamuEl) formDataTamuEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
+      setStageVisibility(formDataTamuEl, stage === 1);
+      setStageVisibility(boxReviewPesananEl, stage === 2);
+      setStageVisibility(formBayarEl, stage === 3);
     }
 
     function updateLanjutButtonState() {
-      btnLanjutFormEl.disabled = !setujuKetentuanEl.checked;
+      if (btnLanjutFormEl && setujuKetentuanEl) {
+        btnLanjutFormEl.disabled = !setujuKetentuanEl.checked;
+      }
     }
 
     function resetTermsCheckbox() {
+      if (!setujuKetentuanEl) return;
       setujuKetentuanEl.checked = false;
       updateLanjutButtonState();
     }
 
-    setujuKetentuanEl.addEventListener("change", () => {
-      updateLanjutButtonState();
-      if (!setujuKetentuanEl.checked) {
-        hentikanTimerPembayaran();
-        setFlowStage(0);
-      }
-    });
+    if (setujuKetentuanEl) {
+      setujuKetentuanEl.addEventListener("change", () => {
+        updateLanjutButtonState();
+        if (!setujuKetentuanEl.checked) {
+          hentikanTimerPembayaran();
+          setFlowStage(0);
+        }
+      });
+    }
+
+    if (btnLanjutFormEl) {
+      btnLanjutFormEl.addEventListener("click", () => {
+        if (!selectedRoom) {
+          alert("Silakan pilih kamar yang tersedia (warna hijau) terlebih dahulu.");
+          return;
+        }
+        if (!setujuKetentuanEl || !setujuKetentuanEl.checked) {
+          alert("Silakan centang persetujuan Syarat & Ketentuan terlebih dahulu.");
+          return;
+        }
+        setFlowStage(1);
+        if (formDataTamuEl) formDataTamuEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
 
     function getLocalYMD(offsetDays = 0) {
       const d = new Date(Date.now() + offsetDays * 86400000);
@@ -2251,7 +2003,7 @@
 
     function getRoomFacilities(room) {
       const harga = Number(room.harga) || 0;
-      let baseFacilities = FASILITAS_PER_HARGA[harga] || (harga >= 250000 ? FASILITAS_250K_300K : harga <= 150000 ? FASILITAS_150K : FASILITAS_200K);
+      const baseFacilities = FASILITAS_PER_HARGA[harga] || (harga >= 250000 ? FASILITAS_250K_300K : harga <= 150000 ? FASILITAS_150K : FASILITAS_200K);
       return [getSmokingType(room), ...baseFacilities];
     }
 
@@ -2417,13 +2169,13 @@
             }
             document.querySelectorAll(".room-tile").forEach((el) => el.classList.remove("selected"));
             tile.classList.add("selected");
-            selectedRoom = room;
+            selectedRoom = { ...room, harga: parseHargaSheet(room.harga) };
 
             resetTermsCheckbox();
             setFlowStage(0);
-            fasilitasJudulKamarEl.textContent = `${room.nomor_kamar} - ${room.nama_kamar} (${formatRp(room.harga)} / malam)`;
-            daftarFasilitasEl.innerHTML = getRoomFacilities(room).map((f) => `<li>${f}</li>`).join("");
-            renderRoomPhotos(room);
+            fasilitasJudulKamarEl.textContent = `${selectedRoom.nomor_kamar} - ${selectedRoom.nama_kamar} (${formatRp(selectedRoom.harga)} / malam)`;
+            daftarFasilitasEl.innerHTML = getRoomFacilities(selectedRoom).map((f) => `<li>${f}</li>`).join("");
+            renderRoomPhotos(selectedRoom);
             boxFasilitasEl.classList.remove("hidden");
             syncDurasiDanHarga();
             boxFasilitasEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -2433,7 +2185,7 @@
       });
 
       if (stillSelectedRoom) {
-        selectedRoom = stillSelectedRoom;
+        selectedRoom = { ...stillSelectedRoom, harga: parseHargaSheet(stillSelectedRoom.harga) };
         if (wasFasilitasOpen) {
           renderRoomPhotos(selectedRoom);
           boxFasilitasEl.classList.remove("hidden");
@@ -2448,101 +2200,110 @@
       syncDurasiDanHarga();
     }
 
-    /* TAHAP 1: Klik Lanjut dari Syarat Ketentuan -> Form Pengisian Data Tamu */
+    /* TAHAP 1 -> TAHAP 2: Validasi Data & Tampilkan Review Pesanan */
     formDataTamuEl.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!selectedRoom) return;
+      e.preventDefault();
+      if (!selectedRoom) {
+        alert("Silakan pilih kamar terlebih dahulu.");
+        return;
+      }
 
-    const ci = tglCheckinEl.value;
-    const co = tglCheckoutEl.value;
-    const nights = hitungMalam(ci, co);
+      const ci = tglCheckinEl.value;
+      const co = tglCheckoutEl.value;
+      const nights = hitungMalam(ci, co);
 
-    if (nights < 1) {
-      alert("Tanggal Check-Out harus minimal 1 hari setelah Tanggal Check-In.");
-      return;
-    }
-    if (cariBookingBentrok(selectedRoom.nomor_kamar, ci, co)) {
-      alert("Tanggal yang dipilih bentrok dengan pesanan lain pada kamar ini.");
-      return;
-    }
+      if (nights < 1) {
+        alert("Tanggal Check-Out harus minimal 1 hari setelah Tanggal Check-In.");
+        return;
+      }
+      if (cariBookingBentrok(selectedRoom.nomor_kamar, ci, co)) {
+        alert("Tanggal yang dipilih bentrok dengan pesanan lain pada kamar ini.");
+        return;
+      }
 
-    const namaPemesan = namaPemesanInput ? namaPemesanInput.value.trim() : "";
-    const noKtpPemesan = noKtpPemesanInput ? noKtpPemesanInput.value.trim() : "";
-    const noHpPemesan = noHpPemesanInput ? noHpPemesanInput.value.trim() : "";
+      const namaPemesan = namaPemesanInput ? namaPemesanInput.value.trim() : "";
+      const noKtpPemesan = noKtpPemesanInput ? noKtpPemesanInput.value.replace(/[^0-9]/g, "").slice(0, 16) : "";
+      const noHpPemesan = noHpPemesanInput ? noHpPemesanInput.value.trim() : "";
 
-    const isOrangLain = tipePemesananAktif === "ORANG LAIN";
-    const namaTamu = isOrangLain ? (namaTamuInput ? namaTamuInput.value.trim() : "") : namaPemesan;
-    const noKtpTamu = isOrangLain ? ((noKtpTamuInput && noKtpTamuInput.value.trim()) || "-") : noKtpPemesan;
-    const noHpTamu = isOrangLain ? (noHpTamuInput ? noHpTamuInput.value.trim() : "") : noHpPemesan;
+      if (!namaPemesan || !noHpPemesan) {
+        alert("Silakan lengkapi Nama dan Nomor HP pemesan.");
+        return;
+      }
+      if (noKtpPemesan.length !== 16) {
+        alert("Nomor KTP Pemesan harus tepat 16 digit angka.");
+        if (noKtpPemesanInput) noKtpPemesanInput.focus();
+        return;
+      }
 
-    if (!namaPemesan || !noKtpPemesan || !noHpPemesan) {
-      alert("Silakan lengkapi Nama, Nomor KTP, dan Nomor HP pemesan.");
-      return;
-    }
-    if (isOrangLain && (!namaTamu || !noHpTamu)) {
-      alert("Silakan lengkapi Nama dan Nomor HP tamu yang akan menginap.");
-      return;
-    }
+      const isOrangLain = tipePemesananAktif === "ORANG LAIN";
+      const namaTamu = isOrangLain ? (namaTamuInput ? namaTamuInput.value.trim() : "") : namaPemesan;
+      const rawKtpTamu = isOrangLain && noKtpTamuInput ? noKtpTamuInput.value.replace(/[^0-9]/g, "").slice(0, 16) : "";
+      if (isOrangLain && rawKtpTamu && rawKtpTamu.length !== 16) {
+        alert("Jika mengisi Nomor KTP Tamu, jumlahnya harus 16 digit angka.");
+        if (noKtpTamuInput) noKtpTamuInput.focus();
+        return;
+      }
+      const noKtpTamu = isOrangLain ? (rawKtpTamu || "-") : noKtpPemesan;
+      const noHpTamu = isOrangLain ? (noHpTamuInput ? noHpTamuInput.value.trim() : "") : noHpPemesan;
 
-    const smokeType = getSmokingType(selectedRoom);
-    const total = nights * selectedRoom.harga;
+      if (isOrangLain && (!namaTamu || !noHpTamu)) {
+        alert("Silakan lengkapi Nama dan Nomor HP tamu yang akan menginap.");
+        return;
+      }
 
-    draftPesanan = {
-      kode_pesanan: draftPesanan ? draftPesanan.kode_pesanan : generateKodePesanan(),
-      tipe_pemesanan: tipePemesananAktif,
-      nama_pemesan: namaPemesan,
-      no_ktp_pemesan: noKtpPemesan,
-      no_hp_pemesan: noHpPemesan,
-      nama_tamu: namaTamu,
-      no_ktp_tamu: noKtpTamu,
-      no_hp_tamu: noHpTamu,
-      nama_ktp: namaTamu,
-      nomor_ktp: noKtpTamu,
-      nomor_hp: noHpTamu,
-      tgl_checkin: ci,
-      tgl_checkout: co,
-      malam: nights,
-      kode_kamar: selectedRoom.kode_kamar,
-      nama_kamar: selectedRoom.nama_kamar,
-      nomor_kamar: selectedRoom.nomor_kamar,
-      tipe_rokok: smokeType,
-      tarif_per_malam: selectedRoom.harga,
-      total_bayar: total
-    };
+      const tarifPerMalam = parseHargaSheet(selectedRoom.harga);
+      const smokeType = getSmokingType(selectedRoom);
+      const total = nights * tarifPerMalam;
 
-    const elRevNama = document.getElementById("rev-nama");
-    const elRevKtp = document.getElementById("rev-ktp");
-    const elRevHp = document.getElementById("rev-hp");
-    if (elRevNama) elRevNama.textContent = draftPesanan.nama_tamu;
-    if (elRevKtp) elRevKtp.textContent = draftPesanan.no_ktp_tamu;
-    if (elRevHp) elRevHp.textContent = draftPesanan.no_hp_tamu;
+      draftPesanan = {
+        kode_pesanan: draftPesanan ? draftPesanan.kode_pesanan : generateKodePesanan(),
+        tipe_pemesanan: tipePemesananAktif,
+        nama_pemesan: namaPemesan,
+        no_ktp_pemesan: noKtpPemesan,
+        no_hp_pemesan: noHpPemesan,
+        nama_tamu: namaTamu,
+        no_ktp_tamu: noKtpTamu,
+        no_hp_tamu: noHpTamu,
+        nama_ktp: namaTamu,
+        nomor_ktp: noKtpTamu,
+        nomor_hp: noHpTamu,
+        tgl_checkin: ci,
+        tgl_checkout: co,
+        malam: nights,
+        kode_kamar: selectedRoom.kode_kamar,
+        nama_kamar: selectedRoom.nama_kamar,
+        nomor_kamar: selectedRoom.nomor_kamar,
+        tipe_rokok: smokeType,
+        tarif_per_malam: tarifPerMalam,
+        total_bayar: total
+      };
 
-    const elRevJenis = document.getElementById("rev-jenis");
-    const elRevNamaPemesan = document.getElementById("rev-nama-pemesan");
-    const elRevKtpPemesan = document.getElementById("rev-ktp-pemesan");
-    const elRevHpPemesan = document.getElementById("rev-hp-pemesan");
-    const elRevNamaTamu = document.getElementById("rev-nama-tamu");
-    const elRevKtpTamu = document.getElementById("rev-ktp-tamu");
-    const elRevHpTamu = document.getElementById("rev-hp-tamu");
+      const elRevJenis = document.getElementById("rev-jenis");
+      const elRevNamaPemesan = document.getElementById("rev-nama-pemesan");
+      const elRevKtpPemesan = document.getElementById("rev-ktp-pemesan");
+      const elRevHpPemesan = document.getElementById("rev-hp-pemesan");
+      const elRevNama = document.getElementById("rev-nama");
+      const elRevKtp = document.getElementById("rev-ktp");
+      const elRevHp = document.getElementById("rev-hp");
 
-    if (elRevJenis) elRevJenis.textContent = isOrangLain ? "Pesan untuk Orang Lain" : "Pesan untuk Diri Sendiri";
-    if (elRevNamaPemesan) elRevNamaPemesan.textContent = draftPesanan.nama_pemesan;
-    if (elRevKtpPemesan) elRevKtpPemesan.textContent = draftPesanan.no_ktp_pemesan;
-    if (elRevHpPemesan) elRevHpPemesan.textContent = draftPesanan.no_hp_pemesan;
-    if (elRevNamaTamu) elRevNamaTamu.textContent = draftPesanan.nama_tamu;
-    if (elRevKtpTamu) elRevKtpTamu.textContent = draftPesanan.no_ktp_tamu;
-    if (elRevHpTamu) elRevHpTamu.textContent = draftPesanan.no_hp_tamu;
+      if (elRevJenis) elRevJenis.textContent = isOrangLain ? "Pesan untuk Orang Lain" : "Pesan untuk Diri Sendiri";
+      if (elRevNamaPemesan) elRevNamaPemesan.textContent = draftPesanan.nama_pemesan;
+      if (elRevKtpPemesan) elRevKtpPemesan.textContent = draftPesanan.no_ktp_pemesan;
+      if (elRevHpPemesan) elRevHpPemesan.textContent = draftPesanan.no_hp_pemesan;
+      if (elRevNama) elRevNama.textContent = draftPesanan.nama_tamu;
+      if (elRevKtp) elRevKtp.textContent = draftPesanan.no_ktp_tamu;
+      if (elRevHp) elRevHp.textContent = draftPesanan.no_hp_tamu;
 
-    document.getElementById("rev-kamar").textContent = `Room ${draftPesanan.nomor_kamar} - ${draftPesanan.nama_kamar} (${draftPesanan.kode_kamar}) [${draftPesanan.tipe_rokok}]`;
-    document.getElementById("rev-checkin").textContent = `${draftPesanan.tgl_checkin} (12.00 WIB)`;
-    document.getElementById("rev-checkout").textContent = `${draftPesanan.tgl_checkout} (12.00 WIB)`;
-    document.getElementById("rev-malam").textContent = `${draftPesanan.malam} malam`;
-    document.getElementById("rev-tarif").textContent = formatRp(draftPesanan.tarif_per_malam);
-    document.getElementById("rev-total").textContent = formatRp(draftPesanan.total_bayar);
+      document.getElementById("rev-kamar").textContent = `Room ${draftPesanan.nomor_kamar} - ${draftPesanan.nama_kamar} (${draftPesanan.kode_kamar}) [${draftPesanan.tipe_rokok}]`;
+      document.getElementById("rev-checkin").textContent = `${draftPesanan.tgl_checkin} (12.00 WIB)`;
+      document.getElementById("rev-checkout").textContent = `${draftPesanan.tgl_checkout} (12.00 WIB)`;
+      document.getElementById("rev-malam").textContent = `${draftPesanan.malam} malam`;
+      document.getElementById("rev-tarif").textContent = formatRp(draftPesanan.tarif_per_malam);
+      document.getElementById("rev-total").textContent = formatRp(draftPesanan.total_bayar);
 
-    setFlowStage(2);
-    boxReviewPesananEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  });
+      setFlowStage(2);
+      boxReviewPesananEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
 
     /* Tombol Ubah Data Tamu dari Halaman Review */
     document.getElementById("btn-edit-data").addEventListener("click", () => {
@@ -2552,10 +2313,17 @@
 
     /* TAHAP 2 -> TAHAP 3: Lanjut ke Menu Pembayaran */
     document.getElementById("btn-lanjut-pembayaran").addEventListener("click", () => {
-      if (!draftPesanan) return;
+      if (!draftPesanan) {
+        alert("Data pesanan belum lengkap. Silakan isi data terlebih dahulu.");
+        return;
+      }
+
+      const infoPihak = draftPesanan.tipe_pemesanan === "ORANG LAIN"
+        ? `Pemesan: ${draftPesanan.nama_pemesan} (${draftPesanan.no_hp_pemesan}) | Tamu: ${draftPesanan.nama_tamu} (${draftPesanan.no_hp_tamu})`
+        : `${draftPesanan.nama_tamu} (${draftPesanan.no_hp_tamu})`;
 
       document.getElementById("pay-kode-pesanan").textContent = draftPesanan.kode_pesanan;
-      document.getElementById("pay-nama-pemesan").textContent = `${draftPesanan.nama_ktp} (${draftPesanan.nomor_hp})`;
+      document.getElementById("pay-nama-pemesan").textContent = infoPihak;
       document.getElementById("pay-kamar-jadwal").textContent = `Room ${draftPesanan.nomor_kamar} (${draftPesanan.tgl_checkin} s/d ${draftPesanan.tgl_checkout}, ${draftPesanan.malam} malam)`;
       document.getElementById("pay-total-badge").textContent = formatRp(draftPesanan.total_bayar);
 
@@ -2711,14 +2479,14 @@
               `Transfer ke tujuan berikut dalam waktu <strong>30 menit</strong>:<br>${DETAIL_PEMBAYARAN[metode] || ""}<br>` +
               `<span style="color: var(--muted);">DANA: 085299996123 a.n. Rizky tokanto | GOPAY: 085299996123 a.n. Silvia Anggraini | BSI: 7309550441 a.n. CALVIN FERNANDO</span>`;
           }
-          if (typeof catatPesananMenungguPembayaran === "function") {
+          if (draftPesanan) {
             await catatPesananMenungguPembayaran(metode);
           }
         } else {
           if (infoRekeningEl) infoRekeningEl.innerHTML = "";
           if (buktiInputEl) buktiInputEl.value = "";
           if (!pendingBookingRecord) {
-            if (typeof hentikanTimerPembayaran === "function") hentikanTimerPembayaran();
+            hentikanTimerPembayaran();
             if (countdownBannerEl) countdownBannerEl.classList.add("hidden");
           }
         }
@@ -2783,45 +2551,47 @@
           nama_file_bukti: namaBukti,
           bukti_base64: buktiBase64
         };
-        
-      try {
-        if (APPS_SCRIPT_URL) {
-          await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+
+        try {
+          if (APPS_SCRIPT_URL) {
+            await fetch(APPS_SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+          }
+
+          hentikanTimerPembayaran();
+          pendingBookingRecord = null;
+
+          tampilkanInvoice({
+            waktu_pesan: new Date().toLocaleString("id-ID"),
+            kode_pesanan: draftPesanan.kode_pesanan,
+            tgl_checkin: draftPesanan.tgl_checkin,
+            tgl_checkout: draftPesanan.tgl_checkout,
+            malam: draftPesanan.malam,
+            nomor_kamar: draftPesanan.nomor_kamar,
+            nama_kamar: draftPesanan.nama_kamar,
+            kode_kamar: draftPesanan.kode_kamar,
+            tipe_rokok: draftPesanan.tipe_rokok,
+            nama_ktp: draftPesanan.nama_ktp,
+            nomor_ktp: draftPesanan.nomor_ktp,
+            nomor_hp: draftPesanan.nomor_hp,
+            metode_pembayaran: metode,
+            tarif_per_malam: draftPesanan.tarif_per_malam,
+            total_bayar: draftPesanan.total_bayar,
+            link_bukti: namaBukti,
+            status_pesanan: "BOOKED (RESERVASI)"
           });
+        } catch (err) {
+          alert("Gagal mengirim konfirmasi pembayaran. Coba lagi.");
+          if (btnSubmitEl) {
+            btnSubmitEl.disabled = false;
+            btnSubmitEl.textContent = "Konfirmasi Pembayaran & Terbitkan Invoice";
+          }
         }
-
-        hentikanTimerPembayaran();
-        pendingBookingRecord = null;
-
-        tampilkanInvoice({
-          waktu_pesan: new Date().toLocaleString("id-ID"),
-          kode_pesanan: draftPesanan.kode_pesanan,
-          tgl_checkin: draftPesanan.tgl_checkin,
-          tgl_checkout: draftPesanan.tgl_checkout,
-          malam: draftPesanan.malam,
-          nomor_kamar: draftPesanan.nomor_kamar,
-          nama_kamar: draftPesanan.nama_kamar,
-          kode_kamar: draftPesanan.kode_kamar,
-          tipe_rokok: draftPesanan.tipe_rokok,
-          nama_ktp: draftPesanan.nama_ktp,
-          nomor_ktp: draftPesanan.nomor_ktp,
-          nomor_hp: draftPesanan.nomor_hp,
-          metode_pembayaran: metode,
-          tarif_per_malam: draftPesanan.tarif_per_malam,
-          total_bayar: draftPesanan.total_bayar,
-          link_bukti: namaBukti,
-          status_pesanan: "BOOKED (RESERVASI)"
-        });
-      } catch (err) {
-        alert("Gagal mengirim konfirmasi pembayaran. Coba lagi.");
-        btnSubmitEl.disabled = false;
-        btnSubmitEl.textContent = "Konfirmasi Pembayaran & Terbitkan Invoice";
-      }
-    });
+      });
     }
 
     function tampilkanInvoice(inv) {
@@ -2838,8 +2608,9 @@
       document.getElementById("out-metode").textContent = inv.metode_pembayaran;
       document.getElementById("out-bukti").textContent = inv.link_bukti || "-";
 
+      const tarifSatuan = parseHargaSheet(inv.tarif_per_malam) || Math.round((parseHargaSheet(inv.total_bayar) || 0) / Math.max(1, Number(inv.malam) || 1));
       document.getElementById("inv-deskripsi-kamar").textContent = `Room ${inv.nomor_kamar} - ${inv.nama_kamar} (${inv.kode_kamar}) [${inv.tipe_rokok}]`;
-      document.getElementById("inv-tarif-satuan").textContent = formatRp(inv.tarif_per_malam);
+      document.getElementById("inv-tarif-satuan").textContent = formatRp(tarifSatuan);
       document.getElementById("inv-jumlah-malam").textContent = `${inv.malam} malam`;
       document.getElementById("inv-subtotal").textContent = formatRp(inv.total_bayar);
       document.getElementById("out-total").textContent = formatRp(inv.total_bayar);
