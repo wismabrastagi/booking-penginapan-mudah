@@ -1396,29 +1396,58 @@
       </div>
 
       <!-- TAHAP 1: Form Pengisian Data Tamu -->
-      <form id="form-data-tamu" class="hidden" style="margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 18px;">
-        <h2 style="margin: 0 0 6px;">Tahap 1: Pengisian Data Tamu</h2>
-        <p style="margin: 0 0 14px; font-size: 13px; color: var(--muted);">Lengkapi identitas tamu terlebih dahulu sebelum meninjau ulang pesanan kamar.</p>
+      <form id="form-data-tamu" class="hidden">
+        <h3>Pengisian Data Pemesanan</h3>
 
-        <div>
-          <label for="nama-ktp">Nama Sesuai KTP</label>
-          <input type="text" id="nama-ktp" required placeholder="Nama lengkap sesuai KTP" />
+        <!-- Tombol Pilihan: Diri Sendiri vs Orang Lain -->
+        <div class="booking-mode-grid" role="group" aria-label="Jenis Pemesanan">
+          <button type="button" class="booking-mode-btn active" id="btn-mode-diri" data-mode="DIRI SENDIRI">
+            <span class="booking-mode-title">Pesan untuk Diri Sendiri</span>
+            <span class="booking-mode-sub">Data pemesan sekaligus sebagai tamu yang akan check-in.</span>
+          </button>
+          <button type="button" class="booking-mode-btn" id="btn-mode-orang-lain" data-mode="ORANG LAIN">
+            <span class="booking-mode-title">Pesan untuk Orang Lain</span>
+            <span class="booking-mode-sub">Isi data pemesan dan data tamu yang akan check-in secara terpisah.</span>
+          </button>
         </div>
 
-        <div style="margin-top: 12px;">
-          <label for="no-ktp">Nomor KTP</label>
-          <input type="text" id="no-ktp" required pattern="[0-9]{16}" maxlength="16" placeholder="16 digit nomor KTP" />
+        <!-- Panel Data Pemesan -->
+        <div class="party-box">
+          <div class="party-title" id="label-panel-pemesan">Data Pemesan (Sekaligus Tamu Check-In)</div>
+          <div class="grid-2">
+            <div class="full">
+              <label for="nama-pemesan">Nama Pemesan (Sesuai KTP)</label>
+              <input type="text" id="nama-pemesan" required placeholder="Nama lengkap pemesan sesuai KTP" />
+            </div>
+            <div>
+              <label for="no-ktp-pemesan">Nomor KTP Pemesan</label>
+              <input type="text" id="no-ktp-pemesan" required placeholder="16 digit nomor KTP pemesan" />
+            </div>
+            <div>
+              <label for="no-hp-pemesan">Nomor HP Pemesan</label>
+              <input type="tel" id="no-hp-pemesan" required placeholder="Contoh: 081234567890" />
+            </div>
+          </div>
         </div>
 
-        <div style="margin-top: 12px;">
-          <label for="no-hp">Nomor HP Pelanggan</label>
-          <input type="tel" id="no-hp" required pattern="[0-9+\-\s]{9,16}" placeholder="Contoh: 081234567890" />
+        <!-- Panel Data Tamu Menginap (Muncul hanya jika pilih "Pesan untuk Orang Lain") -->
+        <div id="panel-tamu-orang-lain" class="party-box guest-box hidden">
+          <div class="party-title">Data Tamu Yang Akan Check-In / Menginap</div>
+          <div class="grid-2">
+            <div class="full">
+              <label for="nama-tamu">Nama Tamu Menginap (Sesuai KTP)</label>
+              <input type="text" id="nama-tamu" placeholder="Nama lengkap tamu yang akan check-in" />
+            </div>
+            <div>
+              <label for="no-ktp-tamu">Nomor KTP Tamu (Opsional saat booking, wajib saat check-in)</label>
+              <input type="text" id="no-ktp-tamu" placeholder="16 digit nomor KTP tamu" />
+            </div>
+            <div>
+              <label for="no-hp-tamu">Nomor HP Tamu</label>
+              <input type="tel" id="no-hp-tamu" placeholder="Contoh: 081298765432" />
+            </div>
+          </div>
         </div>
-
-        <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
-          <button type="submit" class="btn" id="btn-ke-review">Lanjut ke Review Pesanan &raquo;</button>
-        </div>
-      </form>
 
       <!-- TAHAP 2: Review Pesanan Kamar -->
       <div id="box-review-pesanan" class="review-card hidden">
@@ -2306,69 +2335,100 @@
     }
 
     /* TAHAP 1: Klik Lanjut dari Syarat Ketentuan -> Form Pengisian Data Tamu */
-    btnLanjutFormEl.addEventListener("click", () => {
-      if (!selectedRoom || getRoomVisualState(selectedRoom).color !== "green") return;
-      if (!setujuKetentuanEl.checked) {
-        alert("Silakan centang checklist persetujuan Syarat dan Ketentuan terlebih dahulu.");
-        return;
-      }
-      setFlowStage(1);
-      formDataTamuEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-
-    /* Submit Form Pengisian Data Tamu -> Masuk ke TAHAP 2: Review Pesanan */
     formDataTamuEl.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!selectedRoom) return;
+    e.preventDefault();
+    if (!selectedRoom) return;
 
-      const ci = tglCheckinEl.value;
-      const co = tglCheckoutEl.value;
-      const nights = hitungMalam(ci, co);
+    const ci = tglCheckinEl.value;
+    const co = tglCheckoutEl.value;
+    const nights = hitungMalam(ci, co);
 
-      if (nights < 1) {
-        alert("Tanggal Check-Out harus minimal 1 hari setelah Tanggal Check-In.");
-        return;
-      }
-      if (cariBookingBentrok(selectedRoom.nomor_kamar, ci, co)) {
-        alert("Tanggal yang dipilih bentrok dengan pesanan lain pada kamar ini.");
-        return;
-      }
+    if (nights < 1) {
+      alert("Tanggal Check-Out harus minimal 1 hari setelah Tanggal Check-In.");
+      return;
+    }
+    if (cariBookingBentrok(selectedRoom.nomor_kamar, ci, co)) {
+      alert("Tanggal yang dipilih bentrok dengan pesanan lain pada kamar ini.");
+      return;
+    }
 
-      const namaKtp = document.getElementById("nama-ktp").value.trim();
-      const nomorKtp = document.getElementById("no-ktp").value.trim();
-      const nomorHp = document.getElementById("no-hp").value.trim();
-      const smokeType = getSmokingType(selectedRoom);
-      const total = nights * selectedRoom.harga;
+    const namaPemesan = namaPemesanInput ? namaPemesanInput.value.trim() : "";
+    const noKtpPemesan = noKtpPemesanInput ? noKtpPemesanInput.value.trim() : "";
+    const noHpPemesan = noHpPemesanInput ? noHpPemesanInput.value.trim() : "";
 
-      draftPesanan = {
-        kode_pesanan: draftPesanan ? draftPesanan.kode_pesanan : generateKodePesanan(),
-        tgl_checkin: ci,
-        tgl_checkout: co,
-        malam: nights,
-        kode_kamar: selectedRoom.kode_kamar,
-        nama_kamar: selectedRoom.nama_kamar,
-        nomor_kamar: selectedRoom.nomor_kamar,
-        tipe_rokok: smokeType,
-        tarif_per_malam: selectedRoom.harga,
-        total_bayar: total,
-        nama_ktp: namaKtp,
-        nomor_ktp: nomorKtp,
-        nomor_hp: nomorHp
-      };
+    const isOrangLain = tipePemesananAktif === "ORANG LAIN";
+    const namaTamu = isOrangLain ? (namaTamuInput ? namaTamuInput.value.trim() : "") : namaPemesan;
+    const noKtpTamu = isOrangLain ? ((noKtpTamuInput && noKtpTamuInput.value.trim()) || "-") : noKtpPemesan;
+    const noHpTamu = isOrangLain ? (noHpTamuInput ? noHpTamuInput.value.trim() : "") : noHpPemesan;
 
-      document.getElementById("rev-nama").textContent = draftPesanan.nama_ktp;
-      document.getElementById("rev-ktp").textContent = draftPesanan.nomor_ktp;
-      document.getElementById("rev-hp").textContent = draftPesanan.nomor_hp;
-      document.getElementById("rev-kamar").textContent = `Room ${draftPesanan.nomor_kamar} - ${draftPesanan.nama_kamar} (${draftPesanan.kode_kamar}) [${draftPesanan.tipe_rokok}]`;
-      document.getElementById("rev-checkin").textContent = `${draftPesanan.tgl_checkin} (12.00 WIB)`;
-      document.getElementById("rev-checkout").textContent = `${draftPesanan.tgl_checkout} (12.00 WIB)`;
-      document.getElementById("rev-malam").textContent = `${draftPesanan.malam} malam`;
-      document.getElementById("rev-tarif").textContent = formatRp(draftPesanan.tarif_per_malam);
-      document.getElementById("rev-total").textContent = formatRp(draftPesanan.total_bayar);
+    if (!namaPemesan || !noKtpPemesan || !noHpPemesan) {
+      alert("Silakan lengkapi Nama, Nomor KTP, dan Nomor HP pemesan.");
+      return;
+    }
+    if (isOrangLain && (!namaTamu || !noHpTamu)) {
+      alert("Silakan lengkapi Nama dan Nomor HP tamu yang akan menginap.");
+      return;
+    }
 
-      setFlowStage(2);
-      boxReviewPesananEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
+    const smokeType = getSmokingType(selectedRoom);
+    const total = nights * selectedRoom.harga;
+
+    draftPesanan = {
+      kode_pesanan: draftPesanan ? draftPesanan.kode_pesanan : generateKodePesanan(),
+      tipe_pemesanan: tipePemesananAktif,
+      nama_pemesan: namaPemesan,
+      no_ktp_pemesan: noKtpPemesan,
+      no_hp_pemesan: noHpPemesan,
+      nama_tamu: namaTamu,
+      no_ktp_tamu: noKtpTamu,
+      no_hp_tamu: noHpTamu,
+      nama_ktp: namaTamu,
+      nomor_ktp: noKtpTamu,
+      nomor_hp: noHpTamu,
+      tgl_checkin: ci,
+      tgl_checkout: co,
+      malam: nights,
+      kode_kamar: selectedRoom.kode_kamar,
+      nama_kamar: selectedRoom.nama_kamar,
+      nomor_kamar: selectedRoom.nomor_kamar,
+      tipe_rokok: smokeType,
+      tarif_per_malam: selectedRoom.harga,
+      total_bayar: total
+    };
+
+    const elRevNama = document.getElementById("rev-nama");
+    const elRevKtp = document.getElementById("rev-ktp");
+    const elRevHp = document.getElementById("rev-hp");
+    if (elRevNama) elRevNama.textContent = draftPesanan.nama_tamu;
+    if (elRevKtp) elRevKtp.textContent = draftPesanan.no_ktp_tamu;
+    if (elRevHp) elRevHp.textContent = draftPesanan.no_hp_tamu;
+
+    const elRevJenis = document.getElementById("rev-jenis");
+    const elRevNamaPemesan = document.getElementById("rev-nama-pemesan");
+    const elRevKtpPemesan = document.getElementById("rev-ktp-pemesan");
+    const elRevHpPemesan = document.getElementById("rev-hp-pemesan");
+    const elRevNamaTamu = document.getElementById("rev-nama-tamu");
+    const elRevKtpTamu = document.getElementById("rev-ktp-tamu");
+    const elRevHpTamu = document.getElementById("rev-hp-tamu");
+
+    if (elRevJenis) elRevJenis.textContent = isOrangLain ? "Pesan untuk Orang Lain" : "Pesan untuk Diri Sendiri";
+    if (elRevNamaPemesan) elRevNamaPemesan.textContent = draftPesanan.nama_pemesan;
+    if (elRevKtpPemesan) elRevKtpPemesan.textContent = draftPesanan.no_ktp_pemesan;
+    if (elRevHpPemesan) elRevHpPemesan.textContent = draftPesanan.no_hp_pemesan;
+    if (elRevNamaTamu) elRevNamaTamu.textContent = draftPesanan.nama_tamu;
+    if (elRevKtpTamu) elRevKtpTamu.textContent = draftPesanan.no_ktp_tamu;
+    if (elRevHpTamu) elRevHpTamu.textContent = draftPesanan.no_hp_tamu;
+
+    document.getElementById("rev-kamar").textContent = `Room ${draftPesanan.nomor_kamar} - ${draftPesanan.nama_kamar} (${draftPesanan.kode_kamar}) [${draftPesanan.tipe_rokok}]`;
+    document.getElementById("rev-checkin").textContent = `${draftPesanan.tgl_checkin} (12.00 WIB)`;
+    document.getElementById("rev-checkout").textContent = `${draftPesanan.tgl_checkout} (12.00 WIB)`;
+    document.getElementById("rev-malam").textContent = `${draftPesanan.malam} malam`;
+    document.getElementById("rev-tarif").textContent = formatRp(draftPesanan.tarif_per_malam);
+    document.getElementById("rev-total").textContent = formatRp(draftPesanan.total_bayar);
+
+    setFlowStage(2);
+    boxReviewPesananEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
 
     /* Tombol Ubah Data Tamu dari Halaman Review */
     document.getElementById("btn-edit-data").addEventListener("click", () => {
@@ -2696,6 +2756,59 @@
     .stamp-inner { border-top: 1px solid #1e3a8a; border-bottom: 1px solid #1e3a8a; padding: 2px 4px; margin: 2px 0; font-size: 9px; letter-spacing: 0.5px; }
     .signature-script { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 22px; color: #0f172a; margin-left: -18px; margin-top: 8px; }
     .sign-line { width: 190px; border-top: 1px solid #334155; padding-top: 5px; font-weight: 700; font-size: 12.5px; }
+    .text-right { text-align: right !important; }
+    .booking-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .booking-mode-btn {
+      text-align: left;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: 0.16s ease;
+    }
+
+    .booking-mode-btn.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .booking-mode-title { display: block; font-size: 14px; font-weight: 700; color: #0f172a; }
+    .booking-mode-sub { display: block; font-size: 12px; color: #64748b; margin-top: 2px; }
+
+    .party-box {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .party-box.guest-box {
+      border-color: #93c5fd;
+      background: #f0f9ff;
+    }
+
+    .party-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .booking-mode-grid { grid-template-columns: 1fr; }
+    }
+
     .text-right { text-align: right !important; }
   </style>
 </head>
