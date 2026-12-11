@@ -2432,7 +2432,7 @@
       syncDurasiDanHarga();
     }
 
-    /* TAHAP 1: Klik Lanjut dari Syarat Ketentuan -> Form Pengisian Data Tamu */
+     /* TAHAP 1: Klik Lanjut dari Syarat Ketentuan -> Form Pengisian Data Tamu */
     btnLanjutFormEl.addEventListener("click", () => {
       if (!selectedRoom || getRoomVisualState(selectedRoom).color !== "green") return;
       if (!setujuKetentuanEl.checked) {
@@ -2459,48 +2459,6 @@
 
       const smokeType = getSmokingType(selectedRoom);
       const total = nights * selectedRoom.harga;
-
-      draftPesanan = {
-        kode_pesanan: draftPesanan ? draftPesanan.kode_pesanan : generateKodePesanan(),
-        tipe_pemesanan: tipePemesananAktif,
-        nama_pemesan: namaPemesan,
-        no_ktp_pemesan: noKtpPemesan,
-        no_hp_pemesan: noHpPemesan,
-        nama_tamu: namaTamu,
-        no_ktp_tamu: noKtpTamu,
-        no_hp_tamu: noHpTamu,
-        nama_ktp: namaTamu,
-        nomor_ktp: noKtpTamu,
-        nomor_hp: noHpTamu,
-        tgl_checkin: ci,
-        tgl_checkout: co,
-        malam: nights,
-        kode_kamar: selectedRoom.kode_kamar,
-        nama_kamar: selectedRoom.nama_kamar,
-        nomor_kamar: selectedRoom.nomor_kamar,
-        tipe_rokok: smokeType,
-        tarif_per_malam: selectedRoom.harga,
-        total_bayar: total
-      };
-
-      document.getElementById("rev-tipe-badge").textContent = isOrangLain ? "Pesan untuk Orang Lain" : "Pesan untuk Diri Sendiri";
-      document.getElementById("rev-jenis").textContent = isOrangLain ? "Pesan untuk Orang Lain" : "Pesan untuk Diri Sendiri";
-      document.getElementById("rev-nama-pemesan").textContent = draftPesanan.nama_pemesan;
-      document.getElementById("rev-ktp-pemesan").textContent = draftPesanan.no_ktp_pemesan;
-      document.getElementById("rev-hp-pemesan").textContent = draftPesanan.no_hp_pemesan;
-      document.getElementById("rev-nama-tamu").textContent = draftPesanan.nama_tamu;
-      document.getElementById("rev-ktp-tamu").textContent = draftPesanan.no_ktp_tamu;
-      document.getElementById("rev-hp-tamu").textContent = draftPesanan.no_hp_tamu;
-
-      document.getElementById("rev-kamar").textContent = `Room ${draftPesanan.nomor_kamar} - ${draftPesanan.nama_kamar} (${draftPesanan.kode_kamar}) [${draftPesanan.tipe_rokok}]`;
-      document.getElementById("rev-checkin").textContent = `${draftPesanan.tgl_checkin} (12.00 WIB)`;
-      document.getElementById("rev-checkout").textContent = `${draftPesanan.tgl_checkout} (12.00 WIB)`;
-      document.getElementById("rev-malam").textContent = `${draftPesanan.malam} malam`;
-      document.getElementById("rev-tarif").textContent = formatRp(draftPesanan.tarif_per_malam);
-      document.getElementById("rev-total").textContent = formatRp(draftPesanan.total_bayar);
-
-      setFlowStage(2);
-      boxReviewPesananEl.scrollIntoView({ behavior: "smooth", block: "nearest" })    });
 
     /* Tombol Ubah Data Tamu dari Halaman Review */
     document.getElementById("btn-edit-data").addEventListener("click", () => {
