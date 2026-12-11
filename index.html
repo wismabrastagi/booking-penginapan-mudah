@@ -2384,8 +2384,8 @@
       countdownBannerEl.classList.remove("hidden", "expired");
       countdownTitleEl.textContent = "BATAS WAKTU PEMBAYARAN: 30 MENIT";
       countdownDescEl.innerHTML =
-        `Kode Pesanan <strong>${draftPesanan.kode_pesanan}</strong> tercatat di Google Sheet dengan status <strong>WAITING FOR PAYMENT</strong>. ` +
-        `Segera transfer dan unggah bukti pembayaran sebelum waktu habis, atau status otomatis berubah menjadi <strong>CANCELLED</strong>.`;
+        `Kode Pesanan <strong>${draftPesanan.kode_pesanan}</strong> tercatat di Sistem dengan status <strong>WAITING FOR PAYMENT</strong>. ` +
+        `Segera transfer dan unggah bukti pembayaran sebelum waktu habis, atau pesanan otomatis berubah menjadi <strong>CANCELLED</strong>.`;
 
       const updateClock = async () => {
         const sisaMs = paymentDeadlineMs - Date.now();
