@@ -3,1344 +3,764 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Booking Penginapan Wisma Brastagi Flamboyan</title>
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <title>Penginapan Wisma Brastagi Flamboyan - Reservasi &amp; Invoice Kamar</title>
   <style>
     :root {
       --hijau: #16a34a;
-      --hijau-tua: #14532d;
-      --hijau-emerald: #15803d;
       --hijau-bg: #dcfce7;
-      --hijau-tint: #f0fdf4;
-      --kuning: #ca8a04;
+      --kuning: #eab308;
       --kuning-bg: #fef9c3;
-      --kuning-tint: #fefce8;
       --merah: #dc2626;
       --merah-bg: #fee2e2;
-      --merah-tint: #fef2f2;
       --biru: #2563eb;
-      --bg: #eef2f6;
-      --kartu: #ffffff;
+      --biru-gelap: #1e3a8a;
+      --bg: #f8fafc;
+      --card: #ffffff;
       --teks: #0f172a;
       --muted: #64748b;
-      --garis: #e2e8f0;
+      --border: #e2e8f0;
     }
 
     * { box-sizing: border-box; }
 
     body {
+      font-family: "Segoe UI", Arial, sans-serif;
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #f8fafc 0%, #e9eef5 100%);
+      background:
+        radial-gradient(circle at 8% 0%, #dcfce7 0%, transparent 34%),
+        radial-gradient(circle at 92% 6%, #dbeafe 0%, transparent 36%),
+        var(--bg);
       color: var(--teks);
-      padding: 20px;
-    }
-
-    .container { max-width: 1080px; margin: 0 auto; }
-
-    /* Header & Identitas Wisma */
-    .hero-header {
-      background: #ffffff;
-      border: 1px solid var(--garis);
-      border-top: 5px solid var(--hijau-emerald);
-      border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
-    }
-    .hero-brand-row { display: flex; align-items: center; gap: 16px; }
-    .hero-logo { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; }
-    .hero-header h1 {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--hijau-tua);
-      letter-spacing: 0.3px;
-    }
-    .hero-contact { margin-top: 6px; font-size: 13px; color: #334155; line-height: 1.5; }
-    .hero-subtitle {
-      margin: 14px 0 10px;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--hijau-emerald);
-      letter-spacing: 0.2px;
-    }
-    .color-guide {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-    .color-guide li { display: flex; align-items: center; gap: 8px; }
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-      margin-right: 6px;
-      flex-shrink: 0;
-    }
-
-    /* Bento Grid sesuai Referensi */
-    .why-bento-wrap {
-      margin-top: 22px;
-      padding-top: 22px;
-      border-top: 1px solid #e2e8f0;
-      background: linear-gradient(180deg, #ffffff 0%, #f4fbf6 55%, #eaf6ee 100%);
-      border-radius: 18px;
-      padding-left: 18px;
-      padding-right: 18px;
-      padding-bottom: 18px;
-      border: 1px solid #dcebe2;
-    }
-    .why-bento-hero {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-    .why-bento-title {
-      font-size: 22px;
-      font-weight: 900;
-      color: #0f172a;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      margin: 0;
-    }
-    .why-bento-sub {
-      font-size: 13.5px;
-      color: #334155;
-      font-weight: 600;
-      margin-top: 6px;
-    }
-    .why-location-pill {
-      display: inline-flex;
-      align-items: center;
-      background: #ffffff;
-      color: #14532d;
-      border: 1px solid #86efac;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-top: 10px;
-      letter-spacing: 0.4px;
-      box-shadow: 0 2px 6px rgba(20, 83, 45, 0.06);
-    }
-
-    .bento-top-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .bento-bottom-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1.15fr;
-      gap: 14px;
-      align-items: stretch;
-    }
-    .bento-right-stack {
-      display: grid;
-      gap: 14px;
-    }
-    .bento-photo-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .bento-feature-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .bento-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-    .bento-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
-    }
-    .bento-card.hero-24h {
-      background: linear-gradient(145deg, #16a34a 0%, #14532d 100%);
-      border-color: #15803d;
-      color: #ffffff;
-    }
-    .bento-card.hero-24h .bento-desc {
-      color: #dcfce7;
-    }
-    .bento-card.hero-24h .bento-badge {
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      border: none;
-    }
-    .bento-icon-24h {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 2.5px solid #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 900;
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.12);
-    }
-    .bento-icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      color: #15803d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: 800;
-    }
-    .bento-card-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .bento-badge {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid #e2e8f0;
-      white-space: nowrap;
-    }
-    .bento-title {
-      font-size: 13.5px;
-      font-weight: 900;
-      line-height: 1.3;
-      margin-bottom: 5px;
-      text-transform: uppercase;
-    }
-    .bento-desc {
-      font-size: 12px;
-      color: #475569;
-      line-height: 1.45;
-    }
-
-    .bento-area-card {
-      background: #ffffff;
-      border: 1.5px solid #86efac;
-      border-radius: 16px;
-      padding: 16px;
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 14px;
-      align-items: center;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-    }
-    .bento-area-title {
-      font-size: 14.5px;
-      font-weight: 900;
-      color: #0f172a;
-      line-height: 1.3;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-    .bento-area-photo-wrap {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #cbd5e1;
-      background: #f1f5f9;
-      height: 100%;
-      min-height: 210px;
-      cursor: pointer;
-    }
-    .bento-area-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-    .bento-area-photo-wrap:hover img { transform: scale(1.04); }
-    .bento-photo-error {
-      width: 100%;
-      height: 100%;
-      min-height: 140px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #991b1b;
-      background: #fef2f2;
-    }
-
-    .bento-banner-card {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      min-height: 116px;
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      color: #ffffff;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-      cursor: pointer;
-    }
-    .bento-banner-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      opacity: 0.34;
-      z-index: 0;
-    }
-    .bento-banner-card.kuliner::before {
-      background-image: url("view1.jpeg");
-    }
-    .bento-banner-card.parkir::before {
-      background-image: url("depanwisma.jpeg");
-    }
-    .bento-banner-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.25));
-      z-index: 1;
-    }
-    .bento-banner-content {
-      position: relative;
-      z-index: 2;
-    }
-    .bento-banner-title {
-      font-size: 12.5px;
-      font-weight: 900;
-      text-transform: uppercase;
-      line-height: 1.25;
-      margin-bottom: 3px;
-    }
-    .bento-banner-sub {
-      font-size: 11px;
-      color: #e2e8f0;
-      line-height: 1.35;
-    }
-
-    /* Sekilas View Daerah Penginapan */
-    .view-showcase-box {
-      margin-top: 18px;
-      padding-top: 18px;
-      border-top: 1px dashed #bbf7d0;
-    }
-    .view-showcase-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .view-showcase-title { font-size: 13px; font-weight: 800; color: var(--hijau-tua); }
-    .view-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .view-ctrl-btn {
-      background: #ffffff;
-      color: var(--teks);
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .view-ctrl-btn.active {
-      background: var(--hijau-emerald);
-      color: #ffffff;
-      border-color: var(--hijau-emerald);
-    }
-    .screensaver-stage {
-      position: relative;
-      width: 100%;
-      height: 440px;
-      min-height: 320px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid #cbd5e1;
-      background: #0f172a;
-      cursor: pointer;
-    }
-    .screensaver-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: opacity 0.4s ease, transform 0.6s ease;
-    }
-    .screensaver-stage img.fading { opacity: 0.15; transform: scale(1.02); }
-    .screensaver-caption-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.15));
-      color: #ffffff;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .screensaver-caption-title { font-size: 14px; font-weight: 800; }
-    .screensaver-caption-sub { font-size: 11.5px; color: #e2e8f0; margin-top: 2px; }
-    .screensaver-badge-zoom {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .screensaver-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 16px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #fecaca;
-      background: #1e293b;
-    }
-    .screensaver-dots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .screensaver-dot {
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #334155;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .screensaver-dot.active {
-      background: var(--hijau-emerald);
-      color: #ffffff;
-      border-color: var(--hijau-emerald);
-    }
-
-    /* Kartu Utama & Filter */
-    .card {
-      background: var(--kartu);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
-      border: 1px solid var(--garis);
-      margin-bottom: 20px;
-    }
-    .lookup-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: flex-end;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      padding: 14px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-    }
-    .date-bar {
-      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 65%);
-      border: 1px solid #86efac;
-      padding: 16px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-    }
-    .date-bar-title { font-size: 13px; font-weight: 800; color: var(--hijau-tua); margin-bottom: 10px; }
-    .date-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 14px;
-    }
-    .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
-    label { font-size: 12.5px; font-weight: 700; display: block; margin-bottom: 5px; color: #1e293b; }
-    select, input[type="text"], input[type="tel"], input[type="date"], input[type="file"] {
-      padding: 9px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 13.5px;
-      background: #ffffff;
-      color: var(--teks);
-      width: 100%;
-    }
-    .filters select { width: auto; min-width: 185px; }
-    .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; }
-    .sync-note { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
-
-    /* Grid & Kartu Kamar sesuai Referensi */
-    .room-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 16px;
-      margin-top: 12px;
-    }
-    .room-tile {
-      position: relative;
-      background: #ffffff;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 174px;
-      user-select: none;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-    .room-tile::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 5px;
-      z-index: 2;
-    }
-    .room-tile-header {
-      padding: 11px 13px 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .room-tile-body {
-      padding: 10px 13px 13px 16px;
-      background: #ffffff;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    /* Warna Hijau (FOR SALE) */
-    .room-tile.state-green {
-      border-color: #bbf7d0;
-      cursor: pointer;
-    }
-    .room-tile.state-green::before {
-      background: #16a34a;
-    }
-    .room-tile.state-green .room-tile-header {
-      background: #dcfce7;
-    }
-    .room-tile.state-green .room-number-pill {
-      background: #16a34a;
-      color: #ffffff;
-    }
-    .room-tile.state-green .room-status-label {
-      color: #15803d;
-    }
-    .room-tile.state-green:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.16);
-    }
-
-    /* Warna Kuning (CHECK IN / TERBOOKING) */
-    .room-tile.state-yellow {
-      border-color: #fde68a;
-      cursor: not-allowed;
-    }
-    .room-tile.state-yellow::before {
-      background: #eab308;
-    }
-    .room-tile.state-yellow .room-tile-header {
-      background: #fef9c3;
-    }
-    .room-tile.state-yellow .room-number-pill {
-      background: #ca8a04;
-      color: #ffffff;
-    }
-    .room-tile.state-yellow .room-status-label {
-      color: #a16207;
-    }
-
-    /* Warna Merah (CHECK OUT / NOT READY) */
-    .room-tile.state-red {
-      border-color: #fecaca;
-      cursor: not-allowed;
-    }
-    .room-tile.state-red::before {
-      background: #ef4444;
-    }
-    .room-tile.state-red .room-tile-header {
-      background: #fee2e2;
-    }
-    .room-tile.state-red .room-number-pill {
-      background: #dc2626;
-      color: #ffffff;
-    }
-    .room-tile.state-red .room-status-label {
-      color: #b91c1c;
-    }
-
-    .room-tile.selected {
-      outline: 3px solid var(--biru);
-      outline-offset: 2px;
-      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.22);
-    }
-
-    .room-number-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 900;
-      padding: 3px 10px;
-      border-radius: 999px;
-      line-height: 1.2;
-      letter-spacing: 0.3px;
-    }
-    .room-status-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-    .smoke-badge {
-      display: inline-block;
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 7px;
-      letter-spacing: 0.3px;
-    }
-    .smoke-badge.smoking {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
-    }
-    .smoke-badge.non-smoking {
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #bae6fd;
-    }
-    .booked-date-tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      background: #fefce8;
-      color: #854d0e;
-      border: 1px solid #fde047;
-      padding: 2px 7px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
-    .room-name-line {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #334155;
-      line-height: 1.3;
-      text-transform: uppercase;
-    }
-    .room-price-line {
-      font-size: 14px;
-      font-weight: 900;
-      color: #0f172a;
-      margin-top: 6px;
-    }
-    .room-price-line span {
-      font-size: 11px;
-      font-weight: 600;
-      color: #64748b;
-    }
-    .room-substatus-line {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: #64748b;
-      margin-top: 3px;
-    }
-
-    /* Fasilitas, Galeri & Syarat Ketentuan */
-    .facility-box {
-      margin-top: 20px;
-      border: 1px solid #86efac;
-      background: #f0fdf4;
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .facility-list {
-      margin: 12px 0 0;
-      padding-left: 20px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 6px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #14532d;
-    }
-    .gallery-section { margin-top: 14px; padding-top: 14px; border-top: 1px dashed #86efac; }
-    .gallery-title { font-size: 13px; font-weight: 800; color: var(--hijau-tua); margin-bottom: 10px; }
-    .room-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-    .room-photo-card {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .room-photo-card img { width: 100%; height: 110px; object-fit: cover; display: block; }
-    .room-photo-caption { padding: 6px 8px; font-size: 11px; font-weight: 700; text-align: center; }
-    .room-photo-placeholder {
-      width: 100%;
-      height: 110px;
-      background: #f1f5f9;
-      color: #64748b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8px;
-      font-size: 10.5px;
-      font-weight: 700;
-    }
-    .terms-box {
-      margin-top: 14px;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .terms-title { font-size: 13px; font-weight: 800; color: var(--hijau-tua); margin-bottom: 8px; }
-    .terms-list { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.55; color: #1e293b; display: grid; gap: 5px; }
-    .terms-agreement-box {
-      margin-top: 12px;
-      background: #fefce8;
-      border: 1px solid #fde047;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #713f12;
       line-height: 1.5;
     }
-    .terms-checkbox-row {
-      margin-top: 10px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      cursor: pointer;
+
+    .container {
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 16px 48px;
     }
-    .terms-checkbox-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--hijau);
-      cursor: pointer;
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    .header-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--biru);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    h2 { margin: 0 0 10px; font-size: 19px; }
+    h3 { margin: 0 0 8px; font-size: 16px; }
+    .muted { color: var(--muted); font-size: 13px; margin: 3px 0; }
+
+    /* Alur 3 Langkah */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .step-pill {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-pill.active {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: var(--biru-gelap);
+      font-weight: 700;
+    }
+
+    .step-pill.done {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #166534;
+      font-weight: 700;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--teks);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
       flex-shrink: 0;
     }
-    .terms-checkbox-label { font-size: 12.5px; font-weight: 700; line-height: 1.45; }
 
-    /* Indikator Tahap & Menu Review / Pembayaran / Timer 30 Menit */
-    .flow-steps-bar {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .step-pill.active .step-num { background: var(--biru); color: #fff; }
+    .step-pill.done .step-num { background: var(--hijau); color: #fff; }
+
+    /* Panel Cek / Cari Invoice */
+    .lookup-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .lookup-row {
+      display: flex;
       gap: 10px;
-      margin-top: 18px;
+      flex-wrap: wrap;
+      align-items: center;
     }
-    .flow-step-pill {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #475569;
-      border-radius: 12px;
+
+    .lookup-row input {
+      flex: 1;
+      min-width: 220px;
       padding: 10px 12px;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-align: center;
-    }
-    .flow-step-pill.active { background: var(--hijau-bg); border-color: var(--hijau); color: var(--hijau-tua); }
-    .flow-step-pill.done { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
-    .review-card, .payment-section-box {
-      margin-top: 16px;
       border: 1px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 18px;
-      background: #ffffff;
+      border-radius: 8px;
+      font-size: 14px;
     }
-    .review-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
+
+    /* Pemilih Tanggal & Durasi */
+    .date-bar {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
     }
-    .review-header h2 { margin: 0; font-size: 18px; }
-    .review-badge {
-      background: #eff6ff;
-      color: #1e40af;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
+
+    .date-bar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #14532d;
+      margin-bottom: 10px;
     }
-    .review-grid {
+
+    .date-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .review-section {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .review-section-title {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--hijau-tua);
-      margin-bottom: 8px;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 5px;
-    }
-    .countdown-banner {
-      margin-top: 14px;
-      border: 2px solid #f59e0b;
-      background: #fef2f2;
-      border-radius: 12px;
-      padding: 12px 14px;
-      color: #991b1b;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
-    .countdown-banner.expired { background: #450a0a; border-color: #dc2626; color: #ffffff; }
-    .countdown-timer-pill {
-      font-size: 22px;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      background: #dc2626;
-      color: #ffffff;
-      padding: 6px 14px;
-      border-radius: 10px;
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
     }
+
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+
+    select, input[type="text"], input[type="tel"], input[type="date"], input[type="file"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .filters select { width: auto; min-width: 180px; }
+
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; margin-bottom: 10px; }
+    .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+    .sync-note { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+
+    .room-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .room-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      transition: 0.18s ease;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .room-card.green { border-color: #86efac; background: #f0fdf4; }
+    .room-card.yellow { border-color: #fde047; background: #fefce8; }
+    .room-card.red { border-color: #fca5a5; background: #fef2f2; opacity: 0.92; }
+    .room-card.selected { outline: 3px solid var(--biru); border-color: var(--biru); }
+
+    .room-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .room-no { font-size: 17px; font-weight: 700; }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .badge.green { background: var(--hijau-bg); color: #166534; }
+    .badge.yellow { background: var(--kuning-bg); color: #854d0e; }
+    .badge.red { background: var(--merah-bg); color: #991b1b; }
+
+    .room-name { font-size: 14px; font-weight: 600; margin: 6px 0 2px; }
+    .room-meta { font-size: 12px; color: var(--muted); }
+    .room-price { font-size: 15px; font-weight: 700; margin-top: 8px; color: #0f172a; }
+
+    .room-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--teks);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-mini:hover { background: #f1f5f9; }
+    .btn-mini.pilih { background: var(--biru); color: #fff; border-color: var(--biru); }
+    .btn-mini.pilih:disabled { background: #94a3b8; border-color: #94a3b8; cursor: not-allowed; }
+
+    /* Box Fasilitas & Galeri Foto */
+    .facility-box {
+      margin-top: 22px;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .facility-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .facility-card strong { display: block; margin-bottom: 4px; font-size: 14px; }
+    .facility-card span { font-size: 12.5px; color: var(--muted); display: block; }
+
+    .facility-photo-preview {
+      margin-top: 8px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #f1f5f9;
+      position: relative;
+      height: 112px;
+    }
+
+    .facility-photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.35s ease;
+    }
+
+    .facility-photo-caption {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .facility-photo-counter {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    /* Syarat dan Ketentuan */
+    .terms-box {
+      margin-top: 16px;
+      border: 1px solid #fed7aa;
+      background: #fff7ed;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .terms-title { font-size: 14px; font-weight: 700; color: #9a3412; margin-bottom: 8px; }
+    .terms-list { margin: 0 0 12px 18px; padding: 0; font-size: 13px; color: #431407; }
+    .terms-list li { margin-bottom: 5px; }
+
+    .terms-agree {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #7c2d12;
+      background: #ffedd5;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .terms-agree input { width: auto; margin-top: 2px; cursor: pointer; }
+
+    /* Mode Pemesanan (Diri Sendiri / Orang Lain) */
+    .booking-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .booking-mode-btn {
+      text-align: left;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: 0.16s ease;
+    }
+
+    .booking-mode-btn.active {
+      border-color: var(--biru);
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .booking-mode-title { display: block; font-size: 14px; font-weight: 700; color: var(--teks); }
+    .booking-mode-sub { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .party-box {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .party-box.guest-box {
+      border-color: #93c5fd;
+      background: #f0f9ff;
+    }
+
+    .party-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+    }
+
+    /* Form Grid */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .full { grid-column: 1 / -1; }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .summary-line { display: flex; justify-content: space-between; gap: 12px; margin: 6px 0; font-size: 14px; }
+
+    /* Tahap 2 Review Pesanan */
+    .review-card {
+      border: 2px solid #93c5fd;
+      background: #f8fbff;
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid #dbeafe;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .review-badge {
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .review-section {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .review-section-title { font-size: 13px; font-weight: 700; color: #1e3a8a; margin-bottom: 8px; }
+
+    .checkout-note {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      color: #713f12;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+
+    /* Tahap 3 Pembayaran */
+    .hold-banner {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .timer-badge {
+      background: #dc2626;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 14px; }
+
+    .pay-option {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: 0.15s;
+    }
+
+    .pay-option.active { border-color: var(--biru); background: #eff6ff; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15); }
+    .pay-option strong { display: block; font-size: 14px; margin-bottom: 3px; }
+    .pay-option span { font-size: 12px; color: var(--muted); display: block; }
+
+    .pay-detail-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+
+    .qris-box { text-align: center; padding: 8px 0; }
+    .qris-box img {
+      max-width: 220px;
+      width: 100%;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px;
+      background: #fff;
+      display: block;
+      margin: 0 auto;
+    }
+
     .btn {
       background: var(--biru);
       color: #fff;
       border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13.5px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
     }
+
+    .btn:hover { background: #1d4ed8; }
     .btn:disabled { background: #94a3b8; cursor: not-allowed; }
     .btn-secondary { background: #475569; }
-    .btn-success { background: var(--hijau-emerald); }
-    .btn-download {
-      background: var(--biru);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
-    .btn-download:disabled { background: #94a3b8; cursor: not-allowed; }
-    .btn-outline {
-      background: #ffffff;
-      color: var(--teks);
-      border: 1px solid #cbd5e1;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .hidden { display: none !important; }
-    .proof-box {
-      border: 2px dashed #94a3b8;
-      padding: 14px;
-      border-radius: 10px;
-      background: #f8fafc;
-      margin-top: 12px;
-    }
-    .rek-info {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    .checkout-note {
-      background: #fefce8;
-      border: 1px solid #fde047;
-      color: #854d0e;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-    .summary-line { display: flex; justify-content: space-between; margin: 6px 0; font-size: 13px; gap: 12px; }
+    .btn-secondary:hover { background: #334155; }
+    .btn-success { background: var(--hijau); }
+    .btn-success:hover { background: #15803d; }
 
-    /* Modal Foto */
-    .photo-modal {
+    .hidden { display: none !important; }
+
+    /* Modal Galeri Foto Kamar */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 9999;
+      z-index: 999;
     }
-    .photo-modal-box {
-      background: #ffffff;
+
+    .modal-card {
+      background: #fff;
       border-radius: 14px;
-      max-width: 720px;
+      max-width: 680px;
       width: 100%;
-      overflow: hidden;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
     }
-    .photo-modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      border-bottom: 1px solid #e2e8f0;
-      font-weight: 800;
-      font-size: 14px;
+
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .modal-close { border: none; background: #e2e8f0; color: #0f172a; border-radius: 8px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
+    .gallery-main-wrap { position: relative; }
+
+    .gallery-main {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
     }
-    .photo-modal-close {
-      background: #ef4444;
-      color: #ffffff;
+
+    .gallery-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 23, 42, 0.65);
+      color: #fff;
       border: none;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      font-size: 18px;
       font-weight: 700;
       cursor: pointer;
-    }
-    .photo-modal-body {
-      padding: 14px;
-      background: #0f172a;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .photo-modal-body img { max-width: 100%; max-height: 75vh; object-fit: contain; border-radius: 8px; }
 
-    /* Invoice */
+    .gallery-nav-btn:hover { background: rgba(15, 23, 42, 0.88); }
+    .gallery-nav-btn.prev { left: 10px; }
+    .gallery-nav-btn.next { right: 10px; }
+
+    .gallery-thumbs { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .gallery-thumbs img {
+      width: 84px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 7px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      opacity: 0.75;
+    }
+
+    .gallery-thumbs img.active { border-color: var(--biru); opacity: 1; }
+
+    /* INVOICE CETAK RESMI */
     .invoice-box {
-      border: 1px solid #cbd5e1;
-      border-top: 6px solid var(--hijau-tua);
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 28px;
-      max-width: 820px;
-      margin: 0 auto;
+      border: 2px solid #0f172a;
+      border-radius: 12px;
+      padding: 24px;
+      background: #fff;
     }
-    .invoice-kop {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      border-bottom: 2px solid var(--hijau-tua);
-      padding-bottom: 16px;
-      margin-bottom: 16px;
-    }
-    .invoice-logo { width: 76px; height: 76px; object-fit: contain; flex-shrink: 0; }
-    .invoice-kop-info { flex: 1; }
-    .invoice-kop-info h2 { margin: 0; font-size: 20px; font-weight: 900; color: var(--hijau-tua); }
-    .invoice-wisma-name { font-size: 14px; font-weight: 800; margin-top: 3px; }
-    .invoice-address { font-size: 12px; color: #334155; margin-top: 4px; line-height: 1.45; }
-    .invoice-top-meta {
+
+    .invoice-top {
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 16px;
-      flex-wrap: wrap;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 12px 14px;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 14px;
       margin-bottom: 16px;
-      font-size: 13px;
     }
-    .invoice-kode-badge {
-      display: inline-block;
-      background: var(--hijau-bg);
-      color: var(--hijau-tua);
-      border: 1px solid #86efac;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
+
+    .invoice-title { text-align: right; }
+    .invoice-title h2 { margin: 0; font-size: 22px; letter-spacing: 1px; color: var(--biru-gelap); }
+
     .invoice-guest-card {
       border: 1px solid #cbd5e1;
+      background: #f8fafc;
       border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      background: #ffffff;
+      padding: 14px 16px;
+      margin-bottom: 14px;
     }
-    .invoice-guest-title {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--hijau-tua);
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
-    }
-    .invoice-table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 13px; }
-    .invoice-table th, .invoice-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; }
-    .invoice-table th { background: var(--hijau-tua); color: #ffffff; font-weight: 700; }
-    .invoice-table tfoot th { background: #f1f5f9; color: var(--teks); }
-    .invoice-time-box {
-      background: #f0fdf4;
-      border: 1px solid #86efac;
-      color: var(--hijau-tua);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 22px;
-      line-height: 1.5;
-    }
-    .sign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; text-align: center; font-size: 13px; }
-    .sign-col { min-height: 135px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 6px 10px; }
-    .sign-area-visual { height: 82px; width: 100%; display: flex; align-items: center; justify-content: center; }
-    .stamp-circle {
-      width: 82px;
-      height: 82px;
-      border: 2.5px solid #1e3a8a;
-      border-radius: 50%;
-      color: #1e3a8a;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 8.5px;
-      font-weight: 800;
-      text-align: center;
-      line-height: 1.2;
-      transform: rotate(-12deg);
-      opacity: 0.85;
-      padding: 4px;
-    }
-    .stamp-inner { border-top: 1px solid #1e3a8a; border-bottom: 1px solid #1e3a8a; padding: 2px 4px; margin: 2px 0; font-size: 9px; }
-    .signature-script {
-      font-family: "Brush Script MT", "Segoe Script", cursive;
-      font-size: 22px;
-      color: #0f172a;
-      margin-left: -18px;
-      margin-top: 8px;
-    }
-    .sign-line { width: 190px; border-top: 1px solid #334155; padding-top: 5px; font-weight: 700; font-size: 12.5px; }
-    .text-right { text-align: right !important; }
-    .no-print { margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
-    /* Pilihan Diri Sendiri vs Orang Lain */
-    .booking-mode-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .booking-mode-btn {
-      text-align: left;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 12px 14px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .booking-mode-btn.active {
-      background: #f0fdf4;
-      border-color: var(--hijau-emerald);
-      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.15);
-    }
-    .booking-mode-title { display: block; font-size: 13.5px; font-weight: 800; color: var(--teks); }
-    .booking-mode-btn.active .booking-mode-title { color: var(--hijau-tua); }
-    .booking-mode-sub { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
-    .subform-panel {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 12px;
-    }
-    .subform-panel-title {
-      font-size: 12.5px;
-      font-weight: 800;
+    .invoice-guest-title {
+      font-size: 13px;
+      font-weight: 700;
       text-transform: uppercase;
-      color: var(--hijau-tua);
-      margin-bottom: 10px;
-      border-bottom: 1px solid #e2e8f0;
+      letter-spacing: 0.5px;
+      color: var(--biru-gelap);
+      margin-bottom: 8px;
+      border-bottom: 1px dashed #cbd5e1;
       padding-bottom: 6px;
     }
-    .form-row-2 {
+
+    .invoice-table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 14px; }
+    .invoice-table th, .invoice-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; }
+    .invoice-table th { background: #f1f5f9; }
+    .text-right { text-align: right !important; }
+
+    .invoice-sign-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 28px;
+      font-size: 13px;
     }
-    .info-orang-lain-note {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e3a8a;
-      border-radius: 8px;
-      padding: 9px 12px;
+
+    .sign-box { text-align: center; padding-top: 8px; }
+    .sign-space { height: 76px; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 12px; font-style: italic; }
+    .sign-line { border-top: 1px solid #334155; display: inline-block; min-width: 210px; padding-top: 4px; font-weight: 600; }
+
+    .invoice-footer-note {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px dashed #94a3b8;
       font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 12px;
-      line-height: 1.45;
+      color: var(--muted);
+      text-align: center;
     }
-    
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
     @media (max-width: 960px) {
-      .bento-top-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .bento-bottom-grid { grid-template-columns: 1fr; }
-      .screensaver-stage { height: 380px; }
+      .pay-methods { grid-template-columns: 1fr; }
+      .date-grid { grid-template-columns: 1fr; }
+      .review-grid { grid-template-columns: 1fr; }
+      .booking-mode-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 600px) {
-      .hero-brand-row, .invoice-kop { flex-direction: column; text-align: center; }
-      .bento-top-grid, .bento-photo-row, .bento-feature-row, .bento-area-card { grid-template-columns: 1fr; }
-      .why-bento-title { font-size: 18px; }
-      .screensaver-stage { height: 300px; }
-      .sign-grid, .flow-steps-bar { grid-template-columns: 1fr; }
-      .booking-mode-grid, .form-row-2
+
+    @media (max-width: 640px) {
+      .grid-2, .stepper, .invoice-sign-grid { grid-template-columns: 1fr; }
+      .invoice-top { flex-direction: column; }
+      .invoice-title { text-align: left; }
     }
+
     @media print {
-      body { background: #ffffff !important; padding: 0 !important; }
-      .container { max-width: 100% !important; }
-      .hero-header, #step-booking, .photo-modal, .no-print { display: none !important; }
-      #step-receipt { display: block !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
-      .invoice-box { border: none !important; border-top: 4px solid var(--hijau-tua) !important; padding: 12px 18px !important; max-width: 100% !important; }
-      .stamp-circle, .invoice-table th, .invoice-time-box, .invoice-kode-badge {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
+      body { background: #fff; }
+      .container { margin: 0; max-width: 100%; padding: 0; }
+      .no-print { display: none !important; }
+      .card { box-shadow: none; border: none; padding: 0; margin: 0; }
+      .invoice-box { border: 1.5px solid #000; padding: 18px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="hero-header">
-      <div class="hero-brand-row">
-        <img
-          src="logo-wisma.png"
-          alt="Logo Wisma Brastagi Flamboyan"
-          class="hero-logo"
-          onerror="this.style.display='none'"
-        />
-        <div>
-          <h1>PENGINAPAN WISMA BRASTAGI FLAMBOYAN</h1>
-          <div class="hero-contact">
-            Jalan lintas petapahan - flamboyan, kec. tapung, kab. kampar, riau, indonesia<br/>
-            No telp : 0852-9999-6123
-          </div>
-        </div>
+<div class="container">
+  <div class="card">
+    <div class="header-box">
+      <div>
+        <span class="brand-eyebrow">Sistem Reservasi &amp; Invoice Resmi</span>
+        <h1>Penginapan Wisma Brastagi Flamboyan</h1>
+        <p class="muted">Jl. Lintas Petapahan - Flamboyan, Kec. Tapung, Kab. Kampar, Riau</p>
+        <p class="muted">Lokasi strategis: <strong>1 Gedung dengan Swalayan Brastagi (Lt. 1) &amp; Cafe Corner (Lt. 3)</strong></p>
       </div>
-      <p class="hero-subtitle">ONLINE BOOKING PENGINAPAN. SEMAKIN MUDAH MEMESAN KAMAR TANPA HARUS MENUJU KE TEMPAT PENGINAPAN.</p>
-      <ul class="color-guide">
-        <li style="color: #15803d;"><i class="dot" style="background: var(--hijau);"></i>WARNA HIJAU BERARTI KAMAR YANG MASIH BISA DIPESAN PADA TANGGAL TERPILIH</li>
-        <li style="color: #a16207;"><i class="dot" style="background: var(--kuning);"></i>WARNA KUNING BERARTI KAMAR SEDANG DALAM PESANAN / TERBOOKING PADA TANGGAL TERPILIH</li>
-        <li style="color: #b91c1c;"><i class="dot" style="background: var(--merah);"></i>WARNA MERAH BERARTI KAMAR SEDANG TIDAK TERSEDIA</li>
-      </ul>
-
-      <!-- Bento Grid sesuai Referensi -->
-      <div class="why-bento-wrap">
-        <div class="why-bento-hero">
-          <h2 class="why-bento-title">MENGAPA HARUS NGINAP DI WISMA BRASTAGI FLAMBOYAN?</h2>
-          <div class="why-bento-sub">Penginapan Nyaman, Strategis &amp; Terintegrasi di Pusat Keramaian</div>
-          <span class="why-location-pill">WISMA BRASTAGI FLAMBOYAN &bull; TAPUNG, KAMPAR, RIAU</span>
-        </div>
-
-        <div class="bento-top-grid">
-          <div class="bento-card hero-24h">
-            <div class="bento-card-head">
-              <div class="bento-icon-24h">24h</div>
-              <span class="bento-badge">24 Hours</span>
-            </div>
-            <div>
-              <div class="bento-title">CHECK IN 24 JAM</div>
-              <div class="bento-desc">Layanan Resepsionis &amp; Check-In Siap Siaga 24 Jam Nonstop</div>
-            </div>
-          </div>
-
-          <div class="bento-card">
-            <div class="bento-card-head">
-              <div class="bento-icon-box">&#128241;</div>
-              <span class="bento-badge">Integrated</span>
-            </div>
-            <div>
-              <div class="bento-title">ONLINE BOOKING &amp; DI TEMPAT</div>
-              <div class="bento-desc">Kemudahan Pesan via Online atau Langsung di Meja Resepsionis</div>
-            </div>
-          </div>
-
-          <div class="bento-card">
-            <div class="bento-card-head">
-              <div class="bento-icon-box">&#128196;</div>
-              <span class="bento-badge">Official</span>
-            </div>
-            <div>
-              <div class="bento-title">TERDAFTAR PERIZINAN RESMI</div>
-              <div class="bento-desc">Penginapan Berizin Resmi, Aman, Nyaman, dan Terpercaya</div>
-            </div>
-          </div>
-
-          <div class="bento-card">
-            <div class="bento-card-head">
-              <div class="bento-icon-box">&#128205;</div>
-              <span class="bento-badge">Strategis</span>
-            </div>
-            <div>
-              <div class="bento-title">PUSAT DAERAH &amp; KERAMAIAN</div>
-              <div class="bento-desc">Lokasi Strategis di Pusat Aktivitas Lintas Petapahan - Flamboyan</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bento-bottom-grid">
-          <div class="bento-area-card">
-            <div>
-              <div class="bento-icon-box" style="margin-bottom: 10px;">&#127978;</div>
-              <div class="bento-area-title">1 AREA: SWALAYAN BRASTAGI (LT. 1) &amp; CAFE CORNER (LT. 3)</div>
-              <div class="bento-desc">Belanja Kebutuhan di Lantai 1 &amp; Bersantai Kuliner di Lantai 3</div>
-            </div>
-            <div class="bento-area-photo-wrap" id="brastagi-bento-photo" title="Klik untuk memperbesar gambar Brastagi Swalayan">
-              <img id="brastagi-bento-img" src="brastagi.png" alt="Swalayan Brastagi dan Area Wisma" />
-            </div>
-          </div>
-
-          <div class="bento-right-stack">
-            <div class="bento-photo-row">
-              <div class="bento-banner-card kuliner" id="bento-kuliner-card" title="Klik untuk melihat view sekitar">
-                <div class="bento-banner-content">
-                  <div class="bento-banner-title">MUDAH CARI KULINER MALAM</div>
-                  <div class="bento-banner-sub">Beragam Pilihan Makanan &amp; Minuman di Sekitar Lokasi Saat Malam Hari</div>
-                </div>
-              </div>
-
-              <div class="bento-banner-card parkir" id="bento-parkir-card" title="Klik untuk melihat area depan wisma">
-                <div class="bento-banner-content">
-                  <div class="bento-banner-title">PARKIR KENDARAAN LUAS</div>
-                  <div class="bento-banner-sub">Area Parkir Sangat Lapang untuk Mobil, Motor, dan Bus Rombongan</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="bento-feature-row">
-              <div class="bento-card" style="padding: 13px;">
-                <div class="bento-card-head" style="margin-bottom: 8px;">
-                  <div class="bento-icon-box" style="width: 36px; height: 36px; font-size: 17px;">&#128737;</div>
-                  <span class="bento-badge">Secure</span>
-                </div>
-                <div>
-                  <div class="bento-title" style="font-size: 12px;">JAGA MALAM KENDARAAN</div>
-                  <div class="bento-desc" style="font-size: 11px;">Keamanan Terpantau &amp; Penjaga Malam Siaga untuk Kendaraan Anda</div>
-                </div>
-              </div>
-
-              <div class="bento-card" style="padding: 13px;">
-                <div class="bento-card-head" style="margin-bottom: 8px;">
-                  <div class="bento-icon-box" style="width: 36px; height: 36px; font-size: 17px;">&#9889;</div>
-                </div>
-                <div>
-                  <div class="bento-title" style="font-size: 12px;">MESIN GENSET BESAR</div>
-                  <div class="bento-desc" style="font-size: 11px;">Pasokan Listrik Cadangan Genset Kapasitas Besar Saat Lampu Padam</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sekilas View Daerah Penginapan -->
-      <div class="view-showcase-box" id="view-showcase-box">
-        <div class="view-showcase-top">
-          <div class="view-showcase-title">SEKILAS VIEW DAERAH PENGINAPAN &amp; BRASTAGI SWALAYAN</div>
-          <div class="view-controls">
-            <button type="button" class="view-ctrl-btn" id="btn-prev-view">&laquo; Prev</button>
-            <button type="button" class="view-ctrl-btn active" id="btn-toggle-screensaver">Auto: ON</button>
-            <button type="button" class="view-ctrl-btn" id="btn-next-view">Next &raquo;</button>
-          </div>
-        </div>
-
-        <div class="screensaver-stage" id="screensaver-stage" title="Klik untuk memperbesar foto ini">
-          <img id="screensaver-img" src="terasswalayan.jpeg" alt="Teras Swalayan" />
-          <div class="screensaver-caption-bar">
-            <div>
-              <div class="screensaver-caption-title" id="screensaver-title">Teras Swalayan</div>
-              <div class="screensaver-caption-sub" id="screensaver-counter">Foto 1 dari 8 &bull; Mode screensaver berjalan otomatis</div>
-            </div>
-            <span class="screensaver-badge-zoom">Klik Perbesar</span>
-          </div>
-        </div>
-
-        <div class="screensaver-dots" id="screensaver-dots"></div>
+      <div class="muted" style="text-align: right;">
+        <div><strong>Check-In:</strong> 12.00 WIB</div>
+        <div><strong>Check-Out Maksimal:</strong> 12.00 WIB</div>
+        <div><strong>Batas Hold Pembayaran:</strong> 30 Menit</div>
       </div>
     </div>
 
-    <div class="card" id="step-booking">
-      <!-- Cari & Cetak Ulang Invoice Berdasarkan Kode Pesanan -->
-      <div class="lookup-bar">
-        <div style="flex: 1; min-width: 220px;">
-          <label for="input-cari-kode">Sudah Punya Kode Pesanan? Cek / Cetak Ulang Invoice</label>
-          <input type="text" id="input-cari-kode" placeholder="Masukkan kode pesanan (contoh: PSN-123456)" />
-        </div>
-        <div>
-          <button type="button" class="btn btn-secondary" id="btn-cari-invoice">Buka &amp; Print Invoice</button>
-        </div>
-      </div>
+    <!-- Indikator 3 Tahap -->
+    <div class="stepper no-print">
+      <div class="step-pill active" id="pill-step-1"><span class="step-num">1</span><span>Pilih Kamar &amp; Data</span></div>
+      <div class="step-pill" id="pill-step-2"><span class="step-num">2</span><span>Review Pesanan</span></div>
+      <div class="step-pill" id="pill-step-3"><span class="step-num">3</span><span>Pembayaran &amp; Invoice</span></div>
+    </div>
 
-      <!-- Pemilih Tanggal Check-In, Durasi Malam & Check-Out -->
+    <!-- Fitur Cek / Cari Invoice -->
+    <div class="lookup-box no-print">
+      <label for="cari-kode-invoice">Sudah pernah booking? Cek &amp; Cetak Ulang Invoice berdasarkan Kode Pesanan / Kode Invoice</label>
+      <div class="lookup-row">
+        <input type="text" id="cari-kode-invoice" placeholder="Contoh: INV-20261211-1234 atau WBF-123456" />
+        <button type="button" class="btn btn-secondary" id="btn-cari-invoice">Cari Invoice</button>
+        <button type="button" class="btn-mini" id="btn-reset-cari">Reset</button>
+      </div>
+      <div id="lookup-msg" class="muted" style="margin-top: 6px;"></div>
+    </div>
+
+    <!-- ==================== STEP 1: PILIH KAMAR & ISI DATA ==================== -->
+    <div id="step-booking">
       <div class="date-bar">
         <div class="date-bar-title">Pilih Tanggal &amp; Durasi Menginap (Bisa 1 malam, 2 malam, atau lebih)</div>
         <div class="date-grid">
@@ -1404,59 +824,73 @@
 
       <div class="room-grid" id="room-grid"></div>
 
-      <!-- Langkah Awal: Fasilitas & Syarat Ketentuan -->
-      <div id="box-fasilitas" class="facility-box hidden">
-        <h2 style="margin: 0 0 6px;">Rincian Fasilitas Kamar <span id="fasilitas-judul-kamar">-</span></h2>
-        <p style="margin: 0; font-size: 13px; color: var(--muted);">Silakan baca rincian fasilitas, lihat foto kondisi kamar, dan setujui syarat ketentuan sebelum mengisi data pemesan.</p>
-        <ul class="facility-list" id="daftar-fasilitas"></ul>
-
-        <!-- Galeri Foto Contoh Kamar (Khusus Kamar 206) -->
-        <div class="gallery-section hidden" id="galeri-foto-kamar">
-          <div class="gallery-title">Foto Kondisi Kamar (Klik foto untuk memperbesar)</div>
-          <div class="room-photo-grid" id="grid-foto-kamar"></div>
-        </div>
-
-        <div class="terms-box">
-          <div class="terms-title">SYARAT DAN KETENTUAN PEMESANAN KAMAR PENGINAPAN :</div>
-          <ol class="terms-list">
-            <li>PEMESAN KAMAR WAJIB MEMILIKI KTP / SIM SEBAGAI KARTU TANDA PENGENAL</li>
-            <li>JIKA KTP PEMESAN BUKAN LAH TAMU YANG AKAN CHECK IN, PIHAK PENGINAPAN WAJIB MENGKONFIRMASI KEPADA KTP PEMESAN TENTANG INFORMASI TAMU YANG AKAN MENGINAP</li>
-            <li>EARLY CHECK IN HARUS DIKONFIRMASI KE PIHAK WISMA BRASTAGI DAN AKAN DICEK KETERSEDIAAN EARLY CHECK IN NYA.</li>
-            <li>KETERLAMBATAN CHECK OUT AKAN DIKENAKAN DENDA 50.000/JAM DIMULAI DARI JAM 12.00 WIB JIKA TIDAK KONFIRMASI SEBELUM NYA KEPADA RESEPSIONIS WISMA</li>
-            <li>PIHAK WISMA WAJIB MEMERIKSA KONDISI KAMAR SETELAH TAMU CHECK OUT UNTUK MENGECEK ADA NYA KERUSAKAN YANG DISEBABKAN OLEH TAMU YANG MENGINAP</li>
-            <li>MEROKOK DI KAMAR NON SMOKING ROOM AKAN DIKENAKAN DENDA 50.000, DENDA BERBEDA JIKA ADA KERUSAKAN PADA PROPERTI KAMAR WISMA DIKARENAKAN MEROKOK DI DALAM KAMAR NON SMOKING</li>
-            <li>KERUSAKAN PROPERTI KAMAR WISMA LAIN NYA AKAN DIKENAKAN DENDA. (BIAYA KERUSAKAN AKAN DIINFORMASIKAN SESUAI KONDISI KERUSAKAN PROPERTI)</li>
-            <li>ANAK DIBAWAH UMUR YANG HENDAK MELAKUKAN CHECK IN HARUS DIDAMPINGI OLEH WALI YANG SAH</li>
-            <li>DILARANG MENGGUNAKAN OBAT-OBAT TERLARANG</li>
-            <li>DILARANG MEMBUAT KERIBUTAN YANG MENGGANGU KENYAMANAN TAMU LAIN NYA SELAMA MENGINAP</li>
-            <li>DILARANG MELAKUKAN SEKS BEBAS / PERBUATAN ASUSILA YANG MELANGGAR NORMA AGAMA DAN MELANGGAR UUD 1945.</li>
-          </ol>
-
-          <div class="terms-agreement-box">
-            TAMU AKAN DIANGGAP SUDAH MENYETUJUI DAN MEMBACA KETENTUAN DI ATAS APABILA MENCENTANG CHECKLIST BOX DIBAWAH INI DAN PIHAK WISMA BRASTAGI DIBEBASKAN DARI SEGALA TUNTUTAN HUKUM/NON HUKUM APABILA TAMU MELANGGAR POINT-POINT DIATAS SECARA SENGAJA MAUPUN TIDAK DISENGAJA
+      <!-- Box Fasilitas & Keunggulan Penginapan -->
+      <div id="box-fasilitas" class="facility-box">
+        <h3 style="margin: 0 0 4px;">Fasilitas &amp; Keunggulan Penginapan Wisma Brastagi Flamboyan</h3>
+        <p class="muted" style="margin: 0;">Klik foto fasilitas mana pun untuk melihat galeri lebih besar, atau biarkan slide otomatis berjalan.</p>
+        <div class="facility-grid">
+          <div class="facility-card">
+            <strong>Kamar Nyaman (22 Room)</strong>
+            <span>Pilihan kamar AC, TV, kamar mandi bersih, Smoking &amp; Non Smoking Room.</span>
+            <div class="facility-photo-preview" onclick="bukaGaleriFasilitas('kamar')">
+              <img id="slide-img-kamar" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80" alt="Foto Kamar Wisma" />
+              <span class="facility-photo-caption" id="slide-cap-kamar">Kamar Standar &amp; Twin</span>
+              <span class="facility-photo-counter" id="slide-cnt-kamar">1/2</span>
+            </div>
           </div>
-
-          <label class="terms-checkbox-row" for="setuju-ketentuan">
-            <input type="checkbox" id="setuju-ketentuan" />
-            <span class="terms-checkbox-label">Saya telah membaca, memahami, dan menyetujui seluruh Syarat dan Ketentuan Pemesanan Kamar Penginapan di atas.</span>
-          </label>
-        </div>
-
-        <div style="margin-top: 16px;">
-          <button type="button" class="btn" id="btn-lanjut-form" disabled>Lanjutkan ke Pengisian Data</button>
+          <div class="facility-card">
+            <strong>Swalayan Brastagi (Lantai 1)</strong>
+            <span>Belanja kebutuhan harian, snack, minuman, dan perlengkapan perjalanan lebih praktis.</span>
+            <div class="facility-photo-preview" onclick="bukaGaleriFasilitas('swalayan')">
+              <img id="slide-img-swalayan" src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=900&q=80" alt="Foto Swalayan Brastagi" />
+              <span class="facility-photo-caption" id="slide-cap-swalayan">Rak Kebutuhan Harian</span>
+              <span class="facility-photo-counter" id="slide-cnt-swalayan">1/2</span>
+            </div>
+          </div>
+          <div class="facility-card">
+            <strong>Cafe Corner (Lantai 3)</strong>
+            <span>Tempat santai menikmati kopi, aneka minuman, dan hidangan ringan di dalam gedung.</span>
+            <div class="facility-photo-preview" onclick="bukaGaleriFasilitas('cafe')">
+              <img id="slide-img-cafe" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80" alt="Foto Cafe Corner" />
+              <span class="facility-photo-caption" id="slide-cap-cafe">Area Santai &amp; Kopi</span>
+              <span class="facility-photo-counter" id="slide-cnt-cafe">1/2</span>
+            </div>
+          </div>
+          <div class="facility-card">
+            <strong>Parkir Luas &amp; Akses Mudah</strong>
+            <span>Berlokasi di Jl. Lintas Petapahan - Flamboyan, Tapung, Kampar dengan akses mudah.</span>
+            <div class="facility-photo-preview" onclick="bukaGaleriFasilitas('parkir')">
+              <img id="slide-img-parkir" src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=900&q=80" alt="Foto Area Parkir & Akses" />
+              <span class="facility-photo-caption" id="slide-cap-parkir">Halaman &amp; Akses Jalan</span>
+              <span class="facility-photo-counter" id="slide-cnt-parkir">1/2</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Bar Indikator 3 Tahap Pemesanan -->
-      <div id="flow-steps-bar" class="flow-steps-bar hidden">
-        <div class="flow-step-pill" id="pill-step-1">1. Pengisian Data Tamu</div>
-        <div class="flow-step-pill" id="pill-step-2">2. Review Pesanan Kamar</div>
-        <div class="flow-step-pill" id="pill-step-3">3. Menu Pembayaran (30 Menit)</div>
+      <!-- Syarat dan Ketentuan -->
+      <div id="box-syarat-ketentuan" class="terms-box hidden">
+        <div class="terms-title">Syarat dan Ketentuan Menginap - Penginapan Wisma Brastagi Flamboyan</div>
+        <ol class="terms-list">
+          <li><strong>Check-In &amp; Check-Out:</strong> Waktu Check-In mulai pukul <strong>12.00 WIB</strong> dan waktu Check-Out maksimal pukul <strong>12.00 WIB</strong> pada tanggal Check-Out.</li>
+          <li><strong>Identitas &amp; Data Tamu:</strong> Tamu wajib menunjukkan KTP/identitas resmi yang masih berlaku saat proses check-in. Jika dipesan untuk orang lain, data pemesan dan tamu yang menginap dicatat pada reservasi.</li>
+          <li><strong>Batas Waktu Pembayaran:</strong> Kamar ditahan sementara selama <strong>30 menit</strong> setelah kode pesanan dibuat. Jika pembayaran/konfirmasi melewati batas waktu tersebut, kamar dapat kembali tersedia.</li>
+          <li><strong>Kebijakan Smoking / Non Smoking &amp; Ketertiban:</strong> Harap mematuhi aturan area merokok/bebas rokok sesuai tipe kamar serta menjaga ketenangan dan kebersihan bersama.</li>
+          <li><strong>Kerusakan / Kehilangan Barang:</strong> Kerusakan fasilitas kamar atau kehilangan barang milik penginapan akibat kelalaian menjadi tanggung jawab tamu/pemesan sesuai ketentuan pengelola.</li>
+        </ol>
+        <label class="terms-agree">
+          <input type="checkbox" id="setuju-ketentuan" />
+          <span>Saya telah membaca dan menyetujui seluruh Syarat dan Ketentuan menginap di Penginapan Wisma Brastagi Flamboyan.</span>
+        </label>
+        <div style="margin-top: 12px;">
+          <button type="button" class="btn" id="btn-lanjut-form" disabled>Lanjutkan ke Pengisian Data &raquo;</button>
+        </div>
       </div>
 
-      <!-- TAHAP 1: Form Pengisian Data Tamu -->
-      <h2 style="margin: 0 0 6px;">Tahap 1: Pengisian Data Pemesanan</h2>
-        <p style="margin: 0 0 14px; font-size: 13px; color: var(--muted);">Pilih apakah kamar ini dipesan untuk Anda menginap sendiri atau untuk orang lain.</p>
+      <!-- TAHAP 1: Pengisian Data Pemesanan & Tamu -->
+      <form id="form-data-tamu" class="hidden" style="margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 18px;">
+        <h2 style="margin: 0 0 6px;">Tahap 1: Pengisian Data Pemesanan</h2>
+        <p class="muted" style="margin: 0 0 14px;">Pilih apakah kamar dipesan untuk diri sendiri atau untuk orang lain.</p>
 
         <div class="booking-mode-grid" role="group" aria-label="Jenis Pemesanan">
           <button type="button" class="booking-mode-btn active" id="btn-mode-diri" data-mode="DIRI SENDIRI">
@@ -1469,55 +903,59 @@
           </button>
         </div>
 
-        <div class="subform-panel">
-          <div class="subform-panel-title" id="label-panel-pemesan">Data Pemesan (Sekaligus Tamu Check-In)</div>
-          <div>
-            <label for="nama-pemesan">Nama Pemesan (Sesuai KTP)</label>
-            <input type="text" id="nama-pemesan" required placeholder="Nama lengkap pemesan sesuai KTP" />
-          </div>
-          <div class="form-row-2">
+        <div class="party-box">
+          <div class="party-title" id="label-panel-pemesan">Data Pemesan (Sekaligus Tamu Check-In)</div>
+          <div class="grid-2">
+            <div class="full">
+              <label for="nama-pemesan">Nama Pemesan (Sesuai KTP)</label>
+              <input type="text" id="nama-pemesan" required placeholder="Nama lengkap pemesan sesuai KTP" />
+            </div>
             <div>
               <label for="no-ktp-pemesan">Nomor KTP Pemesan</label>
-              <input type="text" id="no-ktp-pemesan" required pattern="[0-9]{16}" maxlength="16" placeholder="16 digit nomor KTP pemesan" />
+              <input type="text" id="no-ktp-pemesan" required placeholder="16 digit nomor KTP pemesan" />
             </div>
             <div>
               <label for="no-hp-pemesan">Nomor HP Pemesan</label>
-              <input type="tel" id="no-hp-pemesan" required pattern="[0-9+\-\s]{9,16}" placeholder="Contoh: 081234567890" />
+              <input type="tel" id="no-hp-pemesan" required placeholder="Contoh: 081234567890" />
             </div>
           </div>
         </div>
 
-        <div class="subform-panel hidden" id="panel-tamu-orang-lain">
-          <div class="subform-panel-title">Data Tamu yang Akan Menginap / Check-In</div>
-          <div class="info-orang-lain-note">
-            Sesuai ketentuan wisma, jika KTP pemesan berbeda dengan tamu yang check-in, resepsionis dapat melakukan konfirmasi kepada pemesan terkait informasi tamu yang menginap.
-          </div>
-          <div>
-            <label for="nama-tamu">Nama Tamu Menginap (Sesuai KTP / Identitas)</label>
-            <input type="text" id="nama-tamu" placeholder="Nama lengkap tamu yang akan check-in" />
-          </div>
-          <div class="form-row-2">
+        <div id="panel-tamu-orang-lain" class="party-box guest-box hidden">
+          <div class="party-title">Data Tamu Yang Akan Check-In / Menginap</div>
+          <div class="grid-2">
+            <div class="full">
+              <label for="nama-tamu">Nama Tamu Menginap (Sesuai KTP)</label>
+              <input type="text" id="nama-tamu" placeholder="Nama lengkap tamu yang akan check-in" />
+            </div>
             <div>
-              <label for="no-ktp-tamu">Nomor KTP Tamu (Opsional)</label>
-              <input type="text" id="no-ktp-tamu" pattern="[0-9]{16}" maxlength="16" placeholder="16 digit NIK tamu (jika ada)" />
+              <label for="no-ktp-tamu">Nomor KTP Tamu (Opsional saat booking, wajib saat check-in)</label>
+              <input type="text" id="no-ktp-tamu" placeholder="16 digit nomor KTP tamu" />
             </div>
             <div>
               <label for="no-hp-tamu">Nomor HP Tamu</label>
-              <input type="tel" id="no-hp-tamu" pattern="[0-9+\-\s]{9,16}" placeholder="Nomor HP tamu yang menginap" />
+              <input type="tel" id="no-hp-tamu" placeholder="Contoh: 081298765432" />
             </div>
           </div>
         </div>
 
-        <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
-          <button type="submit" class="btn" id="btn-ke-review">Lanjut ke Review Pesanan &raquo;</button>
+        <div class="summary-box">
+          <div class="summary-line"><span>Kamar Dipilih:</span><strong id="ringkasan-kamar">-</strong></div>
+          <div class="summary-line"><span>Check-In:</span><strong id="ringkasan-checkin">-</strong></div>
+          <div class="summary-line"><span>Check-Out:</span><strong id="ringkasan-checkout">-</strong></div>
+          <div class="summary-line"><span>Durasi:</span><strong id="ringkasan-malam">0 malam</strong></div>
+          <div class="summary-line"><span>Tarif / Malam:</span><strong id="ringkasan-tarif">Rp 0</strong></div>
+          <div class="summary-line"><span>Total Tagihan:</span><strong id="ringkasan-total">Rp 0</strong></div>
         </div>
+
+        <button type="submit" class="btn" id="btn-ke-review">Lanjut ke Review Pesanan &raquo;</button>
       </form>
 
-    <!-- TAHAP 2: Review Pesanan Kamar -->
+      <!-- TAHAP 2: Review Pesanan Kamar -->
       <div id="box-review-pesanan" class="review-card hidden">
         <div class="review-header">
           <h2>Tahap 2: Review Pesanan Kamar</h2>
-          <span class="review-badge">Periksa Kembali Sebelum Pembayaran</span>
+          <span class="review-badge" id="rev-tipe-badge">Periksa Kembali Sebelum Pembayaran</span>
         </div>
 
         <div class="checkout-note">
@@ -1555,1371 +993,1064 @@
           <button type="button" class="btn btn-success" id="btn-lanjut-pembayaran">Konfirmasi &amp; Lanjut ke Menu Pembayaran &raquo;</button>
         </div>
       </div>
-
-      <!-- TAHAP 3: Menu Pembayaran (Batas Waktu 30 Menit untuk DANA / GOPAY / BSI) -->
-      <form id="form-bayar" class="payment-section-box hidden">
-        <div class="review-header">
-          <h2>Tahap 3: Menu Pembayaran</h2>
-          <span class="review-badge" style="background: #dcfce7; color: #14532d;">Total: <span id="pay-total-badge">Rp 0</span></span>
-        </div>
-
-        <div class="summary-line"><span>Kode Pesanan:</span><strong id="pay-kode-pesanan">-</strong></div>
-        <div class="summary-line"><span>Pemesan:</span><strong id="pay-nama-pemesan">-</strong></div>
-        <div class="summary-line"><span>Kamar &amp; Jadwal:</span><strong id="pay-kamar-jadwal">-</strong></div>
-
-        <div style="margin-top: 14px;">
-          <label for="metode-bayar">Pilih Jenis Pembayaran</label>
-          <select id="metode-bayar" required>
-            <option value="">-- Pilih Jenis Pembayaran --</option>
-            <option value="Cash di tempat">Cash di tempat</option>
-            <option value="DANA">DANA (Batas waktu transfer 30 menit)</option>
-            <option value="GOPAY">GOPAY (Batas waktu transfer 30 menit)</option>
-            <option value="BSI">BSI (Batas waktu transfer 30 menit)</option>
-          </select>
-        </div>
-
-        <!-- Banner Hitung Mundur 30 Menit -->
-        <div id="countdown-banner" class="countdown-banner hidden">
-          <div style="flex: 1; min-width: 220px;">
-            <div style="font-size: 13.5px; font-weight: 900;" id="countdown-title">BATAS WAKTU PEMBAYARAN: 30 MENIT</div>
-            <div style="font-size: 12px; font-weight: 600; margin-top: 3px;" id="countdown-desc">
-              Pesanan telah dikunci sementara di sistem. Segera transfer dan unggah bukti pembayaran sebelum waktu habis, atau pesanan otomatis berubah menjadi <strong>BATAL</strong>.
-            </div>
-          </div>
-          <div class="countdown-timer-pill" id="countdown-clock">30:00</div>
-        </div>
-
-        <div id="box-bukti" class="proof-box hidden">
-          <div class="rek-info" id="info-rekening"></div>
-          <label for="bukti-transfer">Lampiran Bukti Transfer (Wajib diunggah sebelum 30 menit berakhir)</label>
-          <input type="file" id="bukti-transfer" accept="image/*,.pdf" />
-        </div>
-
-        <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-secondary" id="btn-kembali-review">&laquo; Kembali ke Review</button>
-          <button type="submit" class="btn" id="btn-submit">Konfirmasi Pembayaran &amp; Terbitkan Invoice</button>
-        </div>
-      </form>
     </div>
 
-    <!-- Halaman Invoice Resmi Siap Print & Download -->
-    <div class="card hidden" id="step-receipt">
-      <div class="invoice-box" id="area-invoice">
-        <div class="invoice-kop">
-          <img
-            src="logo-wisma.png"
-            alt="Logo Wisma Brastagi Flamboyan"
-            class="invoice-logo"
-            onerror="this.style.display='none'"
-          />
-          <div class="invoice-kop-info">
-            <h2>INVOICE PEMESANAN KAMAR</h2>
-            <div class="invoice-wisma-name">PENGINAPAN WISMA BRASTAGI FLAMBOYAN</div>
-            <div class="invoice-address">
-              Alamat : Jalan lintas petapahan - flamboyan, kec. tapung, kab. kampar, riau, indonesia<br/>
-              No telp : 0852-9999-6123
-            </div>
-          </div>
-        </div>
+    <!-- ==================== STEP 3: MENU PEMBAYARAN ==================== -->
+    <div id="step-payment" class="hidden">
+      <h2>Tahap 3: Menu Pembayaran</h2>
+      <p class="muted">Selesaikan pembayaran dalam batas waktu 30 menit agar reservasi kamar Anda tetap terjaga.</p>
 
-        <div class="invoice-top-meta">
+      <div class="hold-banner" id="hold-banner">
+        <span id="hold-status-text">Kamar sedang ditahan sementara (Hold 30 Menit). Segera selesaikan pembayaran.</span>
+        <span class="timer-badge" id="countdown-timer">30:00</span>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-line"><span>Kode Pesanan:</span><strong id="pay-kode">-</strong></div>
+        <div class="summary-line"><span>Jenis Pemesanan:</span><strong id="pay-jenis">-</strong></div>
+        <div class="summary-line"><span>Pemesan:</span><strong id="pay-pemesan">-</strong></div>
+        <div class="summary-line"><span>Tamu Menginap:</span><strong id="pay-tamu">-</strong></div>
+        <div class="summary-line"><span>Room &amp; Jadwal:</span><strong id="pay-room-jadwal">-</strong></div>
+        <div class="summary-line"><span>Total Harus Dibayar:</span><strong id="pay-total" style="color: var(--biru); font-size: 16px;">Rp 0</strong></div>
+      </div>
+
+      <label>Pilih Metode Pembayaran</label>
+      <div class="pay-methods">
+        <div class="pay-option active" data-method="TRANSFER BANK">
+          <strong>Transfer Bank</strong>
+          <span>Transfer ke rekening resmi penginapan</span>
+        </div>
+        <div class="pay-option" data-method="QRIS">
+          <strong>QRIS</strong>
+          <span>Scan QRIS via m-Banking / E-Wallet</span>
+        </div>
+        <div class="pay-option" data-method="BAYAR DI TEMPAT (CASH / KASIR)">
+          <strong>Bayar di Tempat</strong>
+          <span>Bayar langsung di kasir / resepsionis</span>
+        </div>
+      </div>
+
+      <div class="pay-detail-box" id="pay-detail-box"></div>
+
+      <div style="margin-bottom: 14px;">
+        <label for="bukti-transfer">Upload Bukti Pembayaran / Foto Struk (Opsional / Dianjurkan)</label>
+        <input type="file" id="bukti-transfer" accept="image/*" />
+        <div id="bukti-preview-wrap" class="hidden" style="margin-top: 10px;">
+          <img id="bukti-preview-img" src="" alt="Preview Bukti Pembayaran" style="max-width: 240px; border-radius: 8px; border: 1px solid #cbd5e1;" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-secondary" id="btn-kembali-review">&laquo; Kembali ke Review</button>
+        <button type="button" class="btn btn-success" id="btn-konfirmasi-bayar">Konfirmasi Pembayaran &amp; Terbitkan Invoice</button>
+      </div>
+    </div>
+
+    <!-- ==================== INVOICE RESMI ==================== -->
+    <div id="step-receipt" class="hidden">
+      <div class="invoice-box" id="printable-invoice">
+        <div class="invoice-top">
           <div>
-            <div><strong>Kode Pesanan:</strong> <span class="invoice-kode-badge" id="out-kode">PSN-000000</span></div>
-            <div style="margin-top: 6px;"><strong>Status Pesanan:</strong> <span id="inv-status-pesanan">BOOKED</span></div>
+            <h3 style="margin: 0 0 4px; font-size: 18px;">PENGINAPAN WISMA BRASTAGI FLAMBOYAN</h3>
+            <div class="muted">Jl. Lintas Petapahan - Flamboyan, Kec. Tapung, Kab. Kampar, Riau</div>
+            <div class="muted">Kompleks Swalayan Brastagi (Lt. 1) &amp; Cafe Corner (Lt. 3)</div>
           </div>
-          <div class="text-right">
-            <div><strong>Tanggal Terbit:</strong> <span id="inv-tanggal-cetak">-</span></div>
-            <div style="margin-top: 6px;"><strong>Jadwal Menginap:</strong> <span id="out-tanggal">-</span></div>
+          <div class="invoice-title">
+            <h2>INVOICE</h2>
+            <div>No: <strong id="out-no-invoice">-</strong></div>
+            <div class="muted">Kode Booking: <strong id="out-kode">-</strong></div>
+            <div class="muted">Tanggal Cetak: <span id="out-waktu">-</span></div>
           </div>
         </div>
 
         <div class="invoice-guest-card">
-          <div class="invoice-guest-title">Data Tamu &amp; Pembayaran</div>
+          <div class="invoice-guest-title">Data Pemesan, Tamu &amp; Pembayaran</div>
           <div class="summary-line"><span>Jenis Pemesanan:</span><strong id="out-jenis">-</strong></div>
           <div class="summary-line"><span>Nama Pemesan:</span><strong id="out-nama-pemesan">-</strong></div>
           <div class="summary-line"><span>No. KTP / HP Pemesan:</span><strong id="out-kontak-pemesan">-</strong></div>
           <div class="summary-line"><span>Nama Tamu Menginap:</span><strong id="out-nama-tamu">-</strong></div>
           <div class="summary-line"><span>No. KTP / HP Tamu:</span><strong id="out-kontak-tamu">-</strong></div>
-          <div class="summary-line"><span>Metode Pembayaran:</span><strong id="out-metode"></strong></div>
-          <div class="summary-line"><span>Bukti Transfer:</span><strong id="out-bukti"></strong></div>
+          <div class="summary-line"><span>Metode Pembayaran:</span><strong id="out-metode">-</strong></div>
+          <div class="summary-line"><span>Bukti Pembayaran:</span><strong id="out-bukti">-</strong></div>
         </div>
 
         <table class="invoice-table">
           <thead>
             <tr>
-              <th>Deskripsi Kamar</th>
+              <th>Uraian Kamar &amp; Jadwal</th>
+              <th>Check-In / Check-Out</th>
+              <th>Malam</th>
               <th class="text-right">Tarif / Malam</th>
-              <th class="text-right">Durasi</th>
               <th class="text-right">Subtotal</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td id="inv-deskripsi-kamar">-</td>
-              <td class="text-right" id="inv-tarif-satuan">Rp 0</td>
-              <td class="text-right" id="inv-jumlah-malam">1 malam</td>
-              <td class="text-right" id="inv-subtotal">Rp 0</td>
+              <td>
+                <strong id="out-kamar">-</strong><br />
+                <span class="muted" id="out-tipe-kamar">-</span>
+              </td>
+              <td>
+                In: <span id="out-checkin">-</span><br />
+                Out: <span id="out-checkout">-</span>
+              </td>
+              <td id="out-malam">-</td>
+              <td class="text-right" id="out-tarif">-</td>
+              <td class="text-right"><strong id="out-total">-</strong></td>
             </tr>
           </tbody>
-          <tfoot>
-            <tr>
-              <th colspan="3" class="text-right">TOTAL TAGIHAN</th>
-              <th class="text-right" id="out-total" style="color: var(--hijau-tua); font-size: 15px;">Rp 0</th>
-            </tr>
-          </tfoot>
         </table>
 
-        <div class="invoice-time-box">
-          Keterangan Waktu: Waktu Check-In jam 12.00 WIB dan waktu Check-Out maksimal 12.00 WIB. Harap tunjukkan invoice / kode pesanan ini kepada resepsionis saat check-in.
+        <div class="summary-line" style="font-size: 16px;">
+          <span><strong>TOTAL TAGIHAN</strong></span>
+          <strong id="out-total-besar">Rp 0</strong>
         </div>
 
-        <div class="sign-grid">
-          <div class="sign-col">
-            <div style="font-weight: 700;">Tamu Pemesan,</div>
-            <div class="sign-area-visual"></div>
-            <div class="sign-line" id="inv-ttd-tamu">( Nama Tamu )</div>
+        <div class="invoice-sign-grid">
+          <div class="sign-box">
+            <div>Pemesan / Tamu,</div>
+            <div class="sign-space">(Tanda Tangan)</div>
+            <div class="sign-line" id="out-ttd-tamu">-</div>
           </div>
-          <div class="sign-col">
-            <div style="font-weight: 700;">Resepsionis / Pengelola,</div>
-            <div class="sign-area-visual">
-              <div class="stamp-circle">
-                <span>WISMA BRASTAGI</span>
-                <span class="stamp-inner">RESMI</span>
-                <span>FLAMBOYAN</span>
-              </div>
-              <div class="signature-script">Pengelola</div>
-            </div>
-            <div class="sign-line">( Resepsionis / Pengelola )</div>
+          <div class="sign-box">
+            <div>Hormat Kami, Petugas / Kasir</div>
+            <div class="sign-space">[ Ruang Stempel &amp; Paraf Resmi ]</div>
+            <div class="sign-line">Penginapan Wisma Brastagi Flamboyan</div>
           </div>
         </div>
 
-        <div class="no-print">
-          <button type="button" class="btn-outline" id="btn-copy-kode">Salin Kode Pesanan</button>
-          <button type="button" class="btn btn-success" id="btn-print-invoice" onclick="window.print()">Print Invoice</button>
-          <button type="button" class="btn-download" id="btn-download-invoice">Download Invoice</button>
-          <button type="button" class="btn btn-secondary" onclick="location.reload()">Kembali / Pesan Room Lain</button>
+        <div class="invoice-footer-note">
+          Check-In pukul 12.00 WIB &bull; Check-Out maksimal pukul 12.00 WIB &bull; Simpan invoice ini sebagai bukti reservasi &amp; pembayaran yang sah.
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Modal Preview Foto Besar -->
-  <div class="photo-modal hidden" id="photo-modal" role="dialog" aria-modal="true">
-    <div class="photo-modal-box">
-      <div class="photo-modal-header">
-        <span id="photo-modal-title">Foto</span>
-        <button type="button" class="photo-modal-close" id="btn-close-modal">Tutup</button>
-      </div>
-      <div class="photo-modal-body">
-        <img id="photo-modal-img" src="" alt="Preview Foto" />
+      <div class="actions no-print">
+        <button type="button" class="btn" onclick="window.print()">Cetak / Simpan PDF Invoice</button>
+        <button type="button" class="btn btn-secondary" id="btn-pesan-lagi">Pesan Kamar Lain</button>
       </div>
     </div>
   </div>
+</div>
 
-  <script>
-    // WAJIB DIISI: Tempelkan URL Web App (/exec) dari Google Apps Script Anda di sini
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyGGeTWgMETqwkegVFKt7nXK9IRwCm8vSZe9-hVzShrK0VIQRHC3nwbnw03041lxSK2/exec";
+<!-- Modal Galeri Foto Kamar & Fasilitas -->
+<div id="modal-foto" class="modal-backdrop hidden" onclick="tutupModalFoto(event)">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <strong id="modal-foto-judul">Galeri Foto</strong>
+      <button type="button" class="modal-close" onclick="tutupModalFoto()">Tutup</button>
+    </div>
+    <div class="gallery-main-wrap">
+      <button type="button" class="gallery-nav-btn prev" onclick="gantiFotoModal(-1)" aria-label="Foto Sebelumnya">&lsaquo;</button>
+      <img id="modal-foto-utama" class="gallery-main" src="" alt="Foto" />
+      <button type="button" class="gallery-nav-btn next" onclick="gantiFotoModal(1)" aria-label="Foto Berikutnya">&rsaquo;</button>
+    </div>
+    <div id="modal-foto-caption" class="muted" style="margin-top: 8px; font-weight: 600;"></div>
+    <div id="modal-foto-thumbs" class="gallery-thumbs"></div>
+  </div>
+</div>
 
-    // Durasi batas waktu pembayaran transfer (30 menit dalam milidetik)
-    const BATAS_WAKTU_BAYAR_MS = 30 * 60 * 1000;
+<script>
+  // WAJIB DIISI: URL Web App (/exec) dari Google Apps Script
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyGGeTWgMETqwkegVFKt7nXK9IRwCm8vSZe9-hVzShrK0VIQRHC3nwbnw03041lxSK2/exec";
+  const QRIS_IMAGE_URL = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=WISMA-BRASTAGI-FLAMBOYAN-QRIS";
+  const HOLD_DURATION_SECONDS = 30 * 60;
 
-    const VIEW_DAERAH_PHOTOS = [
-      { file: "terasswalayan.jpeg", label: "Teras Swalayan" },
-      { file: "depanwisma.jpeg", label: "Depan Wisma" },
-      { file: "resepsionis.jpeg", label: "Resepsionis" },
-      { file: "view1.jpeg", label: "View 1" },
-      { file: "view2.jpeg", label: "View 2" },
-      { file: "lorong.jpeg", label: "Lorong" },
-      { file: "swalayan.jpeg", label: "Swalayan" },
-      { file: "brastagi.png", label: "Swalayan Brastagi & Area" }
-    ];
+  const FOTO_KAMAR_DEFAULT = [
+    { url: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80", caption: "Tampak Dalam Kamar & Bed" },
+    { url: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80", caption: "Area Kamar & Pencahayaan" },
+    { url: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80", caption: "Kenyamanan Ruang Istirahat" }
+  ];
 
-    const FOTO_KAMAR_206 = [
-      { file: "all206.jpeg", label: "Tampilan Keseluruhan Kamar" },
-      { file: "bed206.jpeg", label: "Area Tempat Tidur" },
-      { file: "table206.jpeg", label: "Area Meja / Fasilitas" },
-      { file: "toilet206.jpeg", label: "Toilet Dalam Kamar" },
-      { file: "smarttv.jpeg", label: "Smart TV" },
-      { file: "complementary2.jpeg", label: "Perlengkapan / Complementary" }
-    ];
+  const GALERI_FASILITAS = {
+    kamar: {
+      judul: "Galeri Kamar - Penginapan Wisma Brastagi Flamboyan",
+      photos: [
+        { url: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80", caption: "Kamar Standar & Twin" },
+        { url: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80", caption: "Suasana Kamar Bersih & Nyaman" }
+      ]
+    },
+    swalayan: {
+      judul: "Galeri Swalayan Brastagi (Lantai 1)",
+      photos: [
+        { url: "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=900&q=80", caption: "Rak Kebutuhan Harian" },
+        { url: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=900&q=80", caption: "Pilihan Snack, Minuman & Perlengkapan" }
+      ]
+    },
+    cafe: {
+      judul: "Galeri Cafe Corner (Lantai 3)",
+      photos: [
+        { url: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80", caption: "Area Santai & Kopi" },
+        { url: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80", caption: "Minuman & Hidangan Ringan" }
+      ]
+    },
+    parkir: {
+      judul: "Galeri Parkir & Akses Lokasi",
+      photos: [
+        { url: "https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=900&q=80", caption: "Halaman & Akses Jalan" },
+        { url: "https://images.unsplash.com/photo-1506521781763-4d35a4633a9c?auto=format&fit=crop&w=900&q=80", caption: "Area Kendaraan Tamu" }
+      ]
+    }
+  };
 
-    const DETAIL_PEMBAYARAN = {
-      DANA: "<strong>DANA:</strong> 085299996123 a.n. Rizky tokanto",
-      GOPAY: "<strong>GOPAY:</strong> 085299996123 a.n. Silvia Anggraini",
-      BSI: "<strong>BSI:</strong> 7309550441 a.n. CALVIN FERNANDO"
-    };
+  const DAFTAR_22_ROOM = [
+    { kode_kamar: "R-01", nomor_kamar: "1", nama_kamar: "Standard Single", harga: 150000, status_kamar: "FOR SALE", tipe_rokok: "NO SMOKING ROOM", keterangan: "AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-02", nomor_kamar: "2", nama_kamar: "Standard Single", harga: 150000, status_kamar: "FOR SALE", tipe_rokok: "NO SMOKING ROOM", keterangan: "AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-03", nomor_kamar: "3", nama_kamar: "Standard Single", harga: 150000, status_kamar: "FOR SALE", tipe_rokok: "SMOKING ROOM", keterangan: "AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-04", nomor_kamar: "4", nama_kamar: "Standard Single", harga: 150000, status_kamar: "FOR SALE", tipe_rokok: "NO SMOKING ROOM", keterangan: "AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-05", nomor_kamar: "5", nama_kamar: "Standard Single", harga: 150000, status_kamar: "FOR SALE", tipe_rokok: "SMOKING ROOM", keterangan: "AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-06", nomor_kamar: "6", nama_kamar: "Standard Single", harga: 150000, status_kamar: "FOR SALE", tipe_rokok: "NO SMOKING ROOM", keterangan: "AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-07", nomor_kamar: "7", nama_kamar: "Superior Twin", harga: 200000, status_kamar: "FOR SALE", tipe_rokok: "NO SMOKING ROOM", keterangan: "2 Bed, AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-08", nomor_kamar: "8", nama_kamar: "Superior Twin", harga: 200000, status_kamar: "FOR SALE", tipe_rokok: "SMOKING ROOM", keterangan: "2 Bed, AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-09", nomor_kamar: "9", nama_kamar: "Superior Twin", harga: 200000, status_kamar: "FOR SALE", tipe_rokok: "NO SMOKING ROOM", keterangan: "2 Bed, AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-10", nomor_kamar: "10", nama_kamar: "Superior Twin", harga: 200000, status_kamar: "FOR SALE", tipe_rokok: "SMOKING ROOM", keterangan: "2 Bed, AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-11", nomor_kamar: "11", nama_kamar: "Superior Twin", harga: 200000, status_kamar: "FOR SALE", tipe_rokok: "NO SMOKING ROOM", keterangan: "2 Bed, AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-12", nomor_kamar: "12", nama_kamar: "Superior Twin", harga: 200000, status_kamar: "FOR SALE", tipe_rokok: "SMOKING ROOM", keterangan: "2 Bed, AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-14", nomor_kamar: "14", nama_kamar: "Deluxe Double", harga: 250000, status_kamar: "FOR SALE", tipe_rokok: "NO SMOKING ROOM", keterangan: "Bed Besar, AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-15", nomor_kamar: "15", nama_kamar: "Deluxe Double", harga: 250000, status_kamar: "FOR SALE", tipe_rokok: "SMOKING ROOM", keterangan: "Bed Besar, AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-16", nomor_kamar: "16", nama_kamar: "Deluxe Double", harga: 250000, status_kamar: "FOR SALE", tipe_rokok: "NO SMOKING ROOM", keterangan: "Bed Besar, AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-17", nomor_kamar: "17", nama_kamar: "Deluxe Double", harga: 250000, status_kamar: "FOR SALE", tipe_rokok: "SMOKING ROOM", keterangan: "Bed Besar, AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-18", nomor_kamar: "18", nama_kamar: "Deluxe Double", harga: 250000, status_kamar: "FOR SALE", tipe_rokok: "NO SMOKING ROOM", keterangan: "Bed Besar, AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-19", nomor_kamar: "19", nama_kamar: "Family Suite", harga: 300000, status_kamar: "FOR SALE", tipe_rokok: "NO SMOKING ROOM", keterangan: "Kamar Luas, AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-20", nomor_kamar: "20", nama_kamar: "Family Suite", harga: 300000, status_kamar: "FOR SALE", tipe_rokok: "SMOKING ROOM", keterangan: "Kamar Luas, AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-21", nomor_kamar: "21", nama_kamar: "Family Suite", harga: 300000, status_kamar: "FOR SALE", tipe_rokok: "NO SMOKING ROOM", keterangan: "Kamar Luas, AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-22", nomor_kamar: "22", nama_kamar: "Family Suite", harga: 300000, status_kamar: "FOR SALE", tipe_rokok: "SMOKING ROOM", keterangan: "Kamar Luas, AC, TV, Kamar Mandi Dalam" },
+    { kode_kamar: "R-23", nomor_kamar: "23", nama_kamar: "Family Suite", harga: 300000, status_kamar: "FOR SALE", tipe_rokok: "NO SMOKING ROOM", keterangan: "Kamar Luas, AC, TV, Kamar Mandi Dalam" }
+  ];
 
-    const TIPE_ROKOK_PER_KAMAR = {
-      "211": "NO SMOKING ROOM",
-      "212": "SMOKING ROOM",
-      "202": "SMOKING ROOM",
-      "205": "NO SMOKING ROOM",
-      "206": "SMOKING ROOM",
-      "207": "SMOKING ROOM",
-      "208": "NO SMOKING ROOM",
-      "209": "SMOKING ROOM",
-      "210": "SMOKING ROOM",
-      "215": "NO SMOKING ROOM",
-      "216": "NO SMOKING ROOM",
-      "218": "SMOKING ROOM",
-      "802": "SMOKING ROOM",
-      "805": "SMOKING ROOM",
-      "806": "NO SMOKING ROOM",
-      "807": "NO SMOKING ROOM",
-      "808": "SMOKING ROOM",
-      "809": "SMOKING ROOM",
-      "810": "SMOKING ROOM",
-      "811": "SMOKING ROOM",
-      "812": "SMOKING ROOM",
-      "818": "SMOKING ROOM"
-    };
+  let roomsData = DAFTAR_22_ROOM.map((r) => ({ ...r }));
+  let activeBookings = [];
+  let selectedRoom = null;
+  let draftPesanan = null;
+  let metodePembayaranAktif = "TRANSFER BANK";
+  let buktiTransferDataUrl = "";
+  let buktiTransferNamaFile = "";
+  let holdDeadlineMs = null;
+  let holdTimerInterval = null;
+  let modalPhotos = [];
+  let modalPhotoIndex = 0;
 
-    const FASILITAS_150K = [
-      "SINGLE SIZE BED",
-      "TOILET DI DALAM KAMAR",
-      "HANDUK BERSIH + TOILET SANITARY",
-      "SARAPAN PAGI",
-      "AC",
-      "FREE WIFI",
-      "FREE COFFEE SACHET UNTUK 1 ORANG"
-    ];
+  // State Mode Pemesanan
+  let tipePemesananAktif = "DIRI SENDIRI";
 
-    const FASILITAS_200K = [
-      "KING SIZE BED",
-      "SMART TV",
-      "TOILET DI DALAM KAMAR",
-      "HANDUK BERSIH + TOILET SANITARY",
-      "SARAPAN PAGI",
-      "AC",
-      "FREE WIFI",
-      "FREE COFFEE SACHET UNTUK 2 ORANG"
-    ];
+  // Referensi Elemen DOM
+  const stepBookingEl = document.getElementById("step-booking");
+  const stepPaymentEl = document.getElementById("step-payment");
+  const stepReceiptEl = document.getElementById("step-receipt");
+  const pillStep1El = document.getElementById("pill-step-1");
+  const pillStep2El = document.getElementById("pill-step-2");
+  const pillStep3El = document.getElementById("pill-step-3");
 
-    const FASILITAS_250K_300K = [
-      "KING SIZE BED",
-      "KULKAS",
-      "SMART TV",
-      "TOILET DI DALAM KAMAR",
-      "HANDUK BERSIH + TOILET SANITARY",
-      "SARAPAN PAGI",
-      "AC",
-      "FREE WIFI",
-      "FREE COFFEE SACHET UNTUK 2 ORANG"
-    ];
+  const roomGridEl = document.getElementById("room-grid");
+  const filterHargaEl = document.getElementById("filter-harga");
+  const filterSmokingEl = document.getElementById("filter-smoking");
+  const tglCheckinEl = document.getElementById("tgl-checkin");
+  const durasiMalamEl = document.getElementById("durasi-malam");
+  const tglCheckoutEl = document.getElementById("tgl-checkout");
+  const dateWarningEl = document.getElementById("date-warning");
 
-    const FASILITAS_PER_HARGA = {
-      150000: FASILITAS_150K,
-      200000: FASILITAS_200K,
-      250000: FASILITAS_250K_300K,
-      300000: FASILITAS_250K_300K
-    };
+  const boxSyaratEl = document.getElementById("box-syarat-ketentuan");
+  const setujuKetentuanEl = document.getElementById("setuju-ketentuan");
+  const btnLanjutFormEl = document.getElementById("btn-lanjut-form");
 
-    const DAFTAR_22_ROOM = [
-      { no: 1, kode_kamar: "SG", nama_kamar: "MT SINABUNG", nomor_kamar: "211", harga: 150000, availability: "FOR SALE", room_status: "READY" },
-      { no: 2, kode_kamar: "SG", nama_kamar: "MT SINABUNG", nomor_kamar: "212", harga: 150000, availability: "FOR SALE", room_status: "READY" },
-      { no: 3, kode_kamar: "ST", nama_kamar: "MT SINABUNG", nomor_kamar: "202", harga: 200000, availability: "FOR SALE", room_status: "READY" },
-      { no: 4, kode_kamar: "ST", nama_kamar: "MT SINABUNG", nomor_kamar: "205", harga: 200000, availability: "FOR SALE", room_status: "READY" },
-      { no: 5, kode_kamar: "ST", nama_kamar: "MT SINABUNG", nomor_kamar: "206", harga: 200000, availability: "FOR SALE", room_status: "READY" },
-      { no: 6, kode_kamar: "ST", nama_kamar: "MT SINABUNG", nomor_kamar: "207", harga: 200000, availability: "FOR SALE", room_status: "READY" },
-      { no: 7, kode_kamar: "ST", nama_kamar: "MT SINABUNG", nomor_kamar: "208", harga: 200000, availability: "FOR SALE", room_status: "READY" },
-      { no: 8, kode_kamar: "ST", nama_kamar: "MT SINABUNG", nomor_kamar: "215", harga: 200000, availability: "FOR SALE", room_status: "READY" },
-      { no: 9, kode_kamar: "ST", nama_kamar: "MT SINABUNG", nomor_kamar: "216", harga: 200000, availability: "FOR SALE", room_status: "READY" },
-      { no: 10, kode_kamar: "ST", nama_kamar: "MT SIBAYAK", nomor_kamar: "802", harga: 200000, availability: "FOR SALE", room_status: "READY" },
-      { no: 11, kode_kamar: "SG", nama_kamar: "MT SIBAYAK", nomor_kamar: "805", harga: 150000, availability: "FOR SALE", room_status: "READY" },
-      { no: 12, kode_kamar: "ST", nama_kamar: "MT SIBAYAK", nomor_kamar: "806", harga: 200000, availability: "FOR SALE", room_status: "READY" },
-      { no: 13, kode_kamar: "ST", nama_kamar: "MT SIBAYAK", nomor_kamar: "807", harga: 200000, availability: "FOR SALE", room_status: "READY" },
-      { no: 14, kode_kamar: "ST", nama_kamar: "MT SIBAYAK", nomor_kamar: "809", harga: 200000, availability: "FOR SALE", room_status: "READY" },
-      { no: 15, kode_kamar: "ST", nama_kamar: "MT SIBAYAK", nomor_kamar: "810", harga: 200000, availability: "FOR SALE", room_status: "READY" },
-      { no: 16, kode_kamar: "ST", nama_kamar: "MT SIBAYAK", nomor_kamar: "811", harga: 200000, availability: "FOR SALE", room_status: "READY" },
-      { no: 17, kode_kamar: "ST", nama_kamar: "MT SIBAYAK", nomor_kamar: "812", harga: 200000, availability: "FOR SALE", room_status: "READY" },
-      { no: 18, kode_kamar: "SP", nama_kamar: "MT SINABUNG", nomor_kamar: "209", harga: 250000, availability: "FOR SALE", room_status: "READY" },
-      { no: 19, kode_kamar: "SP", nama_kamar: "MT SIBAYAK", nomor_kamar: "818", harga: 250000, availability: "FOR SALE", room_status: "READY" },
-      { no: 20, kode_kamar: "DE", nama_kamar: "MT SINABUNG", nomor_kamar: "210", harga: 300000, availability: "FOR SALE", room_status: "READY" },
-      { no: 21, kode_kamar: "DE", nama_kamar: "MT SINABUNG", nomor_kamar: "218", harga: 300000, availability: "FOR SALE", room_status: "READY" },
-      { no: 22, kode_kamar: "DE", nama_kamar: "MT SIBAYAK", nomor_kamar: "808", harga: 300000, availability: "FOR SALE", room_status: "READY" }
-    ];
+  const formDataTamuEl = document.getElementById("form-data-tamu");
+  const btnModeDiriEl = document.getElementById("btn-mode-diri");
+  const btnModeOrangLainEl = document.getElementById("btn-mode-orang-lain");
+  const labelPanelPemesanEl = document.getElementById("label-panel-pemesan");
+  const panelTamuOrangLainEl = document.getElementById("panel-tamu-orang-lain");
+  const namaPemesanInput = document.getElementById("nama-pemesan");
+  const noKtpPemesanInput = document.getElementById("no-ktp-pemesan");
+  const noHpPemesanInput = document.getElementById("no-hp-pemesan");
+  const namaTamuInput = document.getElementById("nama-tamu");
+  const noKtpTamuInput = document.getElementById("no-ktp-tamu");
+  const noHpTamuInput = document.getElementById("no-hp-tamu");
 
-    let roomsData = DAFTAR_22_ROOM.map((r) => ({ ...r }));
-    let activeBookings = [];
-    let selectedRoom = null;
-    let tipePemesananAktif = "DIRI SENDIRI";
+  const boxReviewPesananEl = document.getElementById("box-review-pesanan");
+  const btnEditDataEl = document.getElementById("btn-edit-data");
+  const btnLanjutPembayaranEl = document.getElementById("btn-lanjut-pembayaran");
+  const btnKembaliReviewEl = document.getElementById("btn-kembali-review");
+  const btnKonfirmasiBayarEl = document.getElementById("btn-konfirmasi-bayar");
+  const payDetailBoxEl = document.getElementById("pay-detail-box");
+  const countdownTimerEl = document.getElementById("countdown-timer");
+  const holdStatusTextEl = document.getElementById("hold-status-text");
 
-    const btnModeDiriEl = document.getElementById("btn-mode-diri");
-    const btnModeOrangLainEl = document.getElementById("btn-mode-orang-lain");
-    const labelPanelPemesanEl = document.getElementById("label-panel-pemesan");
-    const panelTamuOrangLainEl = document.getElementById("panel-tamu-orang-lain");
-    const namaPemesanInput = document.getElementById("nama-pemesan");
-    const noKtpPemesanInput = document.getElementById("no-ktp-pemesan");
-    const noHpPemesanInput = document.getElementById("no-hp-pemesan");
-    const namaTamuInput = document.getElementById("nama-tamu");
-    const noKtpTamuInput = document.getElementById("no-ktp-tamu");
-    const noHpTamuInput = document.getElementById("no-hp-tamu");
+  function setTipePemesanan(mode) {
+    tipePemesananAktif = mode === "ORANG LAIN" ? "ORANG LAIN" : "DIRI SENDIRI";
+    const isOrangLain = tipePemesananAktif === "ORANG LAIN";
 
-    function setTipePemesanan(mode) {
-      tipePemesananAktif = mode === "ORANG LAIN" ? "ORANG LAIN" : "DIRI SENDIRI";
-      const isOrangLain = tipePemesananAktif === "ORANG LAIN";
+    btnModeDiriEl.classList.toggle("active", !isOrangLain);
+    btnModeOrangLainEl.classList.toggle("active", isOrangLain);
 
-      btnModeDiriEl.classList.toggle("active", !isOrangLain);
-      btnModeOrangLainEl.classList.toggle("active", isOrangLain);
+    labelPanelPemesanEl.textContent = isOrangLain
+      ? "Data Pemesan (Yang Melakukan Booking & Pembayaran)"
+      : "Data Pemesan (Sekaligus Tamu Check-In)";
 
-      labelPanelPemesanEl.textContent = isOrangLain
-        ? "Data Pemesan (Yang Melakukan Booking & Pembayaran)"
-        : "Data Pemesan (Sekaligus Tamu Check-In)";
+    panelTamuOrangLainEl.classList.toggle("hidden", !isOrangLain);
+    namaTamuInput.required = isOrangLain;
+    noHpTamuInput.required = isOrangLain;
 
-      panelTamuOrangLainEl.classList.toggle("hidden", !isOrangLain);
-      namaTamuInput.required = isOrangLain;
-      noHpTamuInput.required = isOrangLain;
+    if (!isOrangLain) {
+      namaTamuInput.value = "";
+      noKtpTamuInput.value = "";
+      noHpTamuInput.value = "";
+    }
+  }
 
-      if (!isOrangLain) {
-        namaTamuInput.value = "";
-        noKtpTamuInput.value = "";
-        noHpTamuInput.value = "";
+  btnModeDiriEl.addEventListener("click", () => setTipePemesanan("DIRI SENDIRI"));
+  btnModeOrangLainEl.addEventListener("click", () => setTipePemesanan("ORANG LAIN"));
+
+  function formatRp(angka) {
+    return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+  }
+
+  function formatDateInput(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+    const d = String(dateObj.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function addDaysStr(dateStr, days) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const dt = new Date(y, m - 1, d + days);
+    return formatDateInput(dt);
+  }
+
+  function hitungMalam(checkinStr, checkoutStr) {
+    if (!checkinStr || !checkoutStr) return 0;
+    const [y1, m1, d1] = checkinStr.split("-").map(Number);
+    const [y2, m2, d2] = checkoutStr.split("-").map(Number);
+    const t1 = Date.UTC(y1, m1 - 1, d1);
+    const t2 = Date.UTC(y2, m2 - 1, d2);
+    return Math.round((t2 - t1) / 86400000);
+  }
+
+  function generateKodePesanan() {
+    const now = new Date();
+    const ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+    const rnd = Math.floor(1000 + Math.random() * 9000);
+    return `WBF-${ymd}-${rnd}`;
+  }
+
+  function generateNoInvoice(kodePesanan) {
+    const suffix = (kodePesanan || "").replace(/^WBF-/i, "") || String(Math.floor(100000 + Math.random() * 900000));
+    return `INV-${suffix}`;
+  }
+
+  function getSmokingType(room) {
+    return room.tipe_rokok === "SMOKING ROOM" ? "SMOKING ROOM" : "NO SMOKING ROOM";
+  }
+
+  function setFlowStage(stageNumber) {
+    stepBookingEl.classList.toggle("hidden", stageNumber === 3);
+    stepPaymentEl.classList.toggle("hidden", stageNumber !== 3);
+    stepReceiptEl.classList.add("hidden");
+
+    pillStep1El.classList.toggle("active", stageNumber === 1);
+    pillStep1El.classList.toggle("done", stageNumber > 1);
+    pillStep2El.classList.toggle("active", stageNumber === 2);
+    pillStep2El.classList.toggle("done", stageNumber > 2);
+    pillStep3El.classList.toggle("active", stageNumber === 3);
+  }
+
+  function showReceiptStage() {
+    stepBookingEl.classList.add("hidden");
+    stepPaymentEl.classList.add("hidden");
+    stepReceiptEl.classList.remove("hidden");
+    pillStep1El.classList.remove("active");
+    pillStep1El.classList.add("done");
+    pillStep2El.classList.remove("active");
+    pillStep2El.classList.add("done");
+    pillStep3El.classList.remove("active");
+    pillStep3El.classList.add("done");
+  }
+
+  function isOverlap(startA, endA, startB, endB) {
+    return startA < endB && endA > startB;
+  }
+
+  function cariBookingBentrok(nomorKamar, ci, co) {
+    if (!ci || !co || hitungMalam(ci, co) < 1) return null;
+    const nowMs = Date.now();
+    return activeBookings.find((b) => {
+      if (String(b.nomor_kamar) !== String(nomorKamar)) return false;
+      const st = String(b.status_booking || "").toUpperCase();
+      if (st === "CANCELLED" || st === "EXPIRED" || st === "CHECKED_OUT") return false;
+      if (st === "PENDING_PAYMENT" && b.hold_expires_at) {
+        const expMs = new Date(b.hold_expires_at).getTime();
+        if (!Number.isNaN(expMs) && nowMs > expMs) return false;
       }
+      return isOverlap(ci, co, b.tgl_checkin, b.tgl_checkout);
+    }) || null;
+  }
+
+  function getRoomVisualState(room) {
+    const baseStatus = String(room.status_kamar || "FOR SALE").toUpperCase();
+    const ci = tglCheckinEl.value;
+    const co = tglCheckoutEl.value;
+    const validRange = ci && co && hitungMalam(ci, co) >= 1;
+
+    if (baseStatus === "NOT READY" || baseStatus === "CHECK OUT") {
+      return { color: "red", label: "CHECK OUT / NOT READY", canBook: false };
     }
-
-    btnModeDiriEl.addEventListener("click", () => setTipePemesanan("DIRI SENDIRI"));
-    btnModeOrangLainEl.addEventListener("click", () => setTipePemesanan("ORANG LAIN"));
-
-    // State pesanan saat ini (Data -> Review -> Pembayaran 30 Menit)
-    let draftPesanan = null;
-    let pendingBookingRecord = null;
-    let paymentDeadlineMs = 0;
-    let paymentCountdownInterval = null;
-    let isPaymentExpired = false;
-
-    const filterHargaEl = document.getElementById("filter-harga");
-    const filterSmokingEl = document.getElementById("filter-smoking");
-    const roomGridEl = document.getElementById("room-grid");
-    const boxFasilitasEl = document.getElementById("box-fasilitas");
-    const fasilitasJudulKamarEl = document.getElementById("fasilitas-judul-kamar");
-    const daftarFasilitasEl = document.getElementById("daftar-fasilitas");
-    const galeriFotoKamarEl = document.getElementById("galeri-foto-kamar");
-    const gridFotoKamarEl = document.getElementById("grid-foto-kamar");
-    const photoModalEl = document.getElementById("photo-modal");
-    const photoModalImgEl = document.getElementById("photo-modal-img");
-    const photoModalTitleEl = document.getElementById("photo-modal-title");
-    const btnCloseModalEl = document.getElementById("btn-close-modal");
-    const setujuKetentuanEl = document.getElementById("setuju-ketentuan");
-    const btnLanjutFormEl = document.getElementById("btn-lanjut-form");
-
-    const flowStepsBarEl = document.getElementById("flow-steps-bar");
-    const pillStep1El = document.getElementById("pill-step-1");
-    const pillStep2El = document.getElementById("pill-step-2");
-    const pillStep3El = document.getElementById("pill-step-3");
-
-    const formDataTamuEl = document.getElementById("form-data-tamu");
-    const boxReviewPesananEl = document.getElementById("box-review-pesanan");
-    const formBayarEl = document.getElementById("form-bayar");
-
-    const tglCheckinEl = document.getElementById("tgl-checkin");
-    const durasiMalamEl = document.getElementById("durasi-malam");
-    const tglCheckoutEl = document.getElementById("tgl-checkout");
-    const dateWarningEl = document.getElementById("date-warning");
-
-    const metodeEl = document.getElementById("metode-bayar");
-    const boxBuktiEl = document.getElementById("box-bukti");
-    const infoRekeningEl = document.getElementById("info-rekening");
-    const buktiInputEl = document.getElementById("bukti-transfer");
-    const countdownBannerEl = document.getElementById("countdown-banner");
-    const countdownTitleEl = document.getElementById("countdown-title");
-    const countdownDescEl = document.getElementById("countdown-desc");
-    const countdownClockEl = document.getElementById("countdown-clock");
-    const btnSubmitEl = document.getElementById("btn-submit");
-
-    const syncStatusEl = document.getElementById("sync-status");
-    const btnDownloadInvoiceEl = document.getElementById("btn-download-invoice");
-
-    /* Foto brastagi.png & banner Bento Grid */
-    const brastagiBentoPhotoEl = document.getElementById("brastagi-bento-photo");
-    const brastagiBentoImgEl = document.getElementById("brastagi-bento-img");
-    let isBrastagiBentoBroken = false;
-
-    brastagiBentoImgEl.addEventListener("error", () => {
-      isBrastagiBentoBroken = true;
-      brastagiBentoImgEl.remove();
-      const ph = document.createElement("div");
-      ph.className = "bento-photo-error";
-      ph.textContent = "Gagal memuat brastagi.png";
-      brastagiBentoPhotoEl.appendChild(ph);
-    });
-
-    brastagiBentoPhotoEl.addEventListener("click", () => {
-      bukaModalFoto("Swalayan Brastagi & Area Wisma", "brastagi.png", isBrastagiBentoBroken);
-    });
-
-    document.getElementById("bento-kuliner-card").addEventListener("click", () => {
-      bukaModalFoto("Kuliner Malam & Area Sekitar", "view1.jpeg", false);
-    });
-
-    document.getElementById("bento-parkir-card").addEventListener("click", () => {
-      bukaModalFoto("Area Parkir & Depan Wisma", "depanwisma.jpeg", false);
-    });
-
-    /* Screensaver View Daerah */
-    const screensaverStageEl = document.getElementById("screensaver-stage");
-    const screensaverImgEl = document.getElementById("screensaver-img");
-    const screensaverTitleEl = document.getElementById("screensaver-title");
-    const screensaverCounterEl = document.getElementById("screensaver-counter");
-    const screensaverDotsEl = document.getElementById("screensaver-dots");
-    const btnPrevViewEl = document.getElementById("btn-prev-view");
-    const btnNextViewEl = document.getElementById("btn-next-view");
-    const btnToggleScreensaverEl = document.getElementById("btn-toggle-screensaver");
-
-    let activeViewIndex = 0;
-    let isScreensaverAuto = true;
-    let isHoveredView = false;
-    let screensaverTimer = null;
-    let viewBrokenSet = new Set();
-
-    function bukaModalFoto(title, file, isBroken) {
-      if (isBroken) return;
-      photoModalTitleEl.textContent = title;
-      photoModalImgEl.src = file;
-      photoModalImgEl.alt = title;
-      photoModalEl.classList.remove("hidden");
-    }
-
-    function renderScreensaverDots() {
-      screensaverDotsEl.innerHTML = "";
-      VIEW_DAERAH_PHOTOS.forEach((item, idx) => {
-        const dotBtn = document.createElement("button");
-        dotBtn.type = "button";
-        dotBtn.className = `screensaver-dot${idx === activeViewIndex ? " active" : ""}`;
-        dotBtn.textContent = `${idx + 1}. ${item.label}`;
-        dotBtn.addEventListener("click", () => setActiveView(idx, false));
-        screensaverDotsEl.appendChild(dotBtn);
-      });
-    }
-
-    function updateScreensaverCaption() {
-      const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
-      screensaverTitleEl.textContent = item.label;
-      let modeText = "Mode manual (klik tab/tombol untuk memilih)";
-      if (isScreensaverAuto && isHoveredView) {
-        modeText = "Screensaver dijeda (kursor di atas foto)";
-      } else if (isScreensaverAuto) {
-        modeText = "Mode screensaver berjalan otomatis 1 per 1";
-      }
-      screensaverCounterEl.textContent = `Foto ${activeViewIndex + 1} dari ${VIEW_DAERAH_PHOTOS.length} • ${modeText}`;
-    }
-
-    function setActiveView(index, smoothFade = true) {
-      const total = VIEW_DAERAH_PHOTOS.length;
-      activeViewIndex = ((index % total) + total) % total;
-      const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
-
-      const existingPh = screensaverStageEl.querySelector(".screensaver-placeholder");
-      if (existingPh) existingPh.remove();
-
-      const applyImage = () => {
-        screensaverImgEl.style.display = "block";
-        screensaverImgEl.src = item.file;
-        screensaverImgEl.alt = item.label;
-        screensaverImgEl.classList.remove("fading");
-      };
-
-      if (smoothFade) {
-        screensaverImgEl.classList.add("fading");
-        setTimeout(applyImage, 160);
-      } else {
-        applyImage();
-      }
-
-      updateScreensaverCaption();
-      renderScreensaverDots();
-    }
-
-    screensaverImgEl.addEventListener("error", () => {
-      const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
-      viewBrokenSet.add(item.file);
-      screensaverImgEl.style.display = "none";
-      const existingPh = screensaverStageEl.querySelector(".screensaver-placeholder");
-      if (existingPh) existingPh.remove();
-      const ph = document.createElement("div");
-      ph.className = "screensaver-placeholder";
-      ph.textContent = `Gagal memuat ${item.file} (${item.label}) — pastikan file berada di folder yang sama dengan index.html`;
-      screensaverStageEl.insertBefore(ph, screensaverStageEl.firstChild);
-    });
-
-    screensaverImgEl.addEventListener("load", () => {
-      const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
-      viewBrokenSet.delete(item.file);
-    });
-
-    function startScreensaverLoop() {
-      if (screensaverTimer) clearInterval(screensaverTimer);
-      screensaverTimer = setInterval(() => {
-        if (isScreensaverAuto && !isHoveredView && photoModalEl.classList.contains("hidden")) {
-          setActiveView(activeViewIndex + 1, true);
-        }
-      }, 3200);
-    }
-
-    btnPrevViewEl.addEventListener("click", () => setActiveView(activeViewIndex - 1, true));
-    btnNextViewEl.addEventListener("click", () => setActiveView(activeViewIndex + 1, true));
-    btnToggleScreensaverEl.addEventListener("click", () => {
-      isScreensaverAuto = !isScreensaverAuto;
-      btnToggleScreensaverEl.textContent = isScreensaverAuto ? "Auto: ON" : "Auto: OFF";
-      btnToggleScreensaverEl.classList.toggle("active", isScreensaverAuto);
-      updateScreensaverCaption();
-    });
-    screensaverStageEl.addEventListener("mouseenter", () => { isHoveredView = true; updateScreensaverCaption(); });
-    screensaverStageEl.addEventListener("mouseleave", () => { isHoveredView = false; updateScreensaverCaption(); });
-    screensaverStageEl.addEventListener("click", () => {
-      const item = VIEW_DAERAH_PHOTOS[activeViewIndex];
-      bukaModalFoto(`Sekilas View - ${item.label}`, item.file, viewBrokenSet.has(item.file));
-    });
-
-    function getRoomPhotos(room) {
-      return String(room.nomor_kamar || "").trim() === "206" ? FOTO_KAMAR_206 : [];
-    }
-
-    function renderRoomPhotos(room) {
-      const photos = getRoomPhotos(room);
-      gridFotoKamarEl.innerHTML = "";
-      if (!photos.length) {
-        galeriFotoKamarEl.classList.add("hidden");
-        return;
-      }
-      galeriFotoKamarEl.classList.remove("hidden");
-      photos.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "room-photo-card";
-        card.title = `Klik untuk memperbesar ${item.label}`;
-        const img = document.createElement("img");
-        img.src = item.file;
-        img.alt = `${item.label} - Kamar ${room.nomor_kamar}`;
-        let isBroken = false;
-        img.onerror = function () {
-          isBroken = true;
-          img.remove();
-          const ph = document.createElement("div");
-          ph.className = "room-photo-placeholder";
-          ph.textContent = `Gagal memuat ${item.file}`;
-          card.prepend(ph);
-        };
-        const caption = document.createElement("div");
-        caption.className = "room-photo-caption";
-        caption.textContent = item.label;
-        card.addEventListener("click", () => bukaModalFoto(`Kamar ${room.nomor_kamar} - ${item.label}`, item.file, isBroken));
-        card.appendChild(img);
-        card.appendChild(caption);
-        gridFotoKamarEl.appendChild(card);
-      });
-    }
-
-    function tutupModalFoto() {
-      photoModalEl.classList.add("hidden");
-      photoModalImgEl.src = "";
-    }
-    btnCloseModalEl.addEventListener("click", tutupModalFoto);
-    photoModalEl.addEventListener("click", (e) => { if (e.target === photoModalEl) tutupModalFoto(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !photoModalEl.classList.contains("hidden")) tutupModalFoto(); });
-
-    function setFlowStage(stage) {
-      if (stage === 0) {
-        flowStepsBarEl.classList.add("hidden");
-        formDataTamuEl.classList.add("hidden");
-        boxReviewPesananEl.classList.add("hidden");
-        formBayarEl.classList.add("hidden");
-        return;
-      }
-      flowStepsBarEl.classList.remove("hidden");
-      pillStep1El.className = "flow-step-pill" + (stage === 1 ? " active" : stage > 1 ? " done" : "");
-      pillStep2El.className = "flow-step-pill" + (stage === 2 ? " active" : stage > 2 ? " done" : "");
-      pillStep3El.className = "flow-step-pill" + (stage === 3 ? " active" : "");
-
-      formDataTamuEl.classList.toggle("hidden", stage !== 1);
-      boxReviewPesananEl.classList.toggle("hidden", stage !== 2);
-      formBayarEl.classList.toggle("hidden", stage !== 3);
-    }
-
-    function updateLanjutButtonState() {
-      btnLanjutFormEl.disabled = !setujuKetentuanEl.checked;
-    }
-
-    function resetTermsCheckbox() {
-      setujuKetentuanEl.checked = false;
-      updateLanjutButtonState();
-    }
-
-    setujuKetentuanEl.addEventListener("change", () => {
-      updateLanjutButtonState();
-      if (!setujuKetentuanEl.checked) {
-        hentikanTimerPembayaran();
-        setFlowStage(0);
-      }
-    });
-
-    function getLocalYMD(offsetDays = 0) {
-      const d = new Date(Date.now() + offsetDays * 86400000);
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth() + 1).padStart(2, "0");
-      const dd = String(d.getDate()).padStart(2, "0");
-      return `${yyyy}-${mm}-${dd}`;
-    }
-
-    function addDaysYMD(ymd, days) {
-      if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return "";
-      const [y, m, d] = ymd.split("-").map(Number);
-      const dt = new Date(Date.UTC(y, m - 1, d + Number(days || 1)));
-      return dt.toISOString().split("T")[0];
-    }
-
-    function hitungMalam(checkinYMD, checkoutYMD) {
-      if (!checkinYMD || !checkoutYMD) return 0;
-      const [y1, m1, d1] = checkinYMD.split("-").map(Number);
-      const [y2, m2, d2] = checkoutYMD.split("-").map(Number);
-      return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
-    }
-
-    function setDefaultDates() {
-      const today = getLocalYMD(0);
-      const tomorrow = getLocalYMD(1);
-      tglCheckinEl.min = today;
-      tglCheckinEl.value = today;
-      durasiMalamEl.value = "1";
-      tglCheckoutEl.min = tomorrow;
-      tglCheckoutEl.value = tomorrow;
-    }
-
-    function cariBookingBentrok(nomorKamar, ci, co) {
-      if (!ci || !co) return null;
-      const now = Date.now();
-      return activeBookings.find((b) => {
-        if (String(b.nomor_kamar) !== String(nomorKamar)) return false;
-        if (b.batas_bayar_ms && Number(b.batas_bayar_ms) > 0 && now > Number(b.batas_bayar_ms)) {
-          return false;
-        }
-        return ci < b.tgl_checkout && co > b.tgl_checkin;
-      }) || null;
-    }
-
-    function syncDurasiDanHarga() {
-      const ci = tglCheckinEl.value;
-      const co = tglCheckoutEl.value;
-      const malam = hitungMalam(ci, co);
-
-      if (malam >= 1) {
-        const opt = Array.from(durasiMalamEl.options).find((o) => Number(o.value) === malam);
-        if (opt) durasiMalamEl.value = String(malam);
-      }
-
-      if (malam < 1) {
-        dateWarningEl.textContent = "Tanggal Check-Out harus minimal 1 hari setelah Tanggal Check-In.";
-        dateWarningEl.classList.remove("hidden");
-        if (btnSubmitEl) btnSubmitEl.disabled = true;
-        return;
-      }
-
-      dateWarningEl.classList.add("hidden");
-      if (!selectedRoom) return;
-
-      const bentrok = cariBookingBentrok(selectedRoom.nomor_kamar, ci, co);
-      if (bentrok && (!pendingBookingRecord || bentrok.kode_pesanan !== pendingBookingRecord.kode_pesanan)) {
-        dateWarningEl.textContent = `Kamar ${selectedRoom.nomor_kamar} sudah terpesan pada ${bentrok.tgl_checkin} s/d ${bentrok.tgl_checkout}. Silakan pilih tanggal lain atau kamar hijau lainnya.`;
-        dateWarningEl.classList.remove("hidden");
-        if (btnSubmitEl) btnSubmitEl.disabled = true;
-      } else if (!isPaymentExpired) {
-        if (btnSubmitEl) btnSubmitEl.disabled = false;
-      }
-    }
-
-    function normalizeStatusText(val) {
-      return String(val || "").toUpperCase().replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
-    }
-
-    function getSmokingType(room) {
-      return TIPE_ROKOK_PER_KAMAR[String(room.nomor_kamar || "").trim()] || "NO SMOKING ROOM";
-    }
-
-    function getRoomFacilities(room) {
-      const harga = Number(room.harga) || 0;
-      let baseFacilities = FASILITAS_PER_HARGA[harga] || (harga >= 250000 ? FASILITAS_250K_300K : harga <= 150000 ? FASILITAS_150K : FASILITAS_200K);
-      return [getSmokingType(room), ...baseFacilities];
-    }
-
-    function getRoomVisualState(room) {
-      const avail = normalizeStatusText(room.availability || room.status_ketersediaan || room.status);
-      const rStat = normalizeStatusText(room.room_status || room.status_kamar);
-      const gabungan = `${avail} | ${rStat}`;
-
-      if (gabungan.includes("NOT READY")) {
-        return { color: "red", label: "NOT READY", bookedRange: "", clickable: false };
-      }
-
-      const ci = tglCheckinEl.value;
-      const co = tglCheckoutEl.value;
-      const today = getLocalYMD(0);
-
-      const bentrokTanggal = cariBookingBentrok(room.nomor_kamar, ci, co);
-      if (bentrokTanggal) {
-        const isMenunggu = normalizeStatusText(bentrokTanggal.status_pesanan).includes("MENUNGGU");
+    if (validRange) {
+      const bentrok = cariBookingBentrok(room.nomor_kamar, ci, co);
+      if (bentrok) {
+        const isHold = String(bentrok.status_booking || "").toUpperCase() === "PENDING_PAYMENT";
         return {
           color: "yellow",
-          label: isMenunggu ? "MENUNGGU BAYAR" : "CHECK IN",
-          bookedRange: `${bentrokTanggal.tgl_checkin} s/d ${bentrokTanggal.tgl_checkout}`,
-          clickable: false
+          label: isHold ? "HOLD PEMBAYARAN" : "CHECK IN / TERBOOKING",
+          canBook: false
         };
       }
+      return { color: "green", label: "FOR SALE (KOSONG)", canBook: true };
+    }
+    if (baseStatus === "CHECK IN") {
+      return { color: "yellow", label: "CHECK IN", canBook: false };
+    }
+    return { color: "green", label: "FOR SALE", canBook: true };
+  }
 
-      if (ci && ci <= today) {
-        if (gabungan.includes("CHECK OUT") || gabungan.includes("CHECKOUT")) {
-          return { color: "red", label: "CHECK OUT", bookedRange: "", clickable: false };
-        }
-        if (gabungan.includes("CHECK IN") || gabungan.includes("CHECKIN") || gabungan.includes("OCCUPIED") || gabungan.includes("BOOKED")) {
-          return { color: "yellow", label: gabungan.includes("CHECK IN") ? "CHECK IN" : "BOOKED", bookedRange: "", clickable: false };
-        }
+  function getRoomPhotos(room) {
+    if (room.foto_urls) {
+      const list = String(room.foto_urls).split(",").map((s) => s.trim()).filter(Boolean);
+      if (list.length) {
+        return list.map((url, idx) => ({ url, caption: `${room.nama_kamar} - Foto ${idx + 1}` }));
       }
-
-      return { color: "green", label: "FOR SALE", bookedRange: "", clickable: true };
     }
+    return FOTO_KAMAR_DEFAULT;
+  }
 
-    function formatRp(n) {
-      return "Rp " + Number(n || 0).toLocaleString("id-ID");
-    }
+  function renderModalGallery() {
+    if (!modalPhotos.length) return;
+    const item = modalPhotos[modalPhotoIndex] || modalPhotos[0];
+    document.getElementById("modal-foto-utama").src = item.url;
+    document.getElementById("modal-foto-caption").textContent = `${item.caption} (${modalPhotoIndex + 1}/${modalPhotos.length})`;
 
-    function generateKodePesanan() {
-      return "PSN-" + Math.floor(100000 + Math.random() * 900000);
-    }
+    const thumbsEl = document.getElementById("modal-foto-thumbs");
+    thumbsEl.innerHTML = "";
+    modalPhotos.forEach((p, idx) => {
+      const t = document.createElement("img");
+      t.src = p.url;
+      t.alt = p.caption;
+      if (idx === modalPhotoIndex) t.classList.add("active");
+      t.onclick = () => {
+        modalPhotoIndex = idx;
+        renderModalGallery();
+      };
+      thumbsEl.appendChild(t);
+    });
+  }
 
-    function parseHargaSheet(val) {
-      if (typeof val === "number") return val;
-      return Number(String(val || "").replace(/[^0-9]/g, "")) || 0;
-    }
+  function gantiFotoModal(step) {
+    if (!modalPhotos.length) return;
+    modalPhotoIndex = (modalPhotoIndex + step + modalPhotos.length) % modalPhotos.length;
+    renderModalGallery();
+  }
 
-    function mergeSheetRooms(sheetRooms) {
-      const mapSheet = new Map();
-      (sheetRooms || []).forEach((item) => {
-        const noKamar = item.nomor_kamar ?? item.no_kamar ?? item.kamar ?? item.room;
-        if (noKamar !== undefined && noKamar !== null && String(noKamar).trim() !== "") {
-          mapSheet.set(String(noKamar).trim(), item);
+  function bukaModalFotoRoom(nomorKamar) {
+    const room = roomsData.find((r) => String(r.nomor_kamar) === String(nomorKamar));
+    if (!room) return;
+    document.getElementById("modal-foto-judul").textContent = `Room ${room.nomor_kamar} - ${room.nama_kamar} (${room.kode_kamar})`;
+    modalPhotos = getRoomPhotos(room);
+    modalPhotoIndex = 0;
+    renderModalGallery();
+    document.getElementById("modal-foto").classList.remove("hidden");
+  }
+
+  function bukaGaleriFasilitas(key) {
+    const data = GALERI_FASILITAS[key];
+    if (!data) return;
+    document.getElementById("modal-foto-judul").textContent = data.judul;
+    modalPhotos = data.photos;
+    modalPhotoIndex = 0;
+    renderModalGallery();
+    document.getElementById("modal-foto").classList.remove("hidden");
+  }
+
+  function tutupModalFoto(e) {
+    if (e && e.target && e.target.id !== "modal-foto") return;
+    document.getElementById("modal-foto").classList.add("hidden");
+  }
+
+  function startFacilitySlideshow() {
+    const idxMap = { kamar: 0, swalayan: 0, cafe: 0, parkir: 0 };
+    setInterval(() => {
+      Object.keys(GALERI_FASILITAS).forEach((key) => {
+        const photos = GALERI_FASILITAS[key].photos;
+        idxMap[key] = (idxMap[key] + 1) % photos.length;
+        const cur = photos[idxMap[key]];
+        const imgEl = document.getElementById(`slide-img-${key}`);
+        const capEl = document.getElementById(`slide-cap-${key}`);
+        const cntEl = document.getElementById(`slide-cnt-${key}`);
+        if (imgEl && capEl && cntEl) {
+          imgEl.style.opacity = "0.45";
+          setTimeout(() => {
+            imgEl.src = cur.url;
+            capEl.textContent = cur.caption;
+            cntEl.textContent = `${idxMap[key] + 1}/${photos.length}`;
+            imgEl.style.opacity = "1";
+          }, 160);
         }
       });
+    }, 3500);
+  }
 
-      return DAFTAR_22_ROOM.map((base) => {
-        const match = mapSheet.get(String(base.nomor_kamar));
-        if (!match) return { ...base };
-        const parsedHarga = parseHargaSheet(match.harga ?? match.tarif ?? match.price);
-        return {
-          ...base,
-          kode_kamar: match.kode_kamar || base.kode_kamar,
-          nama_kamar: match.nama_kamar || base.nama_kamar,
-          availability: match.availability ?? match.status_ketersediaan ?? match.status ?? base.availability,
-          room_status: match.room_status ?? match.status_kamar ?? base.room_status,
-          harga: parsedHarga > 0 ? parsedHarga : base.harga
-        };
-      });
+  function syncDurasiDanHarga() {
+    const ci = tglCheckinEl.value;
+    const co = tglCheckoutEl.value;
+    const nights = hitungMalam(ci, co);
+
+    if (!ci || !co || nights < 1) {
+      dateWarningEl.textContent = "Tanggal Check-Out harus minimal 1 hari setelah Tanggal Check-In.";
+      dateWarningEl.classList.remove("hidden");
+    } else {
+      dateWarningEl.classList.add("hidden");
+      const matchedOpt = Array.from(durasiMalamEl.options).find((o) => Number(o.value) === nights);
+      if (matchedOpt) durasiMalamEl.value = String(nights);
     }
 
-    async function loadFromSheet() {
-      if (!APPS_SCRIPT_URL) {
-        syncStatusEl.textContent = "Mode lokal: menampilkan status kamar bawaan (isi APPS_SCRIPT_URL agar sinkron dengan Sheet & auto-batal 30 menit).";
-        renderRooms();
-        return;
-      }
-      syncStatusEl.textContent = "Melakukan refresh data kamar & jadwal booking dari Google Sheet...";
-      try {
-        const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
-        const res = await fetch(`${APPS_SCRIPT_URL}${sep}t=${Date.now()}`);
-        const json = await res.json();
-        const list = Array.isArray(json.rooms) ? json.rooms : Array.isArray(json) ? json : [];
-        activeBookings = Array.isArray(json.activeBookings) ? json.activeBookings : [];
-        if (list.length > 0) {
-          roomsData = mergeSheetRooms(list);
-          syncStatusEl.textContent = `Data diperbarui (${new Date().toLocaleTimeString("id-ID")}) — ${activeBookings.length} jadwal booking aktif dimuat.`;
-        } else {
-          syncStatusEl.textContent = "Sheet tidak mengembalikan data kamar; menggunakan data bawaan.";
-        }
-      } catch (err) {
-        console.error(err);
-        syncStatusEl.textContent = "Gagal refresh data dari Google Sheet (cek URL Web App / izin akses Anyone).";
-      }
-      renderRooms();
-    }
-
-    function renderRooms() {
-      const hargaFilter = filterHargaEl.value;
-      const smokingFilter = filterSmokingEl.value;
-      const prevRoomNo = selectedRoom ? String(selectedRoom.nomor_kamar) : null;
-      const wasFasilitasOpen = !boxFasilitasEl.classList.contains("hidden");
-
-      roomGridEl.innerHTML = "";
-
-      const filtered = roomsData.filter((r) => {
-        const matchHarga = hargaFilter === "ALL" || Number(r.harga) === Number(hargaFilter);
-        const matchSmoking = smokingFilter === "ALL" || getSmokingType(r) === smokingFilter;
-        return matchHarga && matchSmoking;
-      });
-
-      if (filtered.length === 0) {
-        roomGridEl.innerHTML = "<p style='color: var(--muted);'>Tidak ada kamar untuk filter ini.</p>";
+    if (selectedRoom) {
+      const st = getRoomVisualState(selectedRoom);
+      if (!st.canBook) {
         selectedRoom = null;
-        resetTermsCheckbox();
-        boxFasilitasEl.classList.add("hidden");
-        setFlowStage(0);
-        return;
-      }
-
-      let stillSelectedRoom = null;
-
-      filtered.forEach((room) => {
-        const state = getRoomVisualState(room);
-        const isPendingOwnRoom = pendingBookingRecord && String(room.nomor_kamar) === String(pendingBookingRecord.nomor_kamar);
-        const canSelect = (state.color === "green" && state.clickable) || isPendingOwnRoom;
-        const smokeType = getSmokingType(room);
-        const smokeClass = smokeType === "SMOKING ROOM" ? "smoking" : "non-smoking";
-        const isCurrentSelected = canSelect && prevRoomNo && String(room.nomor_kamar) === prevRoomNo;
-        if (isCurrentSelected) stillSelectedRoom = room;
-
-        const tile = document.createElement("div");
-        tile.className = `room-tile state-${state.color}${isCurrentSelected ? " selected" : ""}`;
-        tile.setAttribute("aria-disabled", String(!canSelect));
-        tile.innerHTML = `
-          <div class="room-tile-header">
-            <span class="room-number-pill">${room.nomor_kamar}</span>
-            <span class="room-status-label">&bull; ${state.label}</span>
-          </div>
-          <div class="room-tile-body">
-            <div>
-              <span class="smoke-badge ${smokeClass}">${smokeType}</span>
-              ${state.bookedRange ? `<div><span class="booked-date-tag">${state.bookedRange}</span></div>` : ""}
-              <div class="room-name-line">${room.nama_kamar} (${room.kode_kamar})</div>
-            </div>
-            <div>
-              <div class="room-price-line">${formatRp(room.harga)} <span>/ malam</span></div>
-              <div class="room-substatus-line">Room: ${room.room_status}</div>
-            </div>
-          </div>
-        `;
-
-        if (canSelect) {
-          tile.addEventListener("click", () => {
-            if (pendingBookingRecord && String(room.nomor_kamar) !== String(pendingBookingRecord.nomor_kamar)) {
-              alert("Anda sedang memiliki pesanan yang menunggu pembayaran. Selesaikan pembayaran atau tunggu batas waktu berakhir.");
-              return;
-            }
-            document.querySelectorAll(".room-tile").forEach((el) => el.classList.remove("selected"));
-            tile.classList.add("selected");
-            selectedRoom = room;
-
-            resetTermsCheckbox();
-            setFlowStage(0);
-            fasilitasJudulKamarEl.textContent = `${room.nomor_kamar} - ${room.nama_kamar} (${formatRp(room.harga)} / malam)`;
-            daftarFasilitasEl.innerHTML = getRoomFacilities(room).map((f) => `<li>${f}</li>`).join("");
-            renderRoomPhotos(room);
-            boxFasilitasEl.classList.remove("hidden");
-            syncDurasiDanHarga();
-            boxFasilitasEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          });
-        }
-        roomGridEl.appendChild(tile);
-      });
-
-      if (stillSelectedRoom) {
-        selectedRoom = stillSelectedRoom;
-        if (wasFasilitasOpen) {
-          renderRoomPhotos(selectedRoom);
-          boxFasilitasEl.classList.remove("hidden");
-        }
-      } else if (!pendingBookingRecord) {
-        selectedRoom = null;
-        resetTermsCheckbox();
-        boxFasilitasEl.classList.add("hidden");
-        setFlowStage(0);
-      }
-
-      syncDurasiDanHarga();
-    }
-
-     /* TAHAP 1: Klik Lanjut dari Syarat Ketentuan -> Form Pengisian Data Tamu */
-    btnLanjutFormEl.addEventListener("click", () => {
-      if (!selectedRoom || getRoomVisualState(selectedRoom).color !== "green") return;
-      if (!setujuKetentuanEl.checked) {
-        alert("Silakan centang checklist persetujuan Syarat dan Ketentuan terlebih dahulu.");
-        return;
-      }
-      setFlowStage(1);
-      formDataTamuEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-
-   const namaPemesan = namaPemesanInput.value.trim();
-      const noKtpPemesan = noKtpPemesanInput.value.trim();
-      const noHpPemesan = noHpPemesanInput.value.trim();
-
-      const isOrangLain = tipePemesananAktif === "ORANG LAIN";
-      const namaTamu = isOrangLain ? namaTamuInput.value.trim() : namaPemesan;
-      const noKtpTamu = isOrangLain ? (noKtpTamuInput.value.trim() || "-") : noKtpPemesan;
-      const noHpTamu = isOrangLain ? noHpTamuInput.value.trim() : noHpPemesan;
-
-      if (isOrangLain && (!namaTamu || !noHpTamu)) {
-        alert("Silakan lengkapi Nama dan Nomor HP tamu yang akan menginap.");
-        return;
-      }
-
-      const smokeType = getSmokingType(selectedRoom);
-      const total = nights * selectedRoom.harga;
-
-    /* Tombol Ubah Data Tamu dari Halaman Review */
-    document.getElementById("btn-edit-data").addEventListener("click", () => {
-      setFlowStage(1);
-      formDataTamuEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-
-    /* TAHAP 2 -> TAHAP 3: Lanjut ke Menu Pembayaran */
-    document.getElementById("btn-lanjut-pembayaran").addEventListener("click", () => {
-      if (!draftPesanan) return;
-
-      document.getElementById("pay-kode-pesanan").textContent = draftPesanan.kode_pesanan;
-      document.getElementById("pay-nama-pemesan").textContent = `${draftPesanan.nama_ktp} (${draftPesanan.nomor_hp})`;
-      document.getElementById("pay-kamar-jadwal").textContent = `Room ${draftPesanan.nomor_kamar} (${draftPesanan.tgl_checkin} s/d ${draftPesanan.tgl_checkout}, ${draftPesanan.malam} malam)`;
-      document.getElementById("pay-total-badge").textContent = formatRp(draftPesanan.total_bayar);
-
-      setFlowStage(3);
-      formBayarEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-
-    /* Kembali dari Pembayaran ke Review */
-    document.getElementById("btn-kembali-review").addEventListener("click", () => {
-      if (pendingBookingRecord) {
-        alert("Pesanan sudah tercatat dalam masa tunggu pembayaran 30 menit. Silakan lanjutkan unggah bukti transfer.");
-        return;
-      }
-      setFlowStage(2);
-      boxReviewPesananEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-
-    function hentikanTimerPembayaran() {
-      if (paymentCountdownInterval) {
-        clearInterval(paymentCountdownInterval);
-        paymentCountdownInterval = null;
+        boxSyaratEl.classList.add("hidden");
+        formDataTamuEl.classList.add("hidden");
+        boxReviewPesananEl.classList.add("hidden");
       }
     }
 
-    async function kirimStatusBatalKeSheet(kodePesanan) {
-      if (!APPS_SCRIPT_URL || !kodePesanan) return;
+    renderRooms();
+    updateRingkasanForm();
+  }
+
+  function updateRingkasanForm() {
+    const ci = tglCheckinEl.value || "-";
+    const co = tglCheckoutEl.value || "-";
+    const nights = Math.max(0, hitungMalam(tglCheckinEl.value, tglCheckoutEl.value));
+    const tarif = selectedRoom ? Number(selectedRoom.harga) : 0;
+    const total = nights * tarif;
+
+    document.getElementById("ringkasan-kamar").textContent = selectedRoom
+      ? `Room ${selectedRoom.nomor_kamar} - ${selectedRoom.nama_kamar} (${selectedRoom.kode_kamar}) [${getSmokingType(selectedRoom)}]`
+      : "-";
+    document.getElementById("ringkasan-checkin").textContent = ci !== "-" ? `${ci} (12.00 WIB)` : "-";
+    document.getElementById("ringkasan-checkout").textContent = co !== "-" ? `${co} (12.00 WIB)` : "-";
+    document.getElementById("ringkasan-malam").textContent = `${nights} malam`;
+    document.getElementById("ringkasan-tarif").textContent = formatRp(tarif);
+    document.getElementById("ringkasan-total").textContent = formatRp(total);
+  }
+
+  function renderRooms() {
+    const hargaFilter = filterHargaEl.value;
+    const smokingFilter = filterSmokingEl.value;
+    roomGridEl.innerHTML = "";
+
+    const filtered = roomsData.filter((r) => {
+      const okHarga = hargaFilter === "ALL" || String(r.harga) === hargaFilter;
+      const okSmoke = smokingFilter === "ALL" || getSmokingType(r) === smokingFilter;
+      return okHarga && okSmoke;
+    });
+
+    filtered.forEach((room) => {
+      const visual = getRoomVisualState(room);
+      const smokeType = getSmokingType(room);
+      const isSelected = selectedRoom && String(selectedRoom.nomor_kamar) === String(room.nomor_kamar);
+
+      const card = document.createElement("div");
+      card.className = `room-card ${visual.color} ${isSelected ? "selected" : ""}`;
+      card.innerHTML = `
+        <div>
+          <div class="room-head">
+            <span class="room-no">Room ${room.nomor_kamar}</span>
+            <span class="badge ${visual.color}">${visual.label}</span>
+          </div>
+          <div class="room-name">${room.nama_kamar} (${room.kode_kamar})</div>
+          <div class="room-meta"><strong>${smokeType}</strong> &bull; ${room.keterangan || "Fasilitas standar"}</div>
+          <div class="room-price">${formatRp(room.harga)} / malam</div>
+        </div>
+        <div class="room-actions">
+          <button type="button" class="btn-mini" onclick="bukaModalFotoRoom('${room.nomor_kamar}')">Foto Kamar</button>
+          <button type="button" class="btn-mini pilih" ${visual.canBook ? "" : "disabled"} onclick="pilihKamar('${room.nomor_kamar}')">
+            ${isSelected ? "Terpilih" : (visual.canBook ? "Pilih Kamar" : "Tidak Tersedia")}
+          </button>
+        </div>
+      `;
+      roomGridEl.appendChild(card);
+    });
+  }
+
+  function pilihKamar(nomorKamar) {
+    const ci = tglCheckinEl.value;
+    const co = tglCheckoutEl.value;
+    if (!ci || !co || hitungMalam(ci, co) < 1) {
+      alert("Silakan pilih tanggal Check-In dan Check-Out yang valid terlebih dahulu.");
+      return;
+    }
+    const room = roomsData.find((r) => String(r.nomor_kamar) === String(nomorKamar));
+    if (!room) return;
+    const visual = getRoomVisualState(room);
+    if (!visual.canBook) {
+      alert("Kamar tidak tersedia pada rentang tanggal tersebut.");
+      return;
+    }
+
+    selectedRoom = room;
+    setFlowStage(1);
+    setujuKetentuanEl.checked = false;
+    btnLanjutFormEl.disabled = true;
+    boxSyaratEl.classList.remove("hidden");
+    formDataTamuEl.classList.add("hidden");
+    boxReviewPesananEl.classList.add("hidden");
+
+    renderRooms();
+    updateRingkasanForm();
+    boxSyaratEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  setujuKetentuanEl.addEventListener("change", () => {
+    btnLanjutFormEl.disabled = !setujuKetentuanEl.checked;
+  });
+
+  btnLanjutFormEl.addEventListener("click", () => {
+    if (!selectedRoom || !setujuKetentuanEl.checked) return;
+    formDataTamuEl.classList.remove("hidden");
+    boxReviewPesananEl.classList.add("hidden");
+    updateRingkasanForm();
+    formDataTamuEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  formDataTamuEl.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!selectedRoom) return;
+
+    const ci = tglCheckinEl.value;
+    const co = tglCheckoutEl.value;
+    const nights = hitungMalam(ci, co);
+
+    if (nights < 1) {
+      alert("Tanggal Check-Out harus minimal 1 hari setelah Tanggal Check-In.");
+      return;
+    }
+    if (cariBookingBentrok(selectedRoom.nomor_kamar, ci, co)) {
+      alert("Tanggal yang dipilih bentrok dengan pesanan lain pada kamar ini.");
+      return;
+    }
+
+    const namaPemesan = namaPemesanInput.value.trim();
+    const noKtpPemesan = noKtpPemesanInput.value.trim();
+    const noHpPemesan = noHpPemesanInput.value.trim();
+
+    const isOrangLain = tipePemesananAktif === "ORANG LAIN";
+    const namaTamu = isOrangLain ? namaTamuInput.value.trim() : namaPemesan;
+    const noKtpTamu = isOrangLain ? (noKtpTamuInput.value.trim() || "-") : noKtpPemesan;
+    const noHpTamu = isOrangLain ? noHpTamuInput.value.trim() : noHpPemesan;
+
+    if (!namaPemesan || !noKtpPemesan || !noHpPemesan) {
+      alert("Silakan lengkapi Nama, Nomor KTP, dan Nomor HP pemesan.");
+      return;
+    }
+    if (isOrangLain && (!namaTamu || !noHpTamu)) {
+      alert("Silakan lengkapi Nama dan Nomor HP tamu yang akan menginap.");
+      return;
+    }
+
+    const smokeType = getSmokingType(selectedRoom);
+    const total = nights * selectedRoom.harga;
+
+    draftPesanan = {
+      kode_pesanan: draftPesanan ? draftPesanan.kode_pesanan : generateKodePesanan(),
+      tipe_pemesanan: tipePemesananAktif,
+      nama_pemesan: namaPemesan,
+      no_ktp_pemesan: noKtpPemesan,
+      no_hp_pemesan: noHpPemesan,
+      nama_tamu: namaTamu,
+      no_ktp_tamu: noKtpTamu,
+      no_hp_tamu: noHpTamu,
+      nama_ktp: namaTamu,
+      nomor_ktp: noKtpTamu,
+      nomor_hp: noHpTamu,
+      tgl_checkin: ci,
+      tgl_checkout: co,
+      malam: nights,
+      kode_kamar: selectedRoom.kode_kamar,
+      nama_kamar: selectedRoom.nama_kamar,
+      nomor_kamar: selectedRoom.nomor_kamar,
+      tipe_rokok: smokeType,
+      tarif_per_malam: selectedRoom.harga,
+      total_bayar: total
+    };
+
+    document.getElementById("rev-tipe-badge").textContent = isOrangLain ? "Pesan untuk Orang Lain" : "Pesan untuk Diri Sendiri";
+    document.getElementById("rev-jenis").textContent = isOrangLain ? "Pesan untuk Orang Lain" : "Pesan untuk Diri Sendiri";
+    document.getElementById("rev-nama-pemesan").textContent = draftPesanan.nama_pemesan;
+    document.getElementById("rev-ktp-pemesan").textContent = draftPesanan.no_ktp_pemesan;
+    document.getElementById("rev-hp-pemesan").textContent = draftPesanan.no_hp_pemesan;
+    document.getElementById("rev-nama-tamu").textContent = draftPesanan.nama_tamu;
+    document.getElementById("rev-ktp-tamu").textContent = draftPesanan.no_ktp_tamu;
+    document.getElementById("rev-hp-tamu").textContent = draftPesanan.no_hp_tamu;
+
+    document.getElementById("rev-kamar").textContent = `Room ${draftPesanan.nomor_kamar} - ${draftPesanan.nama_kamar} (${draftPesanan.kode_kamar}) [${draftPesanan.tipe_rokok}]`;
+    document.getElementById("rev-checkin").textContent = `${draftPesanan.tgl_checkin} (12.00 WIB)`;
+    document.getElementById("rev-checkout").textContent = `${draftPesanan.tgl_checkout} (12.00 WIB)`;
+    document.getElementById("rev-malam").textContent = `${draftPesanan.malam} malam`;
+    document.getElementById("rev-tarif").textContent = formatRp(draftPesanan.tarif_per_malam);
+    document.getElementById("rev-total").textContent = formatRp(draftPesanan.total_bayar);
+
+    setFlowStage(2);
+    boxReviewPesananEl.classList.remove("hidden");
+    boxReviewPesananEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  btnEditDataEl.addEventListener("click", () => {
+    setFlowStage(1);
+    boxReviewPesananEl.classList.add("hidden");
+    formDataTamuEl.classList.remove("hidden");
+    formDataTamuEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  function renderPaymentInstruction() {
+    const totalStr = draftPesanan ? formatRp(draftPesanan.total_bayar) : "Rp 0";
+    if (metodePembayaranAktif === "TRANSFER BANK") {
+      payDetailBoxEl.innerHTML = `
+        <strong>Instruksi Transfer Bank:</strong><br />
+        Silakan transfer sebesar <strong>${totalStr}</strong> ke rekening resmi Penginapan Wisma Brastagi Flamboyan, lalu upload bukti transfer di bawah ini.
+      `;
+    } else if (metodePembayaranAktif === "QRIS") {
+      payDetailBoxEl.innerHTML = `
+        <div class="qris-box">
+          <strong>Scan QRIS untuk Membayar (${totalStr})</strong><br /><br />
+          <img src="${QRIS_IMAGE_URL}" alt="Kode QRIS Pembayaran" />
+          <p class="muted" style="margin-top: 8px;">Setelah pembayaran berhasil, upload screenshot/bukti pembayaran di bawah.</p>
+        </div>
+      `;
+    } else {
+      payDetailBoxEl.innerHTML = `
+        <strong>Instruksi Bayar di Tempat:</strong><br />
+        Total tagihan <strong>${totalStr}</strong>. Kamar ditahan sementara selama 30 menit; selesaikan konfirmasi dan tunjukkan identitas saat check-in.
+      `;
+    }
+  }
+
+  function startHoldCountdown(deadlineMs) {
+    clearInterval(holdTimerInterval);
+    holdDeadlineMs = deadlineMs;
+    btnKonfirmasiBayarEl.disabled = false;
+
+    const tick = () => {
+      const sisaDetik = Math.max(0, Math.floor((holdDeadlineMs - Date.now()) / 1000));
+      const mnt = String(Math.floor(sisaDetik / 60)).padStart(2, "0");
+      const dtk = String(sisaDetik % 60).padStart(2, "0");
+      countdownTimerEl.textContent = `${mnt}:${dtk}`;
+
+      if (sisaDetik <= 0) {
+        clearInterval(holdTimerInterval);
+        holdStatusTextEl.textContent = "Waktu hold 30 menit telah habis. Silakan ulangi pemilihan kamar.";
+        btnKonfirmasiBayarEl.disabled = true;
+      }
+    };
+
+    tick();
+    holdTimerInterval = setInterval(tick, 1000);
+  }
+
+  document.querySelectorAll(".pay-option").forEach((opt) => {
+    opt.addEventListener("click", () => {
+      document.querySelectorAll(".pay-option").forEach((o) => o.classList.remove("active"));
+      opt.classList.add("active");
+      metodePembayaranAktif = opt.getAttribute("data-method");
+      renderPaymentInstruction();
+    });
+  });
+
+  document.getElementById("bukti-transfer").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    const wrap = document.getElementById("bukti-preview-wrap");
+    const img = document.getElementById("bukti-preview-img");
+    if (!file) {
+      buktiTransferDataUrl = "";
+      buktiTransferNamaFile = "";
+      wrap.classList.add("hidden");
+      return;
+    }
+    buktiTransferNamaFile = file.name;
+    const reader = new FileReader();
+    reader.onload = () => {
+      buktiTransferDataUrl = String(reader.result || "");
+      img.src = buktiTransferDataUrl;
+      wrap.classList.remove("hidden");
+    };
+    reader.readAsDataURL(file);
+  });
+
+  btnLanjutPembayaranEl.addEventListener("click", async () => {
+    if (!draftPesanan) return;
+    if (cariBookingBentrok(draftPesanan.nomor_kamar, draftPesanan.tgl_checkin, draftPesanan.tgl_checkout)) {
+      alert("Maaf, kamar pada tanggal tersebut baru saja terbooking/ditahan oleh pesanan lain.");
+      return;
+    }
+
+    const holdExpiresIso = new Date(Date.now() + HOLD_DURATION_SECONDS * 1000).toISOString();
+    draftPesanan.hold_expires_at = holdExpiresIso;
+    draftPesanan.status_booking = "PENDING_PAYMENT";
+
+    document.getElementById("pay-kode").textContent = draftPesanan.kode_pesanan;
+    document.getElementById("pay-jenis").textContent = draftPesanan.tipe_pemesanan === "ORANG LAIN" ? "Pesan untuk Orang Lain" : "Pesan untuk Diri Sendiri";
+    document.getElementById("pay-pemesan").textContent = `${draftPesanan.nama_pemesan} (${draftPesanan.no_hp_pemesan})`;
+    document.getElementById("pay-tamu").textContent = `${draftPesanan.nama_tamu} (${draftPesanan.no_hp_tamu})`;
+    document.getElementById("pay-room-jadwal").textContent = `Room ${draftPesanan.nomor_kamar} - ${draftPesanan.nama_kamar} | ${draftPesanan.tgl_checkin} s/d ${draftPesanan.tgl_checkout} (${draftPesanan.malam} malam)`;
+    document.getElementById("pay-total").textContent = formatRp(draftPesanan.total_bayar);
+
+    renderPaymentInstruction();
+    setFlowStage(3);
+    startHoldCountdown(Date.now() + HOLD_DURATION_SECONDS * 1000);
+
+    // Simpan ke local cache agar langsung terlihat ter-hold
+    const idxExisting = activeBookings.findIndex((b) => b.kode_pesanan === draftPesanan.kode_pesanan);
+    if (idxExisting >= 0) activeBookings[idxExisting] = { ...draftPesanan };
+    else activeBookings.push({ ...draftPesanan });
+    renderRooms();
+
+    if (APPS_SCRIPT_URL) {
       try {
         await fetch(APPS_SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            action: "BATALKAN_PESANAN",
-            kode_pesanan: kodePesanan
-          })
+          body: JSON.stringify({ action: "hold_booking", data: draftPesanan })
         });
       } catch (err) {
-        console.error("Gagal mengirim status BATAL ke Sheet:", err);
+        console.warn("Gagal kirim hold ke Apps Script:", err);
+      }
+    }
+  });
+
+  btnKembaliReviewEl.addEventListener("click", () => {
+    setFlowStage(2);
+    boxReviewPesananEl.classList.remove("hidden");
+  });
+
+  function isiDanTampilkanInvoice(data) {
+    const noInv = data.no_invoice || generateNoInvoice(data.kode_pesanan);
+    const isOrangLain = data.tipe_pemesanan === "ORANG LAIN";
+
+    document.getElementById("out-no-invoice").textContent = noInv;
+    document.getElementById("out-kode").textContent = data.kode_pesanan || "-";
+    document.getElementById("out-waktu").textContent = data.waktu_bayar || new Date().toLocaleString("id-ID");
+
+    document.getElementById("out-jenis").textContent = isOrangLain ? "Pesan untuk Orang Lain" : "Pesan untuk Diri Sendiri";
+    document.getElementById("out-nama-pemesan").textContent = data.nama_pemesan || "-";
+    document.getElementById("out-kontak-pemesan").textContent = `${data.no_ktp_pemesan || "-"} / ${data.no_hp_pemesan || "-"}`;
+    document.getElementById("out-nama-tamu").textContent = data.nama_tamu || data.nama_ktp || "-";
+    document.getElementById("out-kontak-tamu").textContent = `${data.no_ktp_tamu || data.nomor_ktp || "-"} / ${data.no_hp_tamu || data.nomor_hp || "-"}`;
+
+    document.getElementById("out-metode").textContent = data.metode_pembayaran || "-";
+    document.getElementById("out-bukti").textContent = data.bukti_nama_file || (data.bukti_transfer ? "Terlampir" : "Tidak dilampirkan");
+
+    document.getElementById("out-kamar").textContent = `Room ${data.nomor_kamar} - ${data.nama_kamar} (${data.kode_kamar})`;
+    document.getElementById("out-tipe-kamar").textContent = data.tipe_rokok || "-";
+    document.getElementById("out-checkin").textContent = `${data.tgl_checkin} (12.00 WIB)`;
+    document.getElementById("out-checkout").textContent = `${data.tgl_checkout} (12.00 WIB)`;
+    document.getElementById("out-malam").textContent = `${data.malam} malam`;
+    document.getElementById("out-tarif").textContent = formatRp(data.tarif_per_malam);
+    document.getElementById("out-total").textContent = formatRp(data.total_bayar);
+    document.getElementById("out-total-besar").textContent = formatRp(data.total_bayar);
+    document.getElementById("out-ttd-tamu").textContent = data.nama_tamu || data.nama_pemesan || "-";
+
+    try {
+      localStorage.setItem("WBF_LAST_INVOICE", JSON.stringify({ ...data, no_invoice: noInv }));
+      const riwayat = JSON.parse(localStorage.getItem("WBF_INVOICES") || "[]");
+      const filtered = riwayat.filter((item) => item.kode_pesanan !== data.kode_pesanan && item.no_invoice !== noInv);
+      filtered.unshift({ ...data, no_invoice: noInv });
+      localStorage.setItem("WBF_INVOICES", JSON.stringify(filtered.slice(0, 50)));
+    } catch (err) {
+      console.warn("Gagal simpan riwayat lokal:", err);
+    }
+
+    showReceiptStage();
+  }
+
+  btnKonfirmasiBayarEl.addEventListener("click", async () => {
+    if (!draftPesanan) return;
+    if (holdDeadlineMs && Date.now() > holdDeadlineMs) {
+      alert("Batas waktu hold 30 menit telah berakhir.");
+      return;
+    }
+
+    clearInterval(holdTimerInterval);
+    const finalData = {
+      ...draftPesanan,
+      no_invoice: generateNoInvoice(draftPesanan.kode_pesanan),
+      metode_pembayaran: metodePembayaranAktif,
+      status_booking: "CONFIRMED",
+      waktu_bayar: new Date().toLocaleString("id-ID"),
+      bukti_nama_file: buktiTransferNamaFile || "",
+      bukti_transfer: buktiTransferDataUrl || ""
+    };
+
+    const idxExisting = activeBookings.findIndex((b) => b.kode_pesanan === finalData.kode_pesanan);
+    if (idxExisting >= 0) activeBookings[idxExisting] = { ...finalData };
+    else activeBookings.push({ ...finalData });
+
+    if (APPS_SCRIPT_URL) {
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: JSON.stringify({ action: "confirm_booking", data: finalData })
+        });
+      } catch (err) {
+        console.warn("Gagal kirim konfirmasi ke Apps Script:", err);
       }
     }
 
-    function mulaiTimerPembayaran30Menit(deadlineMs) {
-      hentikanTimerPembayaran();
-      paymentDeadlineMs = deadlineMs;
-      isPaymentExpired = false;
-      countdownBannerEl.classList.remove("hidden", "expired");
-      countdownTitleEl.textContent = "BATAS WAKTU PEMBAYARAN: 30 MENIT";
-      countdownDescEl.innerHTML =
-        `Kode Pesanan <strong>${draftPesanan.kode_pesanan}</strong> telah dikunci sementara di Google Sheet (status: <strong>MENUNGGU PEMBAYARAN</strong>). ` +
-        `Segera transfer dan unggah bukti pembayaran sebelum waktu habis, atau status otomatis berubah menjadi <strong>BATAL</strong>.`;
+    isiDanTampilkanInvoice(finalData);
+  });
 
-      const updateClock = async () => {
-        const sisaMs = paymentDeadlineMs - Date.now();
-        if (sisaMs <= 0) {
-          hentikanTimerPembayaran();
-          isPaymentExpired = true;
-          countdownClockEl.textContent = "00:00";
-          countdownBannerEl.classList.add("expired");
-          countdownTitleEl.textContent = "WAKTU PEMBAYARAN HABIS — PESANAN OTOMATIS BATAL";
-          countdownDescEl.innerHTML =
-            `Batas waktu 30 menit untuk kode pesanan <strong>${draftPesanan.kode_pesanan}</strong> telah berakhir. ` +
-            `Status pesanan di Google Sheet diubah menjadi <strong>BATAL</strong> dan kamar dibuka kembali untuk tamu lain.`;
-          btnSubmitEl.disabled = true;
-          buktiInputEl.disabled = true;
-          metodeEl.disabled = true;
+  // Pencarian Invoice
+  async function cariInvoice() {
+    const q = document.getElementById("cari-kode-invoice").value.trim().toUpperCase();
+    const msgEl = document.getElementById("lookup-msg");
+    if (!q) {
+      msgEl.textContent = "Masukkan Kode Pesanan (contoh: WBF-...) atau Nomor Invoice (contoh: INV-...).";
+      return;
+    }
 
-          await kirimStatusBatalKeSheet(draftPesanan.kode_pesanan);
-          pendingBookingRecord = null;
-          loadFromSheet();
+    msgEl.textContent = "Mencari invoice...";
+
+    try {
+      const riwayat = JSON.parse(localStorage.getItem("WBF_INVOICES") || "[]");
+      const foundLocal = riwayat.find(
+        (item) => String(item.kode_pesanan || "").toUpperCase() === q || String(item.no_invoice || "").toUpperCase() === q
+      );
+      if (foundLocal) {
+        msgEl.textContent = "Invoice ditemukan.";
+        isiDanTampilkanInvoice(foundLocal);
+        return;
+      }
+    } catch (err) {
+      console.warn(err);
+    }
+
+    if (APPS_SCRIPT_URL) {
+      try {
+        const url = `${APPS_SCRIPT_URL}?action=get_invoice&code=${encodeURIComponent(q)}`;
+        const res = await fetch(url);
+        const json = await res.json();
+        const found = json && (json.invoice || json.data || (Array.isArray(json.bookings) ? json.bookings.find((b) =>
+          String(b.kode_pesanan || "").toUpperCase() === q || String(b.no_invoice || "").toUpperCase() === q
+        ) : null));
+        if (found) {
+          msgEl.textContent = "Invoice ditemukan dari Google Sheet.";
+          isiDanTampilkanInvoice(found);
           return;
         }
-
-        const totalDetik = Math.floor(sisaMs / 1000);
-        const menit = String(Math.floor(totalDetik / 60)).padStart(2, "0");
-        const detik = String(totalDetik % 60).padStart(2, "0");
-        countdownClockEl.textContent = `${menit}:${detik}`;
-      };
-
-      updateClock();
-      paymentCountdownInterval = setInterval(updateClock, 1000);
-    }
-
-    async function catatPesananMenungguPembayaran(metode) {
-      if (!draftPesanan) return;
-      const nowMs = Date.now();
-      const deadlineMs = nowMs + BATAS_WAKTU_BAYAR_MS;
-
-      const isFirstHold = !pendingBookingRecord;
-      const finalDeadline = isFirstHold ? deadlineMs : pendingBookingRecord.batas_bayar_ms;
-
-      pendingBookingRecord = {
-        ...draftPesanan,
-        metode_pembayaran: metode,
-        status_pesanan: "MENUNGGU PEMBAYARAN",
-        batas_bayar_ms: finalDeadline
-      };
-
-      activeBookings = activeBookings.filter((b) => b.kode_pesanan !== draftPesanan.kode_pesanan);
-      activeBookings.push({
-        kode_pesanan: draftPesanan.kode_pesanan,
-        nomor_kamar: draftPesanan.nomor_kamar,
-        tgl_checkin: draftPesanan.tgl_checkin,
-        tgl_checkout: draftPesanan.tgl_checkout,
-        status_pesanan: "MENUNGGU PEMBAYARAN",
-        batas_bayar_ms: finalDeadline
-      });
-
-      if (APPS_SCRIPT_URL) {
-        try {
-          await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              action: "HOLD_PEMBAYARAN",
-              kode_booking: draftPesanan.kode_pesanan,
-              kode_pesanan: draftPesanan.kode_pesanan,
-              tgl_checkin: draftPesanan.tgl_checkin,
-              tgl_checkout: draftPesanan.tgl_checkout,
-              malam: draftPesanan.malam,
-              kode_kamar: draftPesanan.kode_kamar,
-              nama_kamar: draftPesanan.nama_kamar,
-              nomor_kamar: draftPesanan.nomor_kamar,
-              tipe_rokok: draftPesanan.tipe_rokok,
-              nama_ktp: draftPesanan.nama_ktp,
-              nomor_ktp: draftPesanan.nomor_ktp,
-              nomor_hp: draftPesanan.nomor_hp,
-              metode_pembayaran: metode,
-              total_bayar: draftPesanan.total_bayar,
-              batas_bayar_ms: finalDeadline
-            })
-          });
-        } catch (err) {
-          console.error("Gagal mencatat hold pembayaran ke Sheet:", err);
-        }
-      }
-
-      mulaiTimerPembayaran30Menit(finalDeadline);
-    }
-
-    /* Perubahan Metode Pembayaran */
-    metodeEl.addEventListener("change", async () => {
-      const metode = metodeEl.value;
-      const isTransfer30Menit = ["DANA", "GOPAY", "BSI"].includes(metode);
-
-      boxBuktiEl.classList.toggle("hidden", !isTransfer30Menit);
-      buktiInputEl.required = isTransfer30Menit;
-
-      if (isTransfer30Menit) {
-        infoRekeningEl.innerHTML =
-          `Transfer ke tujuan berikut dalam waktu <strong>30 menit</strong>:<br>${DETAIL_PEMBAYARAN[metode]}<br>` +
-          `<span style="color: var(--muted);">DANA: 085299996123 a.n. Rizky tokanto | GOPAY: 085299996123 a.n. Silvia Anggraini | BSI: 7309550441 a.n. CALVIN FERNANDO</span>`;
-        await catatPesananMenungguPembayaran(metode);
-      } else {
-        infoRekeningEl.innerHTML = "";
-        buktiInputEl.value = "";
-        if (!pendingBookingRecord) {
-          hentikanTimerPembayaran();
-          countdownBannerEl.classList.add("hidden");
-        }
-      }
-    });
-
-    function toBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    /* Submit Pembayaran Akhir -> Terbitkan Invoice */
-    formBayarEl.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!draftPesanan) return;
-
-      const metode = metodeEl.value;
-      const isTransfer30Menit = ["DANA", "GOPAY", "BSI"].includes(metode);
-
-      if (isTransfer30Menit && (isPaymentExpired || (paymentDeadlineMs > 0 && Date.now() > paymentDeadlineMs))) {
-        alert("Maaf, batas waktu pembayaran 30 menit telah habis. Pesanan otomatis berstatus BATAL.");
-        return;
-      }
-
-      const file = buktiInputEl.files[0];
-      if (isTransfer30Menit && !file) {
-        alert("Lampiran bukti transfer wajib diunggah untuk pembayaran DANA, GOPAY, atau BSI.");
-        return;
-      }
-
-      btnSubmitEl.disabled = true;
-      btnSubmitEl.textContent = "Memproses Pembayaran...";
-
-      const buktiBase64 = file ? await toBase64(file) : "";
-      const namaBukti = file ? file.name : "Cash di tempat (tanpa lampiran)";
-
-      const payload = {
-        action: isTransfer30Menit ? "KONFIRMASI_PEMBAYARAN" : "BOOKING_BARU",
-        kode_booking: draftPesanan.kode_pesanan,
-        kode_pesanan: draftPesanan.kode_pesanan,
-        tgl_checkin: draftPesanan.tgl_checkin,
-        tgl_checkout: draftPesanan.tgl_checkout,
-        malam: draftPesanan.malam,
-        kode_kamar: draftPesanan.kode_kamar,
-        nama_kamar: draftPesanan.nama_kamar,
-        nomor_kamar: draftPesanan.nomor_kamar,
-        tipe_rokok: draftPesanan.tipe_rokok,
-        nama_ktp: draftPesanan.nama_ktp,
-        nomor_ktp: draftPesanan.nomor_ktp,
-        nomor_hp: draftPesanan.nomor_hp,
-        metode_pembayaran: metode,
-        total_bayar: draftPesanan.total_bayar,
-        nama_file_bukti: file ? file.name : "",
-        bukti_base64: buktiBase64
-      };
-
-      try {
-        if (APPS_SCRIPT_URL) {
-          await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-        }
-
-        hentikanTimerPembayaran();
-        pendingBookingRecord = null;
-
-        tampilkanInvoice({
-          waktu_pesan: new Date().toLocaleString("id-ID"),
-          kode_pesanan: draftPesanan.kode_pesanan,
-          tgl_checkin: draftPesanan.tgl_checkin,
-          tgl_checkout: draftPesanan.tgl_checkout,
-          malam: draftPesanan.malam,
-          nomor_kamar: draftPesanan.nomor_kamar,
-          nama_kamar: draftPesanan.nama_kamar,
-          kode_kamar: draftPesanan.kode_kamar,
-          tipe_rokok: draftPesanan.tipe_rokok,
-          nama_ktp: draftPesanan.nama_ktp,
-          nomor_ktp: draftPesanan.nomor_ktp,
-          nomor_hp: draftPesanan.nomor_hp,
-          metode_pembayaran: metode,
-          tarif_per_malam: draftPesanan.tarif_per_malam,
-          total_bayar: draftPesanan.total_bayar,
-          link_bukti: namaBukti,
-          status_pesanan: "BOOKED (RESERVASI)"
-        });
       } catch (err) {
-        alert("Gagal mengirim konfirmasi pembayaran. Coba lagi.");
-        btnSubmitEl.disabled = false;
-        btnSubmitEl.textContent = "Konfirmasi Pembayaran & Terbitkan Invoice";
+        console.warn("Gagal cari invoice di Apps Script:", err);
       }
-    });
-
-    function tampilkanInvoice(inv) {
-      document.getElementById("step-booking").classList.add("hidden");
-      document.getElementById("step-receipt").classList.remove("hidden");
-      document.getElementById("out-kode").textContent = inv.kode_pesanan;
-      document.getElementById("inv-tanggal-cetak").textContent = inv.waktu_pesan || new Date().toLocaleString("id-ID");
-      document.getElementById("inv-status-pesanan").textContent = inv.status_pesanan || "BOOKED";
-      document.getElementById("out-nama").textContent = inv.nama_ktp;
-      document.getElementById("inv-ttd-tamu").textContent = `( ${inv.nama_ktp || "Nama Tamu"} )`;
-      document.getElementById("out-ktp").textContent = inv.nomor_ktp;
-      document.getElementById("out-hp").textContent = inv.nomor_hp;
-      document.getElementById("out-tanggal").textContent = `${inv.tgl_checkin} s/d ${inv.tgl_checkout} (${inv.malam} malam)`;
-      document.getElementById("out-metode").textContent = inv.metode_pembayaran;
-      document.getElementById("out-bukti").textContent = inv.link_bukti || "-";
-
-      document.getElementById("inv-deskripsi-kamar").textContent = `Room ${inv.nomor_kamar} - ${inv.nama_kamar} (${inv.kode_kamar}) [${inv.tipe_rokok}]`;
-      document.getElementById("inv-tarif-satuan").textContent = formatRp(inv.tarif_per_malam);
-      document.getElementById("inv-jumlah-malam").textContent = `${inv.malam} malam`;
-      document.getElementById("inv-subtotal").textContent = formatRp(inv.total_bayar);
-      document.getElementById("out-total").textContent = formatRp(inv.total_bayar);
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function downloadStandaloneHtmlInvoice(kodePesanan) {
-      const invoiceEl = document.getElementById("area-invoice");
-      const clone = invoiceEl.cloneNode(true);
-      const noPrintEl = clone.querySelector(".no-print");
-      if (noPrintEl) noPrintEl.remove();
+    msgEl.textContent = "Invoice tidak ditemukan. Pastikan kode pesanan/invoice sudah benar.";
+  }
 
-      const htmlDoc = `<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <title>Invoice ${kodePesanan}</title>
-  <style>
-    body { font-family: system-ui, -apple-system, sans-serif; padding: 24px; background: #f8fafc; color: #0f172a; }
-    .invoice-box { border: 1px solid #cbd5e1; border-top: 6px solid #14532d; background: #fff; border-radius: 12px; padding: 28px; max-width: 820px; margin: 0 auto; }
-    .invoice-kop { display: flex; align-items: center; gap: 16px; border-bottom: 2px solid #14532d; padding-bottom: 16px; margin-bottom: 16px; }
-    .invoice-logo { width: 76px; height: 76px; object-fit: contain; }
-    .invoice-kop-info h2 { margin: 0; font-size: 20px; font-weight: 900; color: #14532d; }
-    .invoice-wisma-name { font-size: 14px; font-weight: 800; margin-top: 3px; }
-    .invoice-address { font-size: 12px; color: #334155; margin-top: 4px; line-height: 1.45; }
-    .invoice-top-meta { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; }
-    .invoice-kode-badge { display: inline-block; background: #dcfce7; color: #14532d; border: 1px solid #86efac; font-weight: 800; padding: 4px 10px; border-radius: 6px; letter-spacing: 1px; }
-    .invoice-guest-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; background: #fff; }
-    .invoice-guest-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #14532d; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin-bottom: 8px; }
-    .summary-line { display: flex; justify-content: space-between; margin: 6px 0; font-size: 13px; gap: 12px; }
-    .invoice-table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 13px; }
-    .invoice-table th, .invoice-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; }
-    .invoice-table th { background: #14532d; color: #fff; font-weight: 700; }
-    .invoice-table tfoot th { background: #f1f5f9; color: #0f172a; }
-    .invoice-time-box { background: #f0fdf4; border: 1px solid #86efac; color: #14532d; border-radius: 8px; padding: 10px 14px; font-size: 12.5px; font-weight: 700; margin-bottom: 22px; line-height: 1.5; }
-    .sign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; text-align: center; font-size: 13px; }
-    .sign-col { min-height: 135px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 6px 10px; }
-    .sign-area-visual { height: 82px; width: 100%; display: flex; align-items: center; justify-content: center; }
-    .stamp-circle { width: 82px; height: 82px; border: 2.5px solid #1e3a8a; border-radius: 50%; color: #1e3a8a; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 8.5px; font-weight: 800; text-align: center; line-height: 1.2; transform: rotate(-12deg); opacity: 0.85; padding: 4px; }
-    .stamp-inner { border-top: 1px solid #1e3a8a; border-bottom: 1px solid #1e3a8a; padding: 2px 4px; margin: 2px 0; font-size: 9px; letter-spacing: 0.5px; }
-    .signature-script { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 22px; color: #0f172a; margin-left: -18px; margin-top: 8px; }
-    .sign-line { width: 190px; border-top: 1px solid #334155; padding-top: 5px; font-weight: 700; font-size: 12.5px; }
-    .text-right { text-align: right !important; }
-  </style>
-</head>
-<body>${clone.outerHTML}</body>
-</html>`;
+  document.getElementById("btn-cari-invoice").addEventListener("click", cariInvoice);
+  document.getElementById("cari-kode-invoice").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") cariInvoice();
+  });
+  document.getElementById("btn-reset-cari").addEventListener("click", () => {
+    document.getElementById("cari-kode-invoice").value = "";
+    document.getElementById("lookup-msg").textContent = "";
+  });
 
-      const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Invoice-${kodePesanan || "Wisma-Brastagi"}.html`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    btnDownloadInvoiceEl.addEventListener("click", async () => {
-      const kodePesanan = (document.getElementById("out-kode").textContent || "PSN-000000").trim();
-      const invoiceEl = document.getElementById("area-invoice");
-      const noPrintEl = invoiceEl.querySelector(".no-print");
-
-      btnDownloadInvoiceEl.disabled = true;
-      btnDownloadInvoiceEl.textContent = "Mengunduh...";
-
-      try {
-        if (typeof window.html2canvas === "function" && window.jspdf && typeof window.jspdf.jsPDF === "function") {
-          if (noPrintEl) noPrintEl.style.display = "none";
-          const canvas = await window.html2canvas(invoiceEl, { scale: 2, useCORS: true, backgroundColor: "#ffffff" });
-          if (noPrintEl) noPrintEl.style.display = "";
-
-          const imgData = canvas.toDataURL("image/png");
-          const { jsPDF } = window.jspdf;
-          const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-          const pageWidth = pdf.internal.pageSize.getWidth();
-          const pageHeight = pdf.internal.pageSize.getHeight();
-          const margin = 10;
-          const usableWidth = pageWidth - margin * 2;
-          const renderedHeight = (canvas.height * usableWidth) / canvas.width;
-
-          if (renderedHeight <= pageHeight - margin * 2) {
-            pdf.addImage(imgData, "PNG", margin, margin, usableWidth, renderedHeight);
-          } else {
-            let heightLeft = renderedHeight;
-            let position = margin;
-            pdf.addImage(imgData, "PNG", margin, position, usableWidth, renderedHeight);
-            heightLeft -= pageHeight - margin * 2;
-            while (heightLeft > 0) {
-              position = heightLeft - renderedHeight + margin;
-              pdf.addPage();
-              pdf.addImage(imgData, "PNG", margin, position, usableWidth, renderedHeight);
-              heightLeft -= pageHeight - margin * 2;
-            }
-          }
-          pdf.save(`Invoice-${kodePesanan}.pdf`);
-        } else {
-          if (noPrintEl) noPrintEl.style.display = "";
-          downloadStandaloneHtmlInvoice(kodePesanan);
-        }
-      } catch (err) {
-        console.error(err);
-        if (noPrintEl) noPrintEl.style.display = "";
-        downloadStandaloneHtmlInvoice(kodePesanan);
-      } finally {
-        btnDownloadInvoiceEl.disabled = false;
-        btnDownloadInvoiceEl.textContent = "Download Invoice";
-      }
-    });
-
-    document.getElementById("btn-cari-invoice").addEventListener("click", async () => {
-      const kode = document.getElementById("input-cari-kode").value.trim().toUpperCase();
-      if (!kode) { alert("Masukkan Kode Pesanan terlebih dahulu."); return; }
-      if (!APPS_SCRIPT_URL) { alert("Isi APPS_SCRIPT_URL terlebih dahulu agar bisa mencari invoice dari Google Sheet."); return; }
-      const btn = document.getElementById("btn-cari-invoice");
-      btn.disabled = true;
-      btn.textContent = "Mencari...";
-      try {
-        const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
-        const res = await fetch(`${APPS_SCRIPT_URL}${sep}kode=${encodeURIComponent(kode)}&t=${Date.now()}`);
-        const json = await res.json();
-        if (json.status === "ok" && json.invoice) {
-          tampilkanInvoice(json.invoice);
-        } else {
-          alert(json.message || "Kode pesanan tidak ditemukan atau sudah dibatalkan.");
-        }
-      } catch (err) {
-        alert("Gagal mengambil data invoice dari Google Sheet.");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Buka & Print Invoice";
-      }
-    });
-
-    tglCheckinEl.addEventListener("change", () => {
-      const ci = tglCheckinEl.value;
-      if (ci && /^\d{4}-\d{2}-\d{2}$/.test(ci)) {
-        const malamDipilih = Math.max(1, Number(durasiMalamEl.value) || 1);
-        tglCheckoutEl.min = addDaysYMD(ci, 1);
-        tglCheckoutEl.value = addDaysYMD(ci, malamDipilih);
-      }
-      renderRooms();
-    });
-
-    durasiMalamEl.addEventListener("change", () => {
-      const ci = tglCheckinEl.value;
-      const malamDipilih = Math.max(1, Number(durasiMalamEl.value) || 1);
-      if (ci && /^\d{4}-\d{2}-\d{2}$/.test(ci)) {
-        tglCheckoutEl.min = addDaysYMD(ci, 1);
-        tglCheckoutEl.value = addDaysYMD(ci, malamDipilih);
-      }
-      renderRooms();
-    });
-
-    tglCheckoutEl.addEventListener("change", () => renderRooms());
-
-    document.getElementById("btn-copy-kode").addEventListener("click", async () => {
-      const kode = document.getElementById("out-kode").textContent;
-      try {
-        await navigator.clipboard.writeText(kode);
-        alert("Kode pesanan " + kode + " berhasil disalin.");
-      } catch (err) {
-        prompt("Salin kode pesanan berikut:", kode);
-      }
-    });
-
-    document.getElementById("btn-refresh").addEventListener("click", loadFromSheet);
-    filterHargaEl.addEventListener("change", renderRooms);
-    filterSmokingEl.addEventListener("change", renderRooms);
-
-    setActiveView(0, false);
-    startScreensaverLoop();
-    setDefaultDates();
+  document.getElementById("btn-pesan-lagi").addEventListener("click", () => {
+    draftPesanan = null;
+    selectedRoom = null;
+    buktiTransferDataUrl = "";
+    buktiTransferNamaFile = "";
+    document.getElementById("bukti-transfer").value = "";
+    document.getElementById("bukti-preview-wrap").classList.add("hidden");
+    formDataTamuEl.reset();
+    setTipePemesanan("DIRI SENDIRI");
+    boxSyaratEl.classList.add("hidden");
+    formDataTamuEl.classList.add("hidden");
+    boxReviewPesananEl.classList.add("hidden");
+    setFlowStage(1);
     renderRooms();
-    loadFromSheet();
-  </script>
+    updateRingkasanForm();
+  });
+
+  async function loadFromSheet() {
+    const statusEl = document.getElementById("sync-status");
+    if (!APPS_SCRIPT_URL) {
+      statusEl.textContent = "Mode lokal (isi APPS_SCRIPT_URL untuk mengambil status real-time dari Google Sheet).";
+      renderRooms();
+      return;
+    }
+
+    statusEl.textContent = "Menyinkronkan data kamar & booking dari Google Sheet...";
+    try {
+      const res = await fetch(`${APPS_SCRIPT_URL}?action=get_data&_t=${Date.now()}`);
+      const data = await res.json();
+
+      if (Array.isArray(data.rooms) && data.rooms.length) {
+        roomsData = data.rooms.map((r) => ({
+          ...r,
+          harga: Number(r.harga || 0)
+        }));
+      } else if (Array.isArray(data) && data.length) {
+        roomsData = data.map((r) => ({
+          ...r,
+          harga: Number(r.harga || 0)
+        }));
+      }
+
+      if (Array.isArray(data.activeBookings)) {
+        activeBookings = data.activeBookings;
+      } else if (Array.isArray(data.bookings)) {
+        activeBookings = data.bookings;
+      }
+
+      statusEl.textContent = `Tersinkronisasi dengan Google Sheet (${new Date().toLocaleTimeString("id-ID")}).`;
+    } catch (err) {
+      console.warn("Gagal loadFromSheet:", err);
+      statusEl.textContent = "Mode cadangan lokal aktif (cek deployment / izin Web App Google Apps Script jika belum tersinkron).";
+    }
+
+    renderRooms();
+  }
+
+  function setDefaultDates() {
+    const todayStr = formatDateInput(new Date());
+    const nights = Number(durasiMalamEl.value || 1);
+    tglCheckinEl.value = todayStr;
+    tglCheckoutEl.value = addDaysStr(todayStr, nights);
+  }
+
+  tglCheckinEl.addEventListener("change", () => {
+    const ci = tglCheckinEl.value;
+    if (!ci) return;
+    const nights = Math.max(1, Number(durasiMalamEl.value || 1));
+    tglCheckoutEl.value = addDaysStr(ci, nights);
+    syncDurasiDanHarga();
+  });
+
+  durasiMalamEl.addEventListener("change", () => {
+    const ci = tglCheckinEl.value || formatDateInput(new Date());
+    if (!tglCheckinEl.value) tglCheckinEl.value = ci;
+    const nights = Math.max(1, Number(durasiMalamEl.value || 1));
+    tglCheckoutEl.value = addDaysStr(ci, nights);
+    syncDurasiDanHarga();
+  });
+
+  tglCheckoutEl.addEventListener("change", syncDurasiDanHarga);
+  filterHargaEl.addEventListener("change", renderRooms);
+  filterSmokingEl.addEventListener("change", renderRooms);
+  document.getElementById("btn-refresh").addEventListener("click", loadFromSheet);
+
+  // Inisialisasi awal
+  setDefaultDates();
+  setTipePemesanan("DIRI SENDIRI");
+  startFacilitySlideshow();
+  updateRingkasanForm();
+  loadFromSheet();
+</script>
 </body>
 </html>
