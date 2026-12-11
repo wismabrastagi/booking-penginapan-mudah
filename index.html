@@ -2022,7 +2022,8 @@
 
       const bentrokTanggal = cariBookingBentrok(room.nomor_kamar, ci, co);
       if (bentrokTanggal) {
-        const isMenunggu = normalizeStatusText(bentrokTanggal.status_pesanan).includes("MENUNGGU");
+        const isMenunggu = normalizeStatusText(bentrokTanggal.status_pesanan || bentrokTanggal.status_booking).includes("MENUNGGU")
+          || normalizeStatusText(bentrokTanggal.status_booking).includes("PENDING");
         return {
           color: "yellow",
           label: isMenunggu ? "MENUNGGU BAYAR" : "CHECK IN",
@@ -2441,6 +2442,13 @@
               action: "HOLD_PEMBAYARAN",
               kode_booking: draftPesanan.kode_pesanan,
               kode_pesanan: draftPesanan.kode_pesanan,
+              tipe_pemesanan: draftPesanan.tipe_pemesanan || "DIRI SENDIRI",
+              nama_pemesan: draftPesanan.nama_pemesan || "",
+              no_ktp_pemesan: draftPesanan.no_ktp_pemesan || "",
+              no_hp_pemesan: draftPesanan.no_hp_pemesan || "",
+              nama_tamu: draftPesanan.nama_tamu || "",
+              no_ktp_tamu: draftPesanan.no_ktp_tamu || "",
+              no_hp_tamu: draftPesanan.no_hp_tamu || "",
               tgl_checkin: draftPesanan.tgl_checkin,
               tgl_checkout: draftPesanan.tgl_checkout,
               malam: draftPesanan.malam,
@@ -2448,9 +2456,9 @@
               nama_kamar: draftPesanan.nama_kamar,
               nomor_kamar: draftPesanan.nomor_kamar,
               tipe_rokok: draftPesanan.tipe_rokok,
-              nama_ktp: draftPesanan.nama_ktp,
-              nomor_ktp: draftPesanan.nomor_ktp,
-              nomor_hp: draftPesanan.nomor_hp,
+              nama_ktp: draftPesanan.nama_tamu || draftPesanan.nama_ktp,
+              nomor_ktp: draftPesanan.no_ktp_tamu || draftPesanan.nomor_ktp,
+              nomor_hp: draftPesanan.no_hp_tamu || draftPesanan.nomor_hp,
               metode_pembayaran: metode,
               total_bayar: draftPesanan.total_bayar,
               batas_bayar_ms: finalDeadline
@@ -2530,12 +2538,12 @@
           kode_booking: draftPesanan.kode_pesanan,
           kode_pesanan: draftPesanan.kode_pesanan,
           tipe_pemesanan: draftPesanan.tipe_pemesanan || "DIRI SENDIRI",
-          nama_pemesan: draftPesanan.nama_pemesan || draftPesanan.nama_ktp || "",
-          no_ktp_pemesan: draftPesanan.no_ktp_pemesan || draftPesanan.nomor_ktp || "",
-          no_hp_pemesan: draftPesanan.no_hp_pemesan || draftPesanan.nomor_hp || "",
-          nama_tamu: draftPesanan.nama_tamu || draftPesanan.nama_ktp || "",
-          no_ktp_tamu: draftPesanan.no_ktp_tamu || draftPesanan.nomor_ktp || "",
-          no_hp_tamu: draftPesanan.no_hp_tamu || draftPesanan.nomor_hp || "",
+          nama_pemesan: draftPesanan.nama_pemesan || "",
+          no_ktp_pemesan: draftPesanan.no_ktp_pemesan || "",
+          no_hp_pemesan: draftPesanan.no_hp_pemesan || "",
+          nama_tamu: draftPesanan.nama_tamu || "",
+          no_ktp_tamu: draftPesanan.no_ktp_tamu || "",
+          no_hp_tamu: draftPesanan.no_hp_tamu || "",
           tgl_checkin: draftPesanan.tgl_checkin,
           tgl_checkout: draftPesanan.tgl_checkout,
           malam: draftPesanan.malam,
@@ -2543,9 +2551,9 @@
           nama_kamar: draftPesanan.nama_kamar,
           nomor_kamar: draftPesanan.nomor_kamar,
           tipe_rokok: draftPesanan.tipe_rokok,
-          nama_ktp: draftPesanan.nama_tamu || draftPesanan.nama_ktp,
-          nomor_ktp: draftPesanan.no_ktp_tamu || draftPesanan.nomor_ktp,
-          nomor_hp: draftPesanan.no_hp_tamu || draftPesanan.nomor_hp,
+          nama_ktp: draftPesanan.nama_tamu || draftPesanan.nama_pemesan,
+          nomor_ktp: draftPesanan.no_ktp_tamu || draftPesanan.no_ktp_pemesan,
+          nomor_hp: draftPesanan.no_hp_tamu || draftPesanan.no_hp_pemesan,
           metode_pembayaran: metode,
           total_bayar: draftPesanan.total_bayar,
           nama_file_bukti: namaBukti,
@@ -2568,6 +2576,13 @@
           tampilkanInvoice({
             waktu_pesan: new Date().toLocaleString("id-ID"),
             kode_pesanan: draftPesanan.kode_pesanan,
+            tipe_pemesanan: draftPesanan.tipe_pemesanan,
+            nama_pemesan: draftPesanan.nama_pemesan,
+            no_ktp_pemesan: draftPesanan.no_ktp_pemesan,
+            no_hp_pemesan: draftPesanan.no_hp_pemesan,
+            nama_tamu: draftPesanan.nama_tamu,
+            no_ktp_tamu: draftPesanan.no_ktp_tamu,
+            no_hp_tamu: draftPesanan.no_hp_tamu,
             tgl_checkin: draftPesanan.tgl_checkin,
             tgl_checkout: draftPesanan.tgl_checkout,
             malam: draftPesanan.malam,
@@ -2575,9 +2590,9 @@
             nama_kamar: draftPesanan.nama_kamar,
             kode_kamar: draftPesanan.kode_kamar,
             tipe_rokok: draftPesanan.tipe_rokok,
-            nama_ktp: draftPesanan.nama_ktp,
-            nomor_ktp: draftPesanan.nomor_ktp,
-            nomor_hp: draftPesanan.nomor_hp,
+            nama_ktp: draftPesanan.nama_tamu,
+            nomor_ktp: draftPesanan.no_ktp_tamu,
+            nomor_hp: draftPesanan.no_hp_tamu,
             metode_pembayaran: metode,
             tarif_per_malam: draftPesanan.tarif_per_malam,
             total_bayar: draftPesanan.total_bayar,
@@ -2595,17 +2610,31 @@
     }
 
     function tampilkanInvoice(inv) {
+      const tipe = String(inv.tipe_pemesanan || "DIRI SENDIRI").toUpperCase().trim();
+      const isOrangLain = tipe === "ORANG LAIN";
+
+      // Prioritaskan data tamu yang menginap jika dipesan untuk orang lain
+      const namaTamu = String(
+        inv.nama_tamu || inv.nama_ktp || (isOrangLain ? "" : inv.nama_pemesan) || "-"
+      ).trim();
+      const ktpTamu = String(
+        inv.no_ktp_tamu || inv.nomor_ktp || (isOrangLain ? "-" : inv.no_ktp_pemesan) || "-"
+      ).trim();
+      const hpTamu = String(
+        inv.no_hp_tamu || inv.nomor_hp || (isOrangLain ? "" : inv.no_hp_pemesan) || "-"
+      ).trim();
+
       document.getElementById("step-booking").classList.add("hidden");
       document.getElementById("step-receipt").classList.remove("hidden");
       document.getElementById("out-kode").textContent = inv.kode_pesanan;
       document.getElementById("inv-tanggal-cetak").textContent = inv.waktu_pesan || new Date().toLocaleString("id-ID");
-      document.getElementById("inv-status-pesanan").textContent = inv.status_pesanan || "BOOKED";
-      document.getElementById("out-nama").textContent = inv.nama_ktp;
-      document.getElementById("inv-ttd-tamu").textContent = `( ${inv.nama_ktp || "Nama Tamu"} )`;
-      document.getElementById("out-ktp").textContent = inv.nomor_ktp;
-      document.getElementById("out-hp").textContent = inv.nomor_hp;
+      document.getElementById("inv-status-pesanan").textContent = inv.status_pesanan || inv.status_booking || "BOOKED";
+      document.getElementById("out-nama").textContent = namaTamu || "-";
+      document.getElementById("inv-ttd-tamu").textContent = `( ${namaTamu || "Nama Tamu"} )`;
+      document.getElementById("out-ktp").textContent = ktpTamu || "-";
+      document.getElementById("out-hp").textContent = hpTamu || "-";
       document.getElementById("out-tanggal").textContent = `${inv.tgl_checkin} s/d ${inv.tgl_checkout} (${inv.malam} malam)`;
-      document.getElementById("out-metode").textContent = inv.metode_pembayaran;
+      document.getElementById("out-metode").textContent = inv.metode_pembayaran || "-";
       document.getElementById("out-bukti").textContent = inv.link_bukti || "-";
 
       const tarifSatuan = parseHargaSheet(inv.tarif_per_malam) || Math.round((parseHargaSheet(inv.total_bayar) || 0) / Math.max(1, Number(inv.malam) || 1));
