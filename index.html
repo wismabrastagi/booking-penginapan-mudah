@@ -2062,7 +2062,7 @@
     }
     btnCloseModalEl.addEventListener("click", tutupModalFoto);
     photoModalEl.addEventListener("click", (e) => { if (e.target === photoModalEl) tutupModalFoto(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !photoModalEl.classList.contains("hidden")) tutupModalFoto();
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !photoModalEl.classList.contains("hidden")) tutupModalFoto(); });
 
     function setFlowStage(stage) {
       if (stage === 0) {
@@ -2082,16 +2082,16 @@
       if (formBayarEl) formBayarEl.classList.toggle("hidden", stage !== 3);
     }
 
-    function setFlowStage(stage) {
-      let tipePemesananAktif = "DIRI SENDIRI";
+    let tipePemesananAktif = "DIRI SENDIRI";
 
-    const btnModeDiriSendiriEl = document.getElementById("btn-mode-diri-sendiri");
+    const btnModeDiriEl = document.getElementById("btn-mode-diri");
     const btnModeOrangLainEl = document.getElementById("btn-mode-orang-lain");
-    const boxDataTamuOrangLainEl = document.getElementById("box-data-tamu-orang-lain");
+    const panelTamuOrangLainEl = document.getElementById("panel-tamu-orang-lain");
+    const labelPanelPemesanEl = document.getElementById("label-panel-pemesan");
 
-    const namaPemesanInput = document.getElementById("nama-pemesan") || document.getElementById("nama-ktp");
-    const noKtpPemesanInput = document.getElementById("no-ktp-pemesan") || document.getElementById("nomor-ktp");
-    const noHpPemesanInput = document.getElementById("no-hp-pemesan") || document.getElementById("nomor-hp");
+    const namaPemesanInput = document.getElementById("nama-pemesan");
+    const noKtpPemesanInput = document.getElementById("no-ktp-pemesan");
+    const noHpPemesanInput = document.getElementById("no-hp-pemesan");
     const namaTamuInput = document.getElementById("nama-tamu");
     const noKtpTamuInput = document.getElementById("no-ktp-tamu");
     const noHpTamuInput = document.getElementById("no-hp-tamu");
@@ -2099,18 +2099,40 @@
     function setTipePemesanan(mode) {
       tipePemesananAktif = mode === "ORANG LAIN" ? "ORANG LAIN" : "DIRI SENDIRI";
       const isOrangLain = tipePemesananAktif === "ORANG LAIN";
-      if (btnModeDiriSendiriEl) btnModeDiriSendiriEl.classList.toggle("active", !isOrangLain);
+
+      if (btnModeDiriEl) btnModeDiriEl.classList.toggle("active", !isOrangLain);
       if (btnModeOrangLainEl) btnModeOrangLainEl.classList.toggle("active", isOrangLain);
-      if (boxDataTamuOrangLainEl) boxDataTamuOrangLainEl.classList.toggle("hidden", !isOrangLain);
+      if (panelTamuOrangLainEl) panelTamuOrangLainEl.classList.toggle("hidden", !isOrangLain);
+      if (labelPanelPemesanEl) {
+        labelPanelPemesanEl.textContent = isOrangLain
+          ? "Data Pemesan (Pihak yang Memesan / Membayar)"
+          : "Data Pemesan (Sekaligus Tamu Check-In)";
+      }
+
       if (namaTamuInput) namaTamuInput.required = isOrangLain;
       if (noHpTamuInput) noHpTamuInput.required = isOrangLain;
     }
 
-    if (btnModeDiriSendiriEl) {
-      btnModeDiriSendiriEl.addEventListener("click", () => setTipePemesanan("DIRI SENDIRI"));
+    if (btnModeDiriEl) {
+      btnModeDiriEl.addEventListener("click", () => setTipePemesanan("DIRI SENDIRI"));
     }
     if (btnModeOrangLainEl) {
       btnModeOrangLainEl.addEventListener("click", () => setTipePemesanan("ORANG LAIN"));
+    }
+
+    if (btnLanjutFormEl) {
+      btnLanjutFormEl.addEventListener("click", () => {
+        if (!selectedRoom) {
+          alert("Silakan pilih kamar yang tersedia (warna hijau) terlebih dahulu.");
+          return;
+        }
+        if (!setujuKetentuanEl.checked) {
+          alert("Silakan centang persetujuan Syarat & Ketentuan terlebih dahulu.");
+          return;
+        }
+        setFlowStage(1);
+        if (formDataTamuEl) formDataTamuEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
     }
 
     if (btnLanjutFormEl) {
