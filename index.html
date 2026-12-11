@@ -2065,13 +2065,13 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !photoModalEl.classList.contains("hidden")) tutupModalFoto(); });
 
     function setFlowStage(stage) {
-      if (stage === 0) {
-        if (flowStepsBarEl) flowStepsBarEl.classList.add("hidden");
-        if (formDataTamuEl) formDataTamuEl.classList.add("hidden");
-        if (boxReviewPesananEl) boxReviewPesananEl.classList.add("hidden");
-        if (formBayarEl) formBayarEl.classList.add("hidden");
-        return;
+      const setStageVisibility = (el, visible) => {
+        if (!el) return;
+        el.classList.toggle("hidden", !visible);
+        el.style.display = visible ? "" : "none";
+      };
       }
+    
       if (flowStepsBarEl) flowStepsBarEl.classList.remove("hidden");
       if (pillStep1El) pillStep1El.className = "flow-step-pill" + (stage === 1 ? " active" : stage > 1 ? " done" : "");
       if (pillStep2El) pillStep2El.className = "flow-step-pill" + (stage === 2 ? " active" : stage > 2 ? " done" : "");
