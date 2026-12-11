@@ -742,7 +742,7 @@
     .photo-modal-body { padding: 14px; background: #0f172a; display: flex; align-items: center; justify-content: center; }
     .photo-modal-body img { max-width: 100%; max-height: 75vh; object-fit: contain; border-radius: 8px; }
 
-    /* Invoice */
+    /* Invoice & Status Badges */
     .invoice-box {
       border: 1px solid #cbd5e1;
       border-top: 6px solid var(--hijau-tua);
@@ -785,6 +785,56 @@
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 8px;
+    }
+    .inv-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+    .inv-status-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .inv-status-badge.status-waiting-payment {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #fcd34d;
+    }
+    .inv-status-badge.status-waiting-confirmation {
+      background: #dbeafe;
+      color: #1d4ed8;
+      border-color: #93c5fd;
+    }
+    .inv-status-badge.status-confirmed {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+    .inv-status-badge.status-checkin {
+      background: #ede9fe;
+      color: #6d28d9;
+      border-color: #c4b5fd;
+    }
+    .inv-status-badge.status-checkout {
+      background: #f1f5f9;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+    .inv-status-badge.status-cancelled {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fca5a5;
     }
     .invoice-guest-card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; background: #ffffff; }
     .invoice-guest-title {
@@ -862,7 +912,7 @@
       .hero-header, #step-booking, .photo-modal, .no-print { display: none !important; }
       #step-receipt { display: block !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
       .invoice-box { border: none !important; border-top: 4px solid var(--hijau-tua) !important; padding: 12px 18px !important; max-width: 100% !important; }
-      .stamp-circle, .invoice-table th, .invoice-time-box, .invoice-kode-badge {
+      .stamp-circle, .invoice-table th, .invoice-time-box, .invoice-kode-badge, .inv-status-badge {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -1362,11 +1412,14 @@
         <div class="invoice-top-meta">
           <div>
             <div><strong>Kode Pesanan:</strong> <span class="invoice-kode-badge" id="out-kode">PSN-000000</span></div>
-            <div style="margin-top: 6px;"><strong>Status Pesanan:</strong> <span id="inv-status-pesanan">WAITING FOR CONFIRMATION</span></div>
+            <div style="margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <strong>Status Pesanan:</strong>
+              <span class="inv-status-badge status-waiting-confirmation" id="inv-status-pesanan">WAITING FOR CONFIRMATION</span>
+            </div>
           </div>
           <div class="text-right">
             <div><strong>Tanggal Terbit:</strong> <span id="inv-tanggal-cetak">-</span></div>
-            <div style="margin-top: 6px;"><strong>Jadwal Menginap:</strong> <span id="out-tanggal">-</span></div>
+            <div style="margin-top: 8px;"><strong>Jadwal Menginap:</strong> <span id="out-tanggal">-</span></div>
           </div>
         </div>
 
@@ -1658,6 +1711,17 @@
 
     const syncStatusEl = document.getElementById("sync-status");
     const btnDownloadInvoiceEl = document.getElementById("btn-download-invoice");
+
+    /* Helper Class Badge Status Invoice */
+    function getInvoiceStatusBadgeClass(rawStatus) {
+      const st = normalizeStatusText(rawStatus);
+      if (st === "WAITING FOR PAYMENT") return "status-waiting-payment";
+      if (st === "CONFIRMED" || st === "TERKONFIRMASI" || st === "VERIFIED") return "status-confirmed";
+      if (st === "CHECK IN" || st === "CHECKED IN" || st === "IN HOUSE") return "status-checkin";
+      if (st === "CHECK OUT" || st === "CHECKED OUT" || st === "SELESAI") return "status-checkout";
+      if (st === "CANCELLED" || st === "BATAL") return "status-cancelled";
+      return "status-waiting-confirmation";
+    }
 
     /* Validasi & pembatasan 16 digit KTP */
     function bindKtp16Limit(inputEl, hintEl, isOptional) {
@@ -2745,7 +2809,11 @@
       document.getElementById("step-receipt").classList.remove("hidden");
       document.getElementById("out-kode").textContent = inv.kode_pesanan;
       document.getElementById("inv-tanggal-cetak").textContent = inv.waktu_pesan || new Date().toLocaleString("id-ID");
-      document.getElementById("inv-status-pesanan").textContent = statusInv;
+
+      const statusBadgeEl = document.getElementById("inv-status-pesanan");
+      statusBadgeEl.textContent = statusInv;
+      statusBadgeEl.className = `inv-status-badge ${getInvoiceStatusBadgeClass(statusInv)}`;
+
       document.getElementById("out-nama").textContent = namaTamu || "-";
       document.getElementById("inv-ttd-tamu").textContent = `( ${namaTamu || "Nama Tamu"} )`;
       document.getElementById("out-ktp").textContent = ktpTamu || "-";
@@ -2843,6 +2911,14 @@
     .invoice-address { font-size: 12px; color: #334155; margin-top: 4px; line-height: 1.45; }
     .invoice-top-meta { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; }
     .invoice-kode-badge { display: inline-block; background: #dcfce7; color: #14532d; border: 1px solid #86efac; font-weight: 800; padding: 4px 10px; border-radius: 6px; letter-spacing: 1px; }
+    .inv-status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.35px; text-transform: uppercase; border: 1px solid transparent; }
+    .inv-status-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .inv-status-badge.status-waiting-payment { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    .inv-status-badge.status-waiting-confirmation { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+    .inv-status-badge.status-confirmed { background: #dcfce7; color: #15803d; border-color: #86efac; }
+    .inv-status-badge.status-checkin { background: #ede9fe; color: #6d28d9; border-color: #c4b5fd; }
+    .inv-status-badge.status-checkout { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .inv-status-badge.status-cancelled { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
     .invoice-guest-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; background: #fff; }
     .invoice-guest-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #14532d; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin-bottom: 8px; }
     .summary-line { display: flex; justify-content: space-between; margin: 6px 0; font-size: 13px; gap: 12px; }
