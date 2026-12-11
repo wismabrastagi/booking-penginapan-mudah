@@ -4,98 +4,84 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Booking Penginapan Wisma Brastagi Flamboyan</title>
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
-  :root {
-    --hijau: #16a34a;
-    --hijau-tua: #14532d;
-    --hijau-emerald: #15803d;
-    --hijau-bg: #dcfce7;
-    --hijau-tint: #f0fdf4;
-    --kuning: #ca8a04;
-    --kuning-bg: #fef9c3;
-    --kuning-tint: #fefce8;
-    --merah: #dc2626;
-    --merah-bg: #fee2e2;
-    --merah-tint: #fef2f2;
-    --biru: #2563eb;
-    --bg: #eef2f6;
-    --kartu: #ffffff;
-    --teks: #0f172a;
-    --muted: #64748b;
-    --garis: #e2e8f0;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  .booking-mode-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-
-  .booking-mode-btn {
-    text-align: left;
-    border: 1.5px solid #cbd5e1;
-    background: #f8fafc;
-    border-radius: 12px;
-    padding: 12px 14px;
-    cursor: pointer;
-    transition: 0.16s ease;
-  }
-
-  .booking-mode-btn.active {
-    border-color: #2563eb;
-    background: #eff6ff;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-  }
-
-  .booking-mode-title {
-    display: block;
-    font-size: 14px;
-    font-weight: 700;
-    color: #0f172a;
-  }
-
-  .booking-mode-sub {
-    display: block;
-    font-size: 12px;
-    color: #64748b;
-    margin-top: 2px;
-  }
-
-  .party-box {
-    border: 1px solid #cbd5e1;
-    background: #f8fafc;
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 14px;
-  }
-
-  .party-box.guest-box {
-    border-color: #93c5fd;
-    background: #f0f9ff;
-  }
-
-  .party-title {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #1e3a8a;
-    margin-bottom: 10px;
-  }
-
-  @media (max-width: 720px) {
-    .booking-mode-grid {
-      grid-template-columns: 1fr;
+    :root {
+      --hijau: #16a34a;
+      --hijau-tua: #14532d;
+      --hijau-emerald: #15803d;
+      --hijau-bg: #dcfce7;
+      --hijau-tint: #f0fdf4;
+      --kuning: #ca8a04;
+      --kuning-bg: #fef9c3;
+      --kuning-tint: #fefce8;
+      --merah: #dc2626;
+      --merah-bg: #fee2e2;
+      --merah-tint: #fef2f2;
+      --biru: #2563eb;
+      --bg: #eef2f6;
+      --kartu: #ffffff;
+      --teks: #0f172a;
+      --muted: #64748b;
+      --garis: #e2e8f0;
     }
-  }
-</style>
+
+    * { box-sizing: border-box; }
+
+    /* ... semua CSS lama Anda (body, .container, .hero-header, .why-bento-wrap, dll.) ... */
+
+    .booking-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .booking-mode-btn {
+      text-align: left;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: 0.16s ease;
+    }
+
+    .booking-mode-btn.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .booking-mode-title { display: block; font-size: 14px; font-weight: 700; color: #0f172a; }
+    .booking-mode-sub { display: block; font-size: 12px; color: #64748b; margin-top: 2px; }
+
+    .party-box {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .party-box.guest-box {
+      border-color: #93c5fd;
+      background: #f0f9ff;
+    }
+
+    .party-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .booking-mode-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
   
     body {
       margin: 0;
