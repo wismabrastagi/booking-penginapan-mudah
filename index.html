@@ -1082,11 +1082,11 @@
     </div>
 
     <div class="card" id="step-booking">
-      <!-- Cari & Cetak Ulang Invoice / Lanjutkan Pembayaran Berdasarkan Kode Pesanan -->
+      <!-- Cari & Cetak Ulang Invoice / Lanjutkan Pembayaran Berdasarkan Kode Pesanan, No. HP, atau No. KTP -->
       <div class="lookup-bar">
         <div style="flex: 1; min-width: 220px;">
-          <label for="input-cari-kode">Sudah Punya Kode Pesanan? Cek / Selesaikan Pembayaran / Print Invoice</label>
-          <input type="text" id="input-cari-kode" placeholder="Masukkan kode pesanan (contoh: PSN-123456)" />
+          <label for="input-cari-kode">Sudah Punya Pesanan? Cari Pakai Kode Pesanan, No. HP, atau No. KTP</label>
+          <input type="text" id="input-cari-kode" placeholder="Contoh: PSN-123456, 085299996123, atau 16 digit NIK KTP" />
         </div>
         <div>
           <button type="button" class="btn btn-secondary" id="btn-cari-invoice">Cek Pesanan / Invoice</button>
@@ -2064,14 +2064,22 @@
       tglCheckoutEl.value = tomorrow;
     }
 
+    // Batas waktu 30 menit HANYA berlaku selama status masih WAITING FOR PAYMENT
     function cariBookingBentrok(nomorKamar, ci, co) {
       if (!ci || !co) return null;
       const now = Date.now();
       return activeBookings.find((b) => {
         if (String(b.nomor_kamar) !== String(nomorKamar)) return false;
         const st = normalizeStatusText(b.status_pesanan || b.status_booking);
-        if (st === "CANCELLED" || st === "BATAL") return false;
-        if (b.batas_bayar_ms && Number(b.batas_bayar_ms) > 0 && now > Number(b.batas_bayar_ms)) {
+        if (st === "CANCELLED" || st === "BATAL" || st === "CHECK OUT" || st === "CHECKED OUT") {
+          return false;
+        }
+        if (
+          st === "WAITING FOR PAYMENT" &&
+          b.batas_bayar_ms &&
+          Number(b.batas_bayar_ms) > 0 &&
+          now > Number(b.batas_bayar_ms)
+        ) {
           return false;
         }
         return ci < b.tgl_checkout && co > b.tgl_checkin;
@@ -3005,21 +3013,51 @@
       }
     });
 
+    // Pencarian Invoice / Status Pesanan (Kode Pesanan, No. HP, atau No. KTP)
     document.getElementById("btn-cari-invoice").addEventListener("click", async () => {
-      const kode = document.getElementById("input-cari-kode").value.trim().toUpperCase();
-      if (!kode) { alert("Masukkan Kode Pesanan terlebih dahulu."); return; }
-      if (!APPS_SCRIPT_URL) { alert("Isi APPS_SCRIPT_URL terlebih dahulu agar bisa mencari pesanan dari Google Sheet."); return; }
+      const queryCari = document.getElementById("input-cari-kode").value.trim();
+      if (!queryCari) {
+        alert("Masukkan Kode Pesanan, Nomor HP, atau Nomor KTP terlebih dahulu.");
+        return;
+      }
+      if (!APPS_SCRIPT_URL) {
+        alert("Isi APPS_SCRIPT_URL terlebih dahulu agar bisa mencari pesanan dari Google Sheet.");
+        return;
+      }
       const btn = document.getElementById("btn-cari-invoice");
       btn.disabled = true;
       btn.textContent = "Mencari...";
       try {
         const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
-        const res = await fetch(`${APPS_SCRIPT_URL}${sep}kode=${encodeURIComponent(kode)}&t=${Date.now()}`);
+        const res = await fetch(`${APPS_SCRIPT_URL}${sep}q=${encodeURIComponent(queryCari)}&t=${Date.now()}`);
         const json = await res.json();
-        if (json.status === "ok" && json.invoice) {
-          tampilkanInvoice(json.invoice);
+        if (json.status === "ok") {
+          const listInv = Array.isArray(json.invoices) && json.invoices.length > 0
+            ? json.invoices
+            : (json.invoice ? [json.invoice] : []);
+
+          if (listInv.length > 1) {
+            const daftarTeks = listInv
+              .map((inv, idx) => `${idx + 1}. ${inv.kode_pesanan} | Room ${inv.nomor_kamar} | ${inv.tgl_checkin} s/d ${inv.tgl_checkout} (${inv.status_pesanan})`)
+              .join("\n");
+            const pilihan = prompt(
+              `Ditemukan ${listInv.length} pesanan aktif:\n${daftarTeks}\n\nKetik nomor urut (1-${listInv.length}) untuk membuka invoice:`,
+              String(listInv.length)
+            );
+            if (pilihan === null) return;
+            const idxDipilih = Number(pilihan) - 1;
+            if (idxDipilih >= 0 && idxDipilih < listInv.length) {
+              tampilkanInvoice(listInv[idxDipilih]);
+            } else {
+              alert("Nomor urut tidak valid.");
+            }
+          } else if (listInv.length === 1) {
+            tampilkanInvoice(listInv[0]);
+          } else {
+            alert("Pesanan tidak ditemukan.");
+          }
         } else {
-          alert(json.message || "Kode pesanan tidak ditemukan atau berstatus CANCELLED.");
+          alert(json.message || "Pesanan tidak ditemukan atau berstatus CANCELLED.");
         }
       } catch (err) {
         alert("Gagal mengambil data pesanan dari Google Sheet.");
