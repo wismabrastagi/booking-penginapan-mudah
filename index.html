@@ -1545,6 +1545,15 @@
       { file: "complementary2.jpeg", label: "Perlengkapan / Complementary" }
     ];
 
+    const FOTO_KAMAR_208 = [
+      { file: "all208.jpeg", label: "Tampilan Keseluruhan Kamar" },
+      { file: "bed208.jpeg", label: "Area Tempat Tidur" },
+      { file: "table208.jpeg", label: "Area Meja / Fasilitas" },
+      { file: "toilet208.jpeg", label: "Toilet Dalam Kamar" },
+      { file: "smarttv.jpeg", label: "Smart TV" },
+      { file: "complementary2.jpeg", label: "Perlengkapan / Complementary" }
+    ];
+
     const DETAIL_PEMBAYARAN = {
       DANA: "<strong>DANA:</strong> 085299996123 a.n. Rizky tokanto",
       GOPAY: "<strong>GOPAY:</strong> 085299996123 a.n. Silvia Anggraini",
@@ -1936,6 +1945,7 @@
       const noKamar = String(room && room.nomor_kamar ? room.nomor_kamar : "").trim();
       if (noKamar === "206") return FOTO_KAMAR_206;
       if (noKamar === "205") return FOTO_KAMAR_205;
+      if (noKamar === "208") return FOTO_KAMAR_208;
       return [];
     }
 
