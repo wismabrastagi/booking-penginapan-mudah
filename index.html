@@ -1344,11 +1344,23 @@
           <label for="metode-bayar">Pilih Jenis Pembayaran</label>
           <select id="metode-bayar" required>
             <option value="">-- Pilih Jenis Pembayaran --</option>
-            <option value="Cash di tempat">Cash di tempat</option>
+            <option value="khusus resepsionis wisma">khusus resepsionis wisma</option>
             <option value="DANA">DANA (Batas waktu transfer 30 menit)</option>
             <option value="GOPAY">GOPAY (Batas waktu transfer 30 menit)</option>
             <option value="BSI">BSI (Batas waktu transfer 30 menit)</option>
           </select>
+        </div>
+
+        <div id="box-pin-resepsionis" class="hidden" style="margin-top: 12px;">
+          <label for="pin-resepsionis">PIN Resepsionis Wisma (4 Angka)</label>
+          <input
+            type="password"
+            id="pin-resepsionis"
+            inputmode="numeric"
+            maxlength="4"
+            autocomplete="off"
+            placeholder="Masukkan PIN"
+          />
         </div>
 
         <!-- Kolom NAMA PENGIRIM di bawah kolom pemilihan jenis pembayaran -->
@@ -1387,6 +1399,80 @@
         </div>
       </form>
     </div>
+
+    <script>
+      (function () {
+        const PIN_RESEPSIONIS_BENAR = "2468";
+        const formBayar = document.getElementById("form-bayar");
+        const selectMetodeBayar = document.getElementById("metode-bayar");
+        const boxPinResepsionis = document.getElementById("box-pin-resepsionis");
+        const inputPinResepsionis = document.getElementById("pin-resepsionis");
+        const pesanPinResepsionis = document.getElementById("pesan-pin-resepsionis");
+        const btnSubmitBayar = document.getElementById("btn-submit");
+
+        if (!formBayar || !selectMetodeBayar || !btnSubmitBayar) return;
+
+        function perbaruiStatusPinResepsionis() {
+          const metode = selectMetodeBayar.value;
+
+          if (!metode) {
+            boxPinResepsionis?.classList.add("hidden");
+            if (inputPinResepsionis) inputPinResepsionis.value = "";
+            btnSubmitBayar.disabled = true;
+            return false;
+          }
+
+          if (metode === "khusus resepsionis wisma") {
+            boxPinResepsionis?.classList.remove("hidden");
+            const nilaiSaatIni = inputPinResepsionis?.value || "";
+            const angkaSaja = nilaiSaatIni.replace(/\D/g, "").slice(0, 4);
+            if (inputPinResepsionis && nilaiSaatIni !== angkaSaja) {
+              inputPinResepsionis.value = angkaSaja;
+            }
+
+            if (angkaSaja === PIN_RESEPSIONIS_BENAR) {
+              btnSubmitBayar.disabled = false;
+              if (pesanPinResepsionis) {
+                pesanPinResepsionis.style.color = "#15803d";
+                pesanPinResepsionis.textContent = "PIN valid. Tombol konfirmasi pembayaran sudah aktif.";
+              }
+              return true;
+            }
+
+            btnSubmitBayar.disabled = true;
+            if (pesanPinResepsionis) {
+              pesanPinResepsionis.style.color = "#b91c1c";
+              pesanPinResepsionis.textContent = angkaSaja.length < 4
+                ? "Masukkan 4 angka PIN resepsionis terlebih dahulu."
+                : "PIN salah. Tombol konfirmasi pembayaran tetap terkunci.";
+            }
+            return false;
+          }
+
+          boxPinResepsionis?.classList.add("hidden");
+          if (inputPinResepsionis) inputPinResepsionis.value = "";
+          btnSubmitBayar.disabled = false;
+          return true;
+        }
+
+        selectMetodeBayar.addEventListener("change", perbaruiStatusPinResepsionis);
+        inputPinResepsionis?.addEventListener("input", perbaruiStatusPinResepsionis);
+
+        formBayar.addEventListener(
+          "submit",
+          function (e) {
+            if (!perbaruiStatusPinResepsionis()) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+              inputPinResepsionis?.focus();
+            }
+          },
+          true
+        );
+
+        perbaruiStatusPinResepsionis();
+      })();
+    </script>
 
     <!-- Halaman Invoice Resmi Siap Print & Download -->
     <div class="card hidden" id="step-receipt">
