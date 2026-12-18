@@ -1405,70 +1405,76 @@
 
 <script>
   (function () {
-    const PIN_RESEPSIONIS_BENAR = "2468";
-    const formBayar = document.getElementById("form-bayar");
-    const selectMetodeBayar = document.getElementById("metode-bayar");
-    const boxPinResepsionis = document.getElementById("box-pin-resepsionis");
-    const inputPinResepsionis = document.getElementById("pin-resepsionis");
-    const pesanPinResepsionis = document.getElementById("pesan-pin-resepsionis");
-    const btnSubmitBayar = document.getElementById("btn-submit");
+  const PIN_RESEPSIONIS_BENAR = "2468";
+  const formBayar = document.getElementById("form-bayar");
+  const selectMetodeBayar = document.getElementById("metode-bayar");
+  const boxPinResepsionis = document.getElementById("box-pin-resepsionis");
+  const inputPinResepsionis = document.getElementById("pin-resepsionis");
+  const pesanPinResepsionis = document.getElementById("pesan-pin-resepsionis");
+  const btnSubmitBayar = document.getElementById("btn-submit");
+  const countdownBanner = document.getElementById("countdown-banner");
+  const boxBukti = document.getElementById("box-bukti");
 
-    function perbaruiStatusPinResepsionis() {
-      const metode = selectMetodeBayar.value;
+  if (!formBayar || !selectMetodeBayar || !btnSubmitBayar) return;
 
-      if (!metode) {
-        boxPinResepsionis.classList.add("hidden");
-        inputPinResepsionis.value = "";
-        btnSubmitBayar.disabled = true;
-        return false;
+  function perbaruiStatusPinResepsionis() {
+    const metode = selectMetodeBayar.value;
+
+    if (!metode) {
+      boxPinResepsionis?.classList.add("hidden");
+      if (inputPinResepsionis) inputPinResepsionis.value = "";
+      btnSubmitBayar.disabled = true;
+      return false;
+    }
+
+    if (metode === "khusus resepsionis wisma") {
+      boxPinResepsionis?.classList.remove("hidden");
+      countdownBanner?.classList.add("hidden");
+      boxBukti?.classList.add("hidden");
+
+      const angkaSaja = (inputPinResepsionis?.value || "").replace(/\D/g, "").slice(0, 4);
+      if (inputPinResepsionis && inputPinResepsionis.value !== angkaSaja) {
+        inputPinResepsionis.value = angkaSaja;
       }
 
-      if (metode === "khusus resepsionis wisma") {
-        boxPinResepsionis.classList.remove("hidden");
-        const angkaSaja = inputPinResepsionis.value.replace(/\D/g, "").slice(0, 4);
-        if (inputPinResepsionis.value !== angkaSaja) {
-          inputPinResepsionis.value = angkaSaja;
-        }
-
-        if (angkaSaja === PIN_RESEPSIONIS_BENAR) {
-          btnSubmitBayar.disabled = false;
+      if (angkaSaja === PIN_RESEPSIONIS_BENAR) {
+        btnSubmitBayar.disabled = false;
+        if (pesanPinResepsionis) {
           pesanPinResepsionis.style.color = "#15803d";
           pesanPinResepsionis.textContent = "PIN valid. Tombol konfirmasi pembayaran sudah aktif.";
-          return true;
         }
+        return true;
+      }
 
-        btnSubmitBayar.disabled = true;
+      btnSubmitBayar.disabled = true;
+      if (pesanPinResepsionis) {
         pesanPinResepsionis.style.color = "#b91c1c";
         pesanPinResepsionis.textContent = angkaSaja.length < 4
           ? "Masukkan 4 angka PIN resepsionis terlebih dahulu."
           : "PIN salah. Tombol konfirmasi pembayaran tetap terkunci.";
-        return false;
       }
-
-      boxPinResepsionis.classList.add("hidden");
-      inputPinResepsionis.value = "";
-      btnSubmitBayar.disabled = false;
-      return true;
+      return false;
     }
 
-    selectMetodeBayar.addEventListener("change", perbaruiStatusPinResepsionis);
-    inputPinResepsionis.addEventListener("input", perbaruiStatusPinResepsionis);
+    boxPinResepsionis?.classList.add("hidden");
+    if (inputPinResepsionis) inputPinResepsionis.value = "";
+    btnSubmitBayar.disabled = false;
+    return true;
+  }
 
-    formBayar.addEventListener(
-      "submit",
-      function (e) {
-        if (!perbaruiStatusPinResepsionis()) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          inputPinResepsionis.focus();
-        }
-      },
-      true
-    );
+  selectMetodeBayar.addEventListener("change", perbaruiStatusPinResepsionis);
+  inputPinResepsionis?.addEventListener("input", perbaruiStatusPinResepsionis);
 
-    perbaruiStatusPinResepsionis();
-  })();
-</script>
+  formBayar.addEventListener("submit", function (e) {
+    if (!perbaruiStatusPinResepsionis()) {
+      e.preventDefault();
+      inputPinResepsionis?.focus();
+    }
+  });
+
+  perbaruiStatusPinResepsionis();
+})();
+
 
     <!-- Halaman Invoice Resmi Siap Print & Download -->
     <div class="card hidden" id="step-receipt">
