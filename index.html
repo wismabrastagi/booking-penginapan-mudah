@@ -3103,6 +3103,17 @@
 
       document.getElementById("step-booking").classList.add("hidden");
       document.getElementById("step-receipt").classList.remove("hidden");
+
+      const el = document.getElementById("step-receipt");
+  console.log({
+    ada: !!el,
+    punyaHidden: el?.classList.contains("hidden"),
+    kodeTampil: document.getElementById("out-kode")?.textContent,
+    parentHidden: el?.parentElement?.closest(".hidden")?.id || null
+  });
+}
+</script>
+    
       document.getElementById("out-kode").textContent = inv.kode_pesanan;
       document.getElementById("inv-tanggal-cetak").textContent = inv.waktu_pesan || new Date().toLocaleString("id-ID");
 
