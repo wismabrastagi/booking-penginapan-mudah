@@ -1329,152 +1329,64 @@
         </div>
       </div>
 
-      <!-- TAHAP 3: Menu Pembayaran -->
-<form id="form-bayar" class="payment-section-box hidden">
-  <div class="review-header">
-    <h2>Tahap 3: Menu Pembayaran</h2>
-    <span class="review-badge" style="background: #dcfce7; color: #14532d;">Total: <span id="pay-total-badge">Rp 0</span></span>
-  </div>
+      <!-- TAHAP 3: Menu Pembayaran (Batas Waktu 30 Menit untuk DANA / GOPAY / BSI) -->
+      <form id="form-bayar" class="payment-section-box hidden">
+        <div class="review-header">
+          <h2>Tahap 3: Menu Pembayaran</h2>
+          <span class="review-badge" style="background: #dcfce7; color: #14532d;">Total: <span id="pay-total-badge">Rp 0</span></span>
+        </div>
 
-  <div class="summary-line"><span>Kode Pesanan:</span><strong id="pay-kode-pesanan">-</strong></div>
-  <div class="summary-line"><span>Pemesan &amp; Tamu:</span><strong id="pay-nama-pemesan">-</strong></div>
-  <div class="summary-line"><span>Kamar &amp; Jadwal:</span><strong id="pay-kamar-jadwal">-</strong></div>
+        <div class="summary-line"><span>Kode Pesanan:</span><strong id="pay-kode-pesanan">-</strong></div>
+        <div class="summary-line"><span>Pemesan &amp; Tamu:</span><strong id="pay-nama-pemesan">-</strong></div>
+        <div class="summary-line"><span>Kamar &amp; Jadwal:</span><strong id="pay-kamar-jadwal">-</strong></div>
 
-  <div style="margin-top: 14px;">
-    <label for="metode-bayar">Pilih Jenis Pembayaran</label>
-    <select id="metode-bayar" required>
-      <option value="">-- Pilih Jenis Pembayaran --</option>
-      <option value="khusus resepsionis wisma">khusus resepsionis wisma</option>
-      <option value="DANA">DANA (Batas waktu transfer 30 menit)</option>
-      <option value="GOPAY">GOPAY (Batas waktu transfer 30 menit)</option>
-      <option value="BSI">BSI (Batas waktu transfer 30 menit)</option>
-    </select>
-  </div>
+        <div style="margin-top: 14px;">
+          <label for="metode-bayar">Pilih Jenis Pembayaran</label>
+          <select id="metode-bayar" required>
+            <option value="">-- Pilih Jenis Pembayaran --</option>
+            <option value="Cash di tempat">Cash di tempat</option>
+            <option value="DANA">DANA (Batas waktu transfer 30 menit)</option>
+            <option value="GOPAY">GOPAY (Batas waktu transfer 30 menit)</option>
+            <option value="BSI">BSI (Batas waktu transfer 30 menit)</option>
+          </select>
+        </div>
 
-  <!-- Kolom PIN 4 Angka Khusus Resepsionis Wisma -->
-  <div id="box-pin-resepsionis" class="hidden" style="margin-top: 12px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;">
-    <label for="pin-resepsionis">PIN Resepsionis Wisma (4 Angka)</label>
-    <input
-      type="password"
-      id="pin-resepsionis"
-      inputmode="numeric"
-      maxlength="4"
-      placeholder="Masukkan PIN 4 angka"
-      autocomplete="off"
-    />
-    <div id="pesan-pin-resepsionis" style="font-size: 12px; margin-top: 6px; font-weight: 600; color: #b91c1c;">
-      Masukkan PIN 4 angka resepsionis untuk mengaktifkan konfirmasi pembayaran.
+        <!-- Kolom NAMA PENGIRIM di bawah kolom pemilihan jenis pembayaran -->
+        <div style="margin-top: 14px;">
+          <label for="nama-pengirim">NAMA PENGIRIM</label>
+          <input
+            type="text"
+            id="nama-pengirim"
+            placeholder="Masukkan nama pengirim transfer (jika berbeda dengan tamu pemesan)"
+          />
+          <div class="sender-note">
+            MOHON DICANTUMKAN NAMA PENGIRIM DISINI APABILA NAMA PENGIRIM UANG BERBEDA DENGAN NAMA TAMU PEMESAN
+          </div>
+        </div>
+
+        <!-- Banner Hitung Mundur 30 Menit -->
+        <div id="countdown-banner" class="countdown-banner hidden">
+          <div style="flex: 1; min-width: 220px;">
+            <div style="font-size: 13.5px; font-weight: 900;" id="countdown-title">BATAS WAKTU PEMBAYARAN: 30 MENIT</div>
+            <div style="font-size: 12px; font-weight: 600; margin-top: 3px;" id="countdown-desc">
+              Kode Pesanan tercatat di sistem dengan status <strong>WAITING FOR PAYMENT</strong>. Segera transfer dan unggah bukti pembayaran sebelum waktu habis, atau status otomatis berubah menjadi <strong>CANCELLED</strong>.
+            </div>
+          </div>
+          <div class="countdown-timer-pill" id="countdown-clock">30:00</div>
+        </div>
+
+        <div id="box-bukti" class="proof-box hidden">
+          <div class="rek-info" id="info-rekening"></div>
+          <label for="bukti-transfer">Lampiran Bukti Transfer (Wajib diunggah sebelum 30 menit berakhir)</label>
+          <input type="file" id="bukti-transfer" accept="image/*,.pdf" />
+        </div>
+
+        <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-secondary" id="btn-kembali-review">&laquo; Kembali ke Review</button>
+          <button type="submit" class="btn" id="btn-submit">Konfirmasi Pembayaran &amp; Terbitkan Invoice</button>
+        </div>
+      </form>
     </div>
-  </div>
-
-  <!-- Kolom NAMA PENGIRIM di bawah kolom pemilihan jenis pembayaran -->
-  <div style="margin-top: 14px;">
-    <label for="nama-pengirim">NAMA PENGIRIM</label>
-    <input
-      type="text"
-      id="nama-pengirim"
-      placeholder="Masukkan nama pengirim transfer (jika berbeda dengan tamu pemesan)"
-    />
-    <div class="sender-note">
-      MOHON DICANTUMKAN NAMA PENGIRIM DISINI APABILA NAMA PENGIRIM UANG BERBEDA DENGAN NAMA TAMU PEMESAN
-    </div>
-  </div>
-
-  <!-- Banner Hitung Mundur 30 Menit -->
-  <div id="countdown-banner" class="countdown-banner hidden">
-    <div style="flex: 1; min-width: 220px;">
-      <div style="font-size: 13.5px; font-weight: 900;" id="countdown-title">BATAS WAKTU PEMBAYARAN: 30 MENIT</div>
-      <div style="font-size: 12px; font-weight: 600; margin-top: 3px;" id="countdown-desc">
-        Kode Pesanan tercatat di sistem dengan status <strong>WAITING FOR PAYMENT</strong>. Segera transfer dan unggah bukti pembayaran sebelum waktu habis, atau status otomatis berubah menjadi <strong>CANCELLED</strong>.
-      </div>
-    </div>
-    <div class="countdown-timer-pill" id="countdown-clock">30:00</div>
-  </div>
-
-  <div id="box-bukti" class="proof-box hidden">
-    <div class="rek-info" id="info-rekening"></div>
-    <label for="bukti-transfer">Lampiran Bukti Transfer (Wajib diunggah sebelum 30 menit berakhir)</label>
-    <input type="file" id="bukti-transfer" accept="image/*,.pdf" />
-  </div>
-
-  <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
-    <button type="button" class="btn btn-secondary" id="btn-kembali-review">&laquo; Kembali ke Review</button>
-    <button type="submit" class="btn" id="btn-submit" disabled>Konfirmasi Pembayaran &amp; Terbitkan Invoice</button>
-  </div>
-</form>
-
-<script>
-  (function () {
-  const PIN_RESEPSIONIS_BENAR = "2468";
-  const formBayar = document.getElementById("form-bayar");
-  const selectMetodeBayar = document.getElementById("metode-bayar");
-  const boxPinResepsionis = document.getElementById("box-pin-resepsionis");
-  const inputPinResepsionis = document.getElementById("pin-resepsionis");
-  const pesanPinResepsionis = document.getElementById("pesan-pin-resepsionis");
-  const btnSubmitBayar = document.getElementById("btn-submit");
-  const countdownBanner = document.getElementById("countdown-banner");
-  const boxBukti = document.getElementById("box-bukti");
-
-  if (!formBayar || !selectMetodeBayar || !btnSubmitBayar) return;
-
-  function perbaruiStatusPinResepsionis() {
-    const metode = selectMetodeBayar.value;
-
-    if (!metode) {
-      boxPinResepsionis?.classList.add("hidden");
-      if (inputPinResepsionis) inputPinResepsionis.value = "";
-      btnSubmitBayar.disabled = true;
-      return false;
-    }
-
-    if (metode === "khusus resepsionis wisma") {
-      boxPinResepsionis?.classList.remove("hidden");
-      countdownBanner?.classList.add("hidden");
-      boxBukti?.classList.add("hidden");
-
-      const angkaSaja = (inputPinResepsionis?.value || "").replace(/\D/g, "").slice(0, 4);
-      if (inputPinResepsionis && inputPinResepsionis.value !== angkaSaja) {
-        inputPinResepsionis.value = angkaSaja;
-      }
-
-      if (angkaSaja === PIN_RESEPSIONIS_BENAR) {
-        btnSubmitBayar.disabled = false;
-        if (pesanPinResepsionis) {
-          pesanPinResepsionis.style.color = "#15803d";
-          pesanPinResepsionis.textContent = "PIN valid. Tombol konfirmasi pembayaran sudah aktif.";
-        }
-        return true;
-      }
-
-      btnSubmitBayar.disabled = true;
-      if (pesanPinResepsionis) {
-        pesanPinResepsionis.style.color = "#b91c1c";
-        pesanPinResepsionis.textContent = angkaSaja.length < 4
-          ? "Masukkan 4 angka PIN resepsionis terlebih dahulu."
-          : "PIN salah. Tombol konfirmasi pembayaran tetap terkunci.";
-      }
-      return false;
-    }
-
-    boxPinResepsionis?.classList.add("hidden");
-    if (inputPinResepsionis) inputPinResepsionis.value = "";
-    btnSubmitBayar.disabled = false;
-    return true;
-  }
-
-  selectMetodeBayar.addEventListener("change", perbaruiStatusPinResepsionis);
-  inputPinResepsionis?.addEventListener("input", perbaruiStatusPinResepsionis);
-
-  formBayar.addEventListener("submit", function (e) {
-    if (!perbaruiStatusPinResepsionis()) {
-      e.preventDefault();
-      inputPinResepsionis?.focus();
-    }
-  });
-
-  perbaruiStatusPinResepsionis();
-})();
-</script>
 
     <!-- Halaman Invoice Resmi Siap Print & Download -->
     <div class="card hidden" id="step-receipt">
@@ -1788,14 +1700,6 @@
       { file: "toilet818.jpeg", label: "Toilet Dalam Kamar" },
       { file: "smarttv.jpeg", label: "Smart TV" },
       { file: "complementary2.jpeg", label: "Perlengkapan / Complementary" }
-    ];
-
-    const FOTO_KAMAR_212 = [
-      { file: "all212.jpeg", label: "Area Tempat Tidur" },
-      { file: "table212.jpeg", label: "Area Meja / Fasilitas" },
-      { file: "bed212.jpeg", label: "Area Tempat Tidur" },
-      { file: "toilet212.jpeg", label: "Toilet Dalam Kamar" },
-      { file: "complementary1.jpeg", label: "Perlengkapan / Complementary" }
     ];
 
     const DETAIL_PEMBAYARAN = {
